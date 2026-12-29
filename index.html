@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cordless Show | Reseller Streaming Platform</title>
   <link rel="icon" href="assets/icon.png" />
-  <link rel="stylesheet" href="home-v29.css" />
+  <link rel="stylesheet" href="home-v30.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I become a reseller?","acceptedAnswer":{"@type":"Answer","text":"Open a partner account using your reseller code or submit your details on the sign-up page. Once active, you sign straight into your reseller panel."}},{"@type":"Question","name":"How do reseller payments work?","acceptedAnswer":{"@type":"Answer","text":"Reseller packages are funded in Bitcoin (BTC) or Tether (USDT). Days credit directly to your reseller balance after confirmation."}},{"@type":"Question","name":"How do my clients get access?","acceptedAnswer":{"@type":"Answer","text":"Create a line in your panel and email your buyer their M3U entry link, FireStick setup code, install guides and private portal login."}},{"@type":"Question","name":"Which devices are supported?","acceptedAnswer":{"@type":"Answer","text":"Lines run on Fire TV, Android TV, Apple (Apple TV, iPhone and Mac), Windows and Kodi."}},{"@type":"Question","name":"Do my clients ever contact Cordless?","acceptedAnswer":{"@type":"Answer","text":"No. You sell under your own brand, own the buyer relationship and remain their sole point of contact."}},{"@type":"Question","name":"Who sets the retail price?","acceptedAnswer":{"@type":"Answer","text":"You set your own retail packages, collect payment directly from your buyers and keep the margin."}},{"@type":"Question","name":"How do renewals and top-ups work?","acceptedAnswer":{"@type":"Answer","text":"Renew or add days to any client line directly inside your reseller panel whenever a buyer extends."}},{"@type":"Question","name":"What support is included for resellers?","acceptedAnswer":{"@type":"Answer","text":"Partners have access to 24/7 partner support whenever a feed, line or device setup needs help."}}]}</script>
 </head>
 <body>
@@ -39,11 +39,13 @@
         <a href="#panel">Reseller panel</a>
         <a href="#devices">Supported devices</a>
         <a href="#feeds">Global feeds</a>
+        <a href="#demo">Try demo</a>
         <a href="#support">24/7 support</a>
       </nav>
     </div>
     <div class="drawer-cta">
       <a class="btn-primary" href="auth.html#apply">Open reseller account</a>
+            <a class="btn-demo-hero" href="#demo">Try the demo</a>
       <a class="header-login" style="height:46px;width:100%" href="auth.html">Reseller sign in</a>
     </div>
   </div>
@@ -102,6 +104,7 @@
 
           <div class="hero-actions">
             <a class="btn-primary" href="auth.html#apply">Open reseller account</a>
+            <a class="btn-demo-hero" href="#demo">Try the demo</a>
             <div class="hero-signin-link"><a href="auth.html">Reseller sign in</a></div>
           </div>
         </div>
@@ -790,6 +793,156 @@
       </div>
     </section>
 
+    <section class="sec-demo" id="demo" aria-label="Interactive reseller panel demo">
+      <div class="wrap">
+        <div class="demo-head">
+          <div>
+            <h2>Try the reseller panel.</h2>
+            <p class="demo-sub">Sample client data. Click any tab, filter lines, copy access, or test your margin. No sign-in needed.</p>
+          </div>
+          <a class="demo-full-link" href="reseller.html?demo=1">Open full screen</a>
+        </div>
+
+        <div class="demo-shell mock-ui" id="hp-demo-shell">
+          <div class="demo-side">
+            <div class="demo-side-top">
+              <svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg>
+              <div class="demo-bal-box">
+                <span>Sample balance</span>
+                <strong id="hd-bank">1,420 days</strong>
+              </div>
+            </div>
+            <div class="demo-nav" role="tablist" aria-label="Demo panel sections">
+              <button class="hd-tab active" type="button" data-hd="lines">Client lines <em id="hd-count">5</em></button>
+              <button class="hd-tab" type="button" data-hd="access">Client access</button>
+              <button class="hd-tab" type="button" data-hd="guides">Guides</button>
+              <button class="hd-tab" type="button" data-hd="buydays">Buy days</button>
+            </div>
+          </div>
+
+          <div class="demo-body">
+            <!-- TAB 1: CLIENT LINES -->
+            <div class="hd-pane active" id="hd-pane-lines">
+              <div class="hd-pane-head">
+                <div>
+                  <strong>Client lines</strong>
+                  <span>Filter by status or device, renew +30d, or copy client access.</span>
+                </div>
+                <div class="hd-filters">
+                  <input id="hd-search" type="search" placeholder="Search client or device..." />
+                  <div class="hd-pills">
+                    <button class="hd-pill active" type="button" data-hs="all">All</button>
+                    <button class="hd-pill" type="button" data-hs="active">Active</button>
+                    <button class="hd-pill" type="button" data-hs="expiring">Expiring</button>
+                    <button class="hd-pill" type="button" data-hs="expired">Expired</button>
+                  </div>
+                </div>
+              </div>
+              <div class="hd-tbl-wrap">
+                <table class="hd-tbl">
+                  <thead>
+                    <tr>
+                      <th>Client</th>
+                      <th>Device</th>
+                      <th>Days left</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hd-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 2: CLIENT ACCESS -->
+            <div class="hd-pane" id="hd-pane-access">
+              <div class="hd-pane-head">
+                <div>
+                  <strong id="hd-acc-title">Copy access for Client A (#4821)</strong>
+                  <span>Filled details ready to paste into your email or WhatsApp.</span>
+                </div>
+                <select id="hd-acc-select" class="hd-select" aria-label="Pick sample client"></select>
+              </div>
+              <div class="hd-acc-grid">
+                <div class="hd-acc-fields">
+                  <div class="hd-field"><span>Entry M3U link</span><strong id="hd-f-m3u">https://live.cordless.show/m3u/4821</strong></div>
+                  <div class="hd-field"><span>FireStick Downloader code</span><strong>482190</strong></div>
+                  <div class="hd-field"><span>Portal login</span><strong id="hd-f-login">line_4821 / TV4821x9</strong></div>
+                </div>
+                <div class="hd-msg-box">
+                  <pre id="hd-msg-pre"></pre>
+                  <button class="hd-copy-btn" type="button" id="hd-copy-btn">Copy message</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: GUIDES -->
+            <div class="hd-pane" id="hd-pane-guides">
+              <div class="hd-pane-head">
+                <div>
+                  <strong>Setup guides</strong>
+                  <span>Printable device PDFs you can hand straight to buyers.</span>
+                </div>
+              </div>
+              <div class="hd-guides-grid">
+                <div class="hd-gcard">
+                  <div class="hd-gtop"><img class="mono-inv" src="assets/logos/firetv.png" alt="Fire TV" /><span>Code 482190</span></div>
+                  <strong>Fire TV &amp; FireStick</strong>
+                  <div class="hd-gacts"><a href="guides/cordless-firetv-guide.pdf" download="cordless-firetv-guide.pdf">Download PDF</a></div>
+                </div>
+                <div class="hd-gcard">
+                  <div class="hd-gtop"><img class="mono-inv" src="assets/logos/androidtv.svg" alt="Android TV" /><span>M3U setup</span></div>
+                  <strong>Android TV &amp; Google TV</strong>
+                  <div class="hd-gacts"><a href="guides/cordless-androidtv-guide.pdf" download="cordless-androidtv-guide.pdf">Download PDF</a></div>
+                </div>
+                <div class="hd-gcard">
+                  <div class="hd-gtop"><img class="mono-inv" src="assets/logos/apple.svg" alt="Apple" /><span>App Store</span></div>
+                  <strong>Apple TV, iPhone &amp; Mac</strong>
+                  <div class="hd-gacts"><a href="guides/cordless-apple-guide.pdf" download="cordless-apple-guide.pdf">Download PDF</a></div>
+                </div>
+                <div class="hd-gcard">
+                  <div class="hd-gtop"><img src="assets/logos/windows.svg" alt="Windows" /><span>Desktop</span></div>
+                  <strong>Windows &amp; Kodi</strong>
+                  <div class="hd-gacts"><a href="guides/cordless-windows-guide.pdf" download="cordless-windows-guide.pdf">Download PDF</a></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: BUY DAYS + PROFIT CALCULATOR -->
+            <div class="hd-pane" id="hd-pane-buydays">
+              <div class="hd-pane-head">
+                <div>
+                  <strong>Buy days &amp; profit calculator</strong>
+                  <span>Bigger packs cut your cost per client. Rates shown are current sample partner rates.</span>
+                </div>
+              </div>
+              <div class="hd-tiers" id="hd-tiers">
+                <button class="hd-tier" type="button" data-days="100" data-rate="0.45"><b>Starter</b><span>100d</span><strong>$0.45/d</strong><em>$45 total</em></button>
+                <button class="hd-tier" type="button" data-days="500" data-rate="0.35"><b>Growth</b><span>500d</span><strong>$0.35/d</strong><em>Save 22%</em></button>
+                <button class="hd-tier active" type="button" data-days="2000" data-rate="0.28"><b>Agency</b><span>2,000d</span><strong>$0.28/d</strong><em>Save 38%</em></button>
+                <button class="hd-tier" type="button" data-days="5000" data-rate="0.22"><b>Enterprise</b><span>5,000d+</span><strong>$0.22/d</strong><em>Save 51%</em></button>
+              </div>
+              <div class="hd-calc-row">
+                <label>Days to buy: <strong id="hd-c-days-lbl">2,000</strong>
+                  <input id="hd-c-days" type="range" min="100" max="10000" step="50" value="2000" />
+                </label>
+                <label>Retail / month ($):
+                  <input id="hd-c-retail" type="number" min="5" max="100" step="0.05" value="13.35" />
+                </label>
+              </div>
+              <div class="hd-calc-stats">
+                <div><span>Your cost</span><strong id="hd-o-cost">$560.00</strong></div>
+                <div><span>Revenue if resold</span><strong id="hd-o-rev">$890.00</strong></div>
+                <div class="hl"><span>Estimated profit</span><strong id="hd-o-prof">$330.00</strong></div>
+                <div><span>Margin</span><strong id="hd-o-marg">37.1%</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="hd-toast" id="hd-toast" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    
     <section class="sec-faq" id="faq">
       <div class="wrap faq-wrap">
         <h2 class="faq-heading">Frequently asked questions.</h2>
@@ -877,6 +1030,7 @@
         </div>
         <div class="close-actions">
           <a class="btn-primary" href="auth.html#apply">Open reseller account</a>
+            <a class="btn-demo-hero" href="#demo">Try the demo</a>
           <a class="close-link" href="auth.html">Reseller sign in</a>
         </div>
       </div>
@@ -1040,5 +1194,8 @@
     });
 
   </script>
+
+  <script src="demo-panel.js"></script>
+
 </body>
 </html>
