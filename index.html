@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cordless Show | Reseller Streaming Platform</title>
   <link rel="icon" href="assets/icon.png" />
-  <link rel="stylesheet" href="home-v18.css" />
+  <link rel="stylesheet" href="home-v19.css" />
 </head>
 <body>
 
@@ -18,10 +18,33 @@
         <a class="nav-link" href="#panel">Reseller panel</a>
         <a class="nav-link" href="#devices">Devices</a>
         <a class="nav-link" href="#feeds">Global feeds</a>
-        <a class="header-login" href="auth.html">Reseller sign in</a>
+        <a class="nav-link" href="#support">24/7 backup</a>
       </nav>
+      <div class="header-actions">
+        <a class="header-login" href="auth.html">Sign in</a>
+        <button class="menu-toggle" type="button" id="menu-open" aria-label="Open menu">Menu</button>
+      </div>
     </div>
   </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div>
+      <div class="drawer-top">
+        <svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg>
+        <button class="menu-toggle" style="display:inline-flex" type="button" id="menu-close">Close</button>
+      </div>
+      <nav class="drawer-links" aria-label="Mobile navigation">
+        <a href="#panel">Reseller panel</a>
+        <a href="#devices">Supported devices</a>
+        <a href="#feeds">Global feeds</a>
+        <a href="#support">24/7 support</a>
+      </nav>
+    </div>
+    <div class="drawer-cta">
+      <a class="btn-primary" href="auth.html#apply">Open reseller account</a>
+      <a class="header-login" style="height:46px;width:100%" href="auth.html">Reseller sign in</a>
+    </div>
+  </div>
 
   <main>
     <section class="hero">
@@ -38,7 +61,7 @@
           <div class="poster-tile"><img src="assets/posters/docs-aurora.jpg" alt="" /></div>
           <div class="poster-tile"><img src="assets/posters/sports-basketball.jpg" alt="" /></div>
           <div class="poster-tile"><img src="assets/posters/cinema-epic.jpg" alt="" /></div>
-          <div class="poster-tile"><img src="assets/posters/family-kids.jpg" alt="" /></div>
+          <div class="poster-tile"><img src="assets/posters/series-thriller.jpg" alt="" /></div>
           <div class="poster-tile"><img src="assets/posters/sports-football.jpg" alt="" /></div>
           <div class="poster-tile"><img src="assets/posters/livetv-news.jpg" alt="" /></div>
         </div>
@@ -48,15 +71,15 @@
           <div class="poster-tile"><img src="assets/posters/sports-football.jpg" alt="" /></div>
           <div class="poster-tile"><img src="assets/posters/cinema-scifi.jpg" alt="" /></div>
           <div class="poster-tile"><img src="assets/posters/docs-aurora.jpg" alt="" /></div>
-          <div class="poster-tile"><img src="assets/posters/family-kids.jpg" alt="" /></div>
+          <div class="poster-tile"><img src="assets/posters/sports-basketball.jpg" alt="" /></div>
         </div>
         <div class="poster-row offset">
           <div class="poster-tile"><img src="assets/posters/cinema-scifi.jpg" alt="" /></div>
-          <div class="poster-tile"><img src="assets/posters/family-kids.jpg" alt="" /></div>
+          <div class="poster-tile"><img src="assets/posters/cinema-epic.jpg" alt="" /></div>
           <div class="poster-tile"><img src="assets/posters/series-thriller.jpg" alt="" /></div>
           <div class="poster-tile"><img src="assets/posters/docs-aurora.jpg" alt="" /></div>
           <div class="poster-tile"><img src="assets/posters/sports-basketball.jpg" alt="" /></div>
-          <div class="poster-tile"><img src="assets/posters/cinema-epic.jpg" alt="" /></div>
+          <div class="poster-tile"><img src="assets/posters/sports-football.jpg" alt="" /></div>
         </div>
       </div>
 
@@ -64,26 +87,26 @@
 
       <div class="hero-content">
         <h1 class="hero-title">Live TV, sports and movies. Sold by you.</h1>
-        <p class="hero-sub">Reseller-only streaming platform. Retail from $13.35/mo. 24/7 partner support.</p>
+        <p class="hero-sub">Reseller-only streaming. Retail from $13.35/mo. 24/7 partner support.</p>
 
         <div class="hero-stat-block">
-          <div class="hero-stat-num">10,000+</div>
+          <div class="hero-stat-num">500+</div>
           <div class="hero-stat-copy">
-            <div class="hero-stat-lead">active viewers</div>
-            <div class="hero-stat-note">watching Cordless feeds worldwide while our team backs resellers 24/7</div>
+            <div class="hero-stat-lead">resellers</div>
+            <div class="hero-stat-note">running their own streaming brand on Cordless feeds</div>
           </div>
         </div>
 
         <div class="hero-actions">
           <a class="btn-primary" href="auth.html#apply">Open reseller account</a>
-          <div class="hero-signin-link">Already have a reseller code? <a href="auth.html">Reseller sign in</a></div>
+          <div class="hero-signin-link">Have a reseller code? <a href="auth.html">Reseller sign in</a></div>
         </div>
       </div>
 
       <div class="hero-arc" aria-hidden="true">
-        <svg viewBox="0 0 1440 64" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 64 Q720 0 1440 64 L1440 64 L0 64 Z" fill="#0A0E14"/>
-          <path d="M0 62 Q720 0 1440 62" stroke="#19E6C1" stroke-width="2.5" fill="none"/>
+        <svg viewBox="0 0 1440 62" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 62 Q720 0 1440 62 L1440 62 L0 62 Z" fill="#0A0E14"/>
+          <path d="M0 60 Q720 0 1440 60" stroke="#19E6C1" stroke-width="2.5" fill="none"/>
         </svg>
       </div>
     </section>
@@ -93,7 +116,7 @@
         <div class="logo-strip-group">
           <span class="logo-strip-label">Runs on</span>
           <span class="plat-mark"><img class="firetv-img" src="assets/logos/firetv.png" alt="Fire TV" /></span>
-          <span class="plat-mark"><img class="mono-inv" src="assets/logos/androidtv.svg" alt="Android TV" /></span>
+          <span class="plat-mark"><img class="atv-mark mono-inv" src="assets/logos/androidtv.svg" alt="Android TV" /></span>
           <span class="plat-mark"><img class="mono-inv" src="assets/logos/apple.svg" alt="Apple" /> Apple</span>
           <span class="plat-mark"><img src="assets/logos/windows.svg" alt="Windows" /> Windows</span>
           <span class="plat-mark"><img class="mono-inv" src="assets/logos/kodi.svg" alt="Kodi" /> Kodi</span>
@@ -109,25 +132,25 @@
     <section class="sec-panel" id="panel">
       <div class="wrap split-panel">
         <div>
-          <h2 class="sec-heading">Manage every line from one reseller panel.</h2>
-          <p class="sec-lead">You buy package days, collect payment directly from your buyers, and send them their M3U or FireStick link plus install guides. End viewers never deal with Cordless Show.</p>
+          <h2 class="sec-heading">One panel to run every client line.</h2>
+          <p class="sec-lead">Buy package days, collect payment directly from your buyers, and email them their M3U or FireStick link with install guides. End viewers never deal with Cordless Show.</p>
 
           <ul class="panel-points">
             <li>
-              <strong>Reseller code access</strong>
-              <span>Every partner account activates through a dedicated reseller code.</span>
+              <strong>Reseller code</strong>
+              <span>Every partner account activates with a dedicated reseller code.</span>
             </li>
             <li>
-              <strong>Access sent by email</strong>
-              <span>Generate login details, M3U playlists and FireStick setup codes in seconds.</span>
+              <strong>Email handoff</strong>
+              <span>Send M3U playlists, FireStick codes and install guides in one message.</span>
             </li>
             <li>
-              <strong>Live day control</strong>
-              <span>Add or deduct days on any line at any time from your reseller balance.</span>
+              <strong>Day balance</strong>
+              <span>Add or deduct days on any active line directly from your panel.</span>
             </li>
             <li>
-              <strong>Crypto payments</strong>
-              <span>Fund your reseller account directly with Bitcoin or USDT.</span>
+              <strong>Crypto funding</strong>
+              <span>Top up your reseller account with Bitcoin or USDT.</span>
             </li>
           </ul>
 
@@ -137,66 +160,84 @@
         <div class="reseller-ui" aria-label="Cordless Reseller Panel preview">
           <div class="rui-top">
             <svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg>
-            <div class="rui-top-meta">
-              <span class="rui-live-dot">Feeds live</span>
-              <span>Partner panel</span>
-            </div>
+            <span class="rui-live-dot">Feeds live</span>
+          </div>
+
+          <div class="rui-tabs" role="tablist">
+            <button class="rui-tab active" type="button" data-pane="lines">Active lines</button>
+            <button class="rui-tab" type="button" data-pane="handoff">Email handoff</button>
+            <button class="rui-tab" type="button" data-pane="crypto">Crypto top-up</button>
           </div>
 
           <div class="rui-body">
-            <div class="rui-bar">
-              <h3>Active client lines</h3>
-              <span>Click +30d to test day top-up</span>
+            <div class="rui-pane active" id="pane-lines">
+              <div class="rui-rows">
+                <div class="rui-row head">
+                  <span>Line</span>
+                  <span>Device</span>
+                  <span>Balance</span>
+                  <span>Status</span>
+                  <span>Action</span>
+                </div>
+                <div class="rui-row">
+                  <span class="rui-line-id">line #4821</span>
+                  <span class="rui-device"><img src="assets/logos/firetv.png" alt="" /> FireStick</span>
+                  <span class="rui-days" data-days="12">12 days left</span>
+                  <span class="rui-status-warn">Expiring</span>
+                  <button class="rui-add-btn" type="button">+30d</button>
+                </div>
+                <div class="rui-row">
+                  <span class="rui-line-id">line #4822</span>
+                  <span class="rui-device"><img src="assets/logos/android.svg" style="filter:brightness(0) invert(1)" alt="" /> Android TV</span>
+                  <span class="rui-days" data-days="84">84 days left</span>
+                  <span class="rui-status-ok">Active</span>
+                  <button class="rui-add-btn" type="button">+30d</button>
+                </div>
+                <div class="rui-row">
+                  <span class="rui-line-id">line #4823</span>
+                  <span class="rui-device"><img src="assets/logos/apple.svg" style="filter:brightness(0) invert(1)" alt="" /> Apple TV</span>
+                  <span class="rui-days" data-days="165">165 days left</span>
+                  <span class="rui-status-ok">Active</span>
+                  <button class="rui-add-btn" type="button">+30d</button>
+                </div>
+                <div class="rui-row">
+                  <span class="rui-line-id">line #4824</span>
+                  <span class="rui-device"><img src="assets/logos/kodi.svg" style="filter:brightness(0) invert(1)" alt="" /> Kodi / PC</span>
+                  <span class="rui-days" data-days="31">31 days left</span>
+                  <span class="rui-status-ok">Active</span>
+                  <button class="rui-add-btn" type="button">+30d</button>
+                </div>
+              </div>
+
+              <div class="rui-delivery">
+                <div class="rui-delivery-info">
+                  <strong>Ready to email for line #4821</strong>
+                  M3U link + FireStick install guide
+                </div>
+                <span class="rui-code-pill">FireStick code: 482190</span>
+              </div>
             </div>
 
-            <table class="rui-table">
-              <thead>
-                <tr>
-                  <th>Line</th>
-                  <th>Device</th>
-                  <th>Balance</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="rui-line-id">line #4821</td>
-                  <td><span class="rui-device-cell"><img src="assets/logos/firetv.png" alt="FireStick" /> FireStick</span></td>
-                  <td data-days="12">12 days left</td>
-                  <td><span class="rui-status-warn">Expiring</span></td>
-                  <td><button class="rui-add-btn" type="button" data-add="30">+30d</button></td>
-                </tr>
-                <tr>
-                  <td class="rui-line-id">line #4822</td>
-                  <td><span class="rui-device-cell"><img src="assets/logos/android.svg" style="filter:brightness(0) invert(1)" alt="Android TV" /> Android TV</span></td>
-                  <td data-days="84">84 days left</td>
-                  <td><span class="rui-status-ok">Active</span></td>
-                  <td><button class="rui-add-btn" type="button" data-add="30">+30d</button></td>
-                </tr>
-                <tr>
-                  <td class="rui-line-id">line #4823</td>
-                  <td><span class="rui-device-cell"><img src="assets/logos/apple.svg" style="filter:brightness(0) invert(1)" alt="Apple TV" /> Apple TV</span></td>
-                  <td data-days="165">165 days left</td>
-                  <td><span class="rui-status-ok">Active</span></td>
-                  <td><button class="rui-add-btn" type="button" data-add="30">+30d</button></td>
-                </tr>
-                <tr>
-                  <td class="rui-line-id">line #4824</td>
-                  <td><span class="rui-device-cell"><img src="assets/logos/kodi.svg" style="filter:brightness(0) invert(1)" alt="Kodi" /> Kodi / Windows</span></td>
-                  <td data-days="31">31 days left</td>
-                  <td><span class="rui-status-ok">Active</span></td>
-                  <td><button class="rui-add-btn" type="button" data-add="30">+30d</button></td>
-                </tr>
-              </tbody>
-            </table>
-
-            <div class="rui-delivery">
-              <div class="rui-delivery-info">
-                <strong>Ready to send by email for line #4821</strong>
-                M3U playlist link + FireStick install guide
+            <div class="rui-pane" id="pane-handoff">
+              <div class="rui-email-preview">
+                <div class="rui-email-field"><span>Line</span><strong>line #4821 (FireStick)</strong></div>
+                <div class="rui-email-field"><span>Delivery</span><strong>Sent by email</strong></div>
+                <div class="rui-email-field"><span>Downloader code</span><strong style="color:#19E6C1">482190</strong></div>
+                <div>Includes the buyer's M3U playlist link, username, password and step-by-step device install guide.</div>
               </div>
-              <span class="rui-code-pill">FireStick code: 482190</span>
+            </div>
+
+            <div class="rui-pane" id="pane-crypto">
+              <div class="rui-crypto-box">
+                <div class="rui-crypto-row">
+                  <span class="rui-crypto-left"><img src="assets/logos/bitcoin.svg" alt="" /> Bitcoin (BTC)</span>
+                  <span class="rui-crypto-right">Direct wallet deposit</span>
+                </div>
+                <div class="rui-crypto-row">
+                  <span class="rui-crypto-left"><img src="assets/logos/tether.svg" alt="" /> Tether (USDT)</span>
+                  <span class="rui-crypto-right">Fast settlement</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -208,7 +249,7 @@
         <div class="device-stage">
           <div class="tv-hardware">
             <div class="tv-screen">
-              <img class="tv-screen-bg" src="assets/posters/sports-football.jpg" alt="Live football match streaming in the Cordless TV app" />
+              <img class="tv-screen-bg" id="tv-bg" src="assets/posters/sports-football.jpg" alt="Live match streaming in the Cordless TV app" />
               <div class="tv-screen-scrim"></div>
               <div class="tv-app-bar">
                 <svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg>
@@ -216,13 +257,13 @@
               </div>
               <div class="tv-app-bottom">
                 <div>
-                  <div class="tv-match-title">Match Night Global Feed</div>
-                  <div class="tv-match-meta">Live Sports, 60fps HD, Multi-audio</div>
+                  <div class="tv-match-title" id="tv-title">Match Night Global Feed</div>
+                  <div class="tv-match-meta" id="tv-meta">Live Sports, 60fps HD, Multi-audio</div>
                 </div>
                 <div class="tv-mini-row">
-                  <div class="tv-mini-thumb active"><img src="assets/posters/sports-football.jpg" alt="" /></div>
-                  <div class="tv-mini-thumb"><img src="assets/posters/sports-basketball.jpg" alt="" /></div>
-                  <div class="tv-mini-thumb"><img src="assets/posters/livetv-news.jpg" alt="" /></div>
+                  <button class="tv-mini-thumb active" type="button" data-img="assets/posters/sports-football.jpg" data-title="Match Night Global Feed" data-meta="Live Sports, 60fps HD, Multi-audio"><img src="assets/posters/sports-football.jpg" alt="Football" /></button>
+                  <button class="tv-mini-thumb" type="button" data-img="assets/posters/sports-basketball.jpg" data-title="Arena Live Broadcast" data-meta="Live Basketball, HD 60fps"><img src="assets/posters/sports-basketball.jpg" alt="Basketball" /></button>
+                  <button class="tv-mini-thumb" type="button" data-img="assets/posters/livetv-news.jpg" data-title="World News 24/7" data-meta="International Live TV"><img src="assets/posters/livetv-news.jpg" alt="News" /></button>
                 </div>
               </div>
             </div>
@@ -235,39 +276,39 @@
               <div class="firestick-meta">
                 <img class="brand-fire" src="assets/logos/firetv.png" alt="Fire TV" />
                 <strong>FireStick ready</strong>
-                <div>Send the Downloader code and install guide straight to your buyer.</div>
+                <p>Send the Downloader code and install guide straight to your buyer.</p>
               </div>
             </div>
 
             <div class="phone-mockup">
               <div class="phone-screen-top"><svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg></div>
               <div class="phone-screen-video">
-                <img src="assets/posters/sports-basketball.jpg" alt="Live basketball streaming on Cordless mobile" />
+                <img src="assets/posters/sports-basketball.jpg" alt="Cordless mobile player" />
               </div>
               <div class="phone-screen-foot">
                 <strong>Arena Live HD</strong>
-                iOS &amp; Android mobile
+                iOS &amp; Android
               </div>
             </div>
           </div>
         </div>
 
         <div>
-          <h2 class="sec-heading">Your clients watch on any screen they own.</h2>
-          <p class="sec-lead">Every line works across living-room TVs, streaming sticks, phones and laptops. Send one email with their entry link and device install guide, and they are watching in minutes.</p>
+          <h2 class="sec-heading">Plays on every screen your buyers own.</h2>
+          <p class="sec-lead">Every line works on living-room TVs, streaming sticks, phones and desktops. One email with their entry link and install guide gets them watching in minutes.</p>
 
           <div class="platform-list">
             <div class="platform-item">
-              <span class="platform-left"><img class="wide-mark" src="assets/logos/firetv.png" alt="Fire TV" /> FireStick / Fire TV</span>
-              <span class="platform-right">Downloader code + step guide</span>
+              <span class="platform-left"><img class="wide-mark" src="assets/logos/firetv.png" alt="Fire TV" /> Fire TV</span>
+              <span class="platform-right">Downloader code + guide</span>
             </div>
             <div class="platform-item">
-              <span class="platform-left"><img class="wide-mark mono-inv" src="assets/logos/androidtv.svg" alt="Android TV" /> Android Mobile &amp; TV</span>
+              <span class="platform-left"><img class="wide-mark mono-inv" src="assets/logos/androidtv.svg" alt="Android TV" /> Android TV</span>
               <span class="platform-right">APK and M3U playlist</span>
             </div>
             <div class="platform-item">
               <span class="platform-left"><img class="mono-inv" src="assets/logos/apple.svg" alt="Apple" /> iOS &amp; Mac</span>
-              <span class="platform-right">Apple TV, iPhone, iPad, Mac</span>
+              <span class="platform-right">Apple TV, iPhone, Mac</span>
             </div>
             <div class="platform-item">
               <span class="platform-left"><img src="assets/logos/windows.svg" alt="Windows" /> Windows</span>
@@ -286,46 +327,37 @@
       <div class="wrap">
         <div class="feeds-head">
           <h2 class="sec-heading">Feeds from the biggest events worldwide.</h2>
-          <p>Live sports, international broadcast channels, on-demand movies, full series and family programming, all maintained by our engineering team.</p>
+          <p>Live sports, international TV, movies and full series, monitored by our engineers around the clock.</p>
         </div>
 
-        <div class="feeds-row-top">
+        <article class="feed-feature">
+          <img src="assets/posters/sports-football.jpg" alt="Live stadium sports" />
+          <div class="feed-feature-copy">
+            <h3>Live sports and global match nights</h3>
+            <p>High-bitrate HD primary and backup streams built to hold up during peak international kickoffs.</p>
+          </div>
+        </article>
+
+        <div class="feeds-strip">
           <article class="feed-card">
-            <img src="assets/posters/sports-football.jpg" alt="Live stadium sports" />
-            <div class="feed-caption">
-              <h3>Live sports and global match nights</h3>
-              <p>High-bitrate HD streams built to hold up during peak international kickoffs.</p>
-            </div>
-          </article>
-          <article class="feed-card">
-            <img src="assets/posters/livetv-news.jpg" alt="International live TV news studio" />
+            <img src="assets/posters/livetv-news.jpg" alt="International live TV" />
             <div class="feed-caption">
               <h3>International live TV</h3>
-              <p>News, broadcast networks and regional channels in one lineup.</p>
+              <p>News, broadcast networks and regional channels.</p>
             </div>
           </article>
-        </div>
-
-        <div class="feeds-row-bot">
           <article class="feed-card">
-            <img src="assets/posters/cinema-scifi.jpg" alt="On-demand movies" />
+            <img src="assets/posters/cinema-scifi.jpg" alt="Movies on demand" />
             <div class="feed-caption">
               <h3>Movies on demand</h3>
-              <p>Current cinema releases and catalog films in HD.</p>
+              <p>Current cinema releases in HD.</p>
             </div>
           </article>
           <article class="feed-card">
-            <img src="assets/posters/sports-basketball.jpg" alt="Live arena sports" />
+            <img src="assets/posters/series-thriller.jpg" alt="Series and documentaries" />
             <div class="feed-caption">
-              <h3>Arena and fight cards</h3>
-              <p>Primary and backup feeds monitored around the clock.</p>
-            </div>
-          </article>
-          <article class="feed-card">
-            <img src="assets/posters/series-thriller.jpg" alt="Complete TV series" />
-            <div class="feed-caption">
-              <h3>TV series and family</h3>
-              <p>Full seasons, documentaries and kids programming.</p>
+              <h3>Series and docs</h3>
+              <p>Full seasons and family lineup.</p>
             </div>
           </article>
         </div>
@@ -336,29 +368,33 @@
       <div class="wrap split-facts">
         <div>
           <h2 class="sec-heading">You keep the client. We back you 24/7.</h2>
-          <p class="sec-lead">Cordless Show operates strictly as a reseller platform. Your buyers stay yours, you handle your own pricing, and our technical team is on standby day and night when a feed or device setup needs attention.</p>
-          <p class="facts-note">When a new buyer pays you, activate their line in the reseller panel and email them their credentials and install guide. No Cordless branding ever asks them to buy from us.</p>
+          <p class="sec-lead">Cordless Show is strictly a reseller platform. You own your buyer list and set your own packages while our technical team keeps every feed online day and night.</p>
+          <p class="facts-note">Activate a line in the panel, email the credentials and install guide, and keep full control over every renewal.</p>
         </div>
 
         <div class="fact-ledger">
           <div class="fact-row">
-            <span class="fact-label">Retail price reference</span>
-            <span class="fact-val">From $13.35/mo</span>
+            <span class="fact-label">Active partners</span>
+            <span class="fact-val">500+ resellers</span>
           </div>
           <div class="fact-row">
-            <span class="fact-label">Viewers on platform</span>
+            <span class="fact-label">Viewers on feeds</span>
             <span class="fact-val">10,000+</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Retail reference</span>
+            <span class="fact-val">From $13.35/mo</span>
           </div>
           <div class="fact-row">
             <span class="fact-label">Technical backup</span>
             <span class="fact-val">24/7 support</span>
           </div>
           <div class="fact-row">
-            <span class="fact-label">Credential delivery</span>
+            <span class="fact-label">Access delivery</span>
             <span class="fact-val">By email</span>
           </div>
           <div class="fact-row">
-            <span class="fact-label">Partner onboarding</span>
+            <span class="fact-label">Partner signup</span>
             <span class="fact-val">Reseller code</span>
           </div>
           <div class="fact-row">
@@ -377,7 +413,7 @@
       <div class="wrap close-inner">
         <div class="close-copy">
           <h2>Open your Cordless reseller account.</h2>
-          <p>Apply for a partner reseller code or sign in to manage your active client lines.</p>
+          <p>Register with your reseller code or sign in to manage your client lines.</p>
         </div>
         <div class="close-actions">
           <a class="btn-primary" href="auth.html#apply">Open reseller account</a>
@@ -402,19 +438,58 @@
   </footer>
 
   <script>
+    // Mobile drawer
+    var drawer = document.getElementById('mobile-drawer');
+    document.getElementById('menu-open').addEventListener('click', function () {
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    });
+    document.getElementById('menu-close').addEventListener('click', function () {
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    });
+    drawer.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    // Reseller panel tabs
+    document.querySelectorAll('.rui-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var target = tab.getAttribute('data-pane');
+        document.querySelectorAll('.rui-tab').forEach(function (t) { t.classList.remove('active'); });
+        document.querySelectorAll('.rui-pane').forEach(function (p) { p.classList.remove('active'); });
+        tab.classList.add('active');
+        document.getElementById('pane-' + target).classList.add('active');
+      });
+    });
+
+    // Interactive +30d demo
     document.querySelectorAll('.rui-add-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var row = btn.closest('tr');
+        var row = btn.closest('.rui-row');
         var cell = row.querySelector('[data-days]');
-        var current = parseInt(cell.getAttribute('data-days'), 10) || 0;
-        var next = current + 30;
+        var next = (parseInt(cell.getAttribute('data-days'), 10) || 0) + 30;
         cell.setAttribute('data-days', String(next));
         cell.textContent = next + ' days left';
-        var status = row.querySelector('.rui-status-warn');
-        if (status && next > 14) {
-          status.className = 'rui-status-ok';
-          status.textContent = 'Active';
+        var warn = row.querySelector('.rui-status-warn');
+        if (warn && next > 14) {
+          warn.className = 'rui-status-ok';
+          warn.textContent = 'Active';
         }
+      });
+    });
+
+    // Interactive TV channel switcher
+    document.querySelectorAll('.tv-mini-thumb').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.tv-mini-thumb').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById('tv-bg').src = btn.getAttribute('data-img');
+        document.getElementById('tv-title').textContent = btn.getAttribute('data-title');
+        document.getElementById('tv-meta').textContent = btn.getAttribute('data-meta');
       });
     });
   </script>
