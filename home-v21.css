@@ -1269,3 +1269,462 @@ p { margin: 0; }
   .close-actions { width: 100%; flex-direction: column; align-items: stretch; gap: 14px; text-align: center; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
 }
+
+
+/* ==========================================================================
+   v21 UPGRADE: Rich Dark Plan Story (#plan) + Asymmetric Visual Bento (#includes)
+   ========================================================================== */
+
+.sec-plan {
+  background: #0D131D;
+  color: var(--text-light);
+  padding: 100px 0;
+  border-top: 1px solid var(--rule-dark);
+}
+.sec-plan .plan-head {
+  display: grid;
+  grid-template-columns: 6fr 6fr;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+.sec-plan .plan-head h2 { color: #FFFFFF; }
+.sec-plan .plan-head p {
+  font-size: 17px;
+  color: var(--text-light-muted);
+  max-width: 48ch;
+  justify-self: end;
+  line-height: 1.58;
+}
+
+/* 2x2 Large Broadcast Showcase Flow (richer, bigger product previews, zero tiny cards) */
+.plan-story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.story-card {
+  background: #121A27;
+  border: 1px solid rgba(238, 242, 247, 0.11);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.story-card.lead-stage {
+  border-color: rgba(25, 230, 193, 0.32);
+}
+.story-top {
+  padding: 22px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.story-step-tag {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: -0.01em;
+}
+.story-step-meta {
+  font-size: 12.5px;
+  color: var(--text-light-muted);
+}
+.story-copy {
+  padding: 10px 24px 20px;
+}
+.story-copy h3 {
+  font-size: 24px;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+.story-copy p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--text-light-muted);
+  line-height: 1.52;
+  max-width: 48ch;
+}
+
+.story-preview {
+  margin: 0 20px 20px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #0A0E14;
+  border: 1px solid rgba(238, 242, 247, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+}
+
+.sp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #121A27;
+  border: 1px solid rgba(238, 242, 247, 0.08);
+  font-size: 13.5px;
+  min-width: 0;
+}
+.sp-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #FFFFFF;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-left img {
+  height: 17px;
+  width: auto;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+}
+.sp-right-teal {
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.sp-right-amber {
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.sp-right-muted {
+  color: var(--text-light-muted);
+  font-size: 12.5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.sp-pill-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(25, 230, 193, 0.55);
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.sp-email-box {
+  background: #121A27;
+  border: 1px solid rgba(238, 242, 247, 0.09);
+  border-radius: 9px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+.sp-email-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(238, 242, 247, 0.08);
+  color: var(--text-light-muted);
+  font-size: 12px;
+}
+.sp-email-head strong { color: #FFFFFF; }
+.sp-email-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sp-chip {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #0A0E14;
+  border: 1px solid rgba(238, 242, 247, 0.12);
+  color: #EEF2F7;
+  font-size: 12px;
+  font-weight: 600;
+}
+.sp-chip.accent {
+  border-color: rgba(25, 230, 193, 0.45);
+  color: var(--teal);
+}
+
+/* Stage 4 Split: Mini Private Client Portal + Mini Cordless TV Screen */
+.sp-dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sp-mini-portal {
+  background: #121A27;
+  border: 1px solid rgba(238, 242, 247, 0.1);
+  border-radius: 9px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sp-mini-portal-top {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sp-mini-portal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-light-muted);
+}
+.sp-mini-portal-list span {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #0A0E14;
+  color: #EEF2F7;
+}
+.sp-mini-tv {
+  position: relative;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 3px solid #222D3F;
+  min-height: 118px;
+  background: #05070A;
+}
+.sp-mini-tv img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.74);
+}
+.sp-mini-tv-bar {
+  position: relative;
+  z-index: 2;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(10, 14, 20, 0.85), transparent);
+}
+.sp-mini-tv-bar .brand-svg { height: 14px; }
+.sp-mini-tv-live {
+  font-size: 10px;
+  font-weight: 700;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sp-mini-tv-live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.sp-mini-tv-foot {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  z-index: 2;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Section 2: What Your Reseller Plan Includes (Asymmetric Visual Bento on #F3F6FA)
+   ========================================================================== */
+.sec-includes {
+  background: #F3F6FA;
+  color: var(--text-dark);
+  padding: 96px 0;
+}
+.includes-head {
+  display: grid;
+  grid-template-columns: 6fr 6fr;
+  gap: 36px;
+  align-items: end;
+  margin-bottom: 42px;
+}
+.includes-head p {
+  font-size: 17px;
+  color: var(--text-dark-muted);
+  max-width: 46ch;
+  justify-self: end;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+}
+.bento-card {
+  border-radius: 16px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  overflow: hidden;
+}
+.bento-card.light {
+  background: #FFFFFF;
+  border: 1px solid #DCE3EC;
+  color: var(--text-dark);
+}
+.bento-card.dark {
+  background: #0A0E14;
+  border: 1px solid #1E2837;
+  color: #EEF2F7;
+}
+.bento-card.emerald {
+  background: #0D1F1D;
+  border: 1px solid rgba(25, 230, 193, 0.25);
+  color: #EEF2F7;
+}
+
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+
+.bento-copy h3 {
+  font-size: 23px;
+  line-height: 1.08;
+}
+.bento-copy p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.52;
+}
+.bento-card.light .bento-copy p { color: var(--text-dark-muted); }
+.bento-card.dark .bento-copy p,
+.bento-card.emerald .bento-copy p { color: var(--text-light-muted); }
+
+.bento-visual {
+  border-radius: 11px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.bento-card.light .bento-visual {
+  background: #0A0E14;
+  color: #EEF2F7;
+}
+.bento-card.dark .bento-visual {
+  background: #121A27;
+  border: 1px solid rgba(238, 242, 247, 0.08);
+}
+.bento-card.emerald .bento-visual {
+  background: #081413;
+  border: 1px solid rgba(25, 230, 193, 0.16);
+}
+
+.bv-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(238, 242, 247, 0.08);
+  font-size: 13px;
+  min-width: 0;
+}
+.bv-label {
+  color: var(--text-light-muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bv-strong {
+  color: #FFFFFF;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.bv-strong img { height: 15px; width: auto; }
+.bv-strong img.mono-inv { filter: brightness(0) invert(1); }
+.bv-teal { color: var(--teal); font-weight: 700; flex-shrink: 0; white-space: nowrap; }
+.bv-amber { color: var(--amber); font-weight: 700; flex-shrink: 0; white-space: nowrap; }
+
+.bv-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.bv-tile {
+  padding: 10px 8px;
+  border-radius: 7px;
+  background: #121A27;
+  border: 1px solid rgba(238, 242, 247, 0.09);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+.bv-tile small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--teal);
+}
+
+@media (max-width: 1040px) {
+  .sec-plan .plan-head,
+  .includes-head {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .sec-plan .plan-head p,
+  .includes-head p { justify-self: start; }
+  .plan-story-grid { grid-template-columns: 1fr; }
+  .span-7, .span-5, .span-6 { grid-column: span 12; }
+}
+
+@media (max-width: 640px) {
+  .sec-plan, .sec-includes { padding: 56px 0; }
+  .sec-plan .plan-head, .includes-head { margin-bottom: 26px; }
+  .plan-story-grid { gap: 16px; }
+  .story-top { padding: 16px 16px 0; }
+  .story-copy { padding: 8px 16px 16px; }
+  .story-copy h3 { font-size: 21px; }
+  .story-copy p { font-size: 14.5px; }
+  .story-preview { margin: 0 14px 14px; padding: 12px; }
+  .sp-row { padding: 9px 10px; font-size: 13px; }
+  .sp-dual { grid-template-columns: 1fr; }
+  .bento-grid { gap: 14px; }
+  .bento-card { padding: 20px 18px; gap: 16px; }
+  .bento-copy h3 { font-size: 21px; }
+  .bento-copy p { font-size: 14.5px; }
+  .bento-visual { padding: 12px; }
+  .bv-line { padding: 8px 10px; font-size: 12.5px; }
+  .bv-3col { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .bv-tile { padding: 8px 5px; font-size: 11px; }
+}
