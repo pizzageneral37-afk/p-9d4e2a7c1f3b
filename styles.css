@@ -2,11 +2,11 @@
    Palette: Cinema Obsidian (#06090F), Console Stage (#0E141F), Panel (#151D2C),
    Signal Mint (#19E6C1), Broadcast Amber (#F5A623), Crisp Ink (#F3F6FA) */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg-cinema: #06090F;
-  --bg-stage: #0E141F;
+  --bg-cinema: #0A0E14;
+  --bg-stage: #111722;
   --bg-panel: #151D2C;
   --bg-panel-hover: #1C2639;
   --border-subtle: rgba(243, 246, 250, 0.08);
@@ -16,7 +16,7 @@
   --signal-mint: #19E6C1;
   --signal-mint-hover: #2FF2CE;
   --signal-mint-dim: rgba(25, 230, 193, 0.12);
-  --amber-live: #F5A623;
+  --amber-live: #FFB020;
   --amber-dim: rgba(245, 166, 35, 0.14);
   --danger-red: #F45B69;
   --danger-dim: rgba(244, 91, 105, 0.14);
@@ -27,9 +27,9 @@
   --ink-secondary: #B4C0D3;
   --ink-muted: #7C8AA2;
 
-  --font-display: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Grotesk', ui-monospace, monospace;
 
   --radius-sm: 8px;
   --radius-md: 12px;

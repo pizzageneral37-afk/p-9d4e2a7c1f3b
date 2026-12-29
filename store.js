@@ -1,12 +1,12 @@
 /* Cordless Show v13 Shared Reactive Store
    Powers cross-portal logic between Reseller Portal, Client Portal, and Auth/Onboarding. */
 
-const STORAGE_KEY = "cordless_v13_state_v1";
+const STORAGE_KEY = "cordless_v18_state_v1";
 
 const DEFAULT_STATE = {
   reseller: {
     name: "Northstar Stream",
-    ownerName: "David Chen",
+    ownerName: "Partner #482",
     email: "david@northstarstream.tv",
     billingEmail: "billing@northstarstream.tv",
     telegram: "@northstar_tv",
@@ -18,10 +18,10 @@ const DEFAULT_STATE = {
   clients: [
     {
       id: "c1",
-      username: "marcus_tv",
-      firstName: "Marcus",
-      lastName: "Vega",
-      email: "marcus.vega@gmail.com",
+      username: "line_4821",
+      firstName: "Line",
+      lastName: "#4821",
+      email: "line4821@partner-mail.net",
       phone: "+1 415-890-2314",
       registered: "2026-09-12",
       daysLeft: 28,
@@ -29,10 +29,10 @@ const DEFAULT_STATE = {
     },
     {
       id: "c2",
-      username: "elena_stream",
-      firstName: "Elena",
-      lastName: "Rostova",
-      email: "elena.rostova@outlook.com",
+      username: "line_4822",
+      firstName: "Line",
+      lastName: "#4822",
+      email: "line4822@partner-mail.net",
       phone: "+1 312-409-8821",
       registered: "2026-10-04",
       daysLeft: 4,
@@ -40,10 +40,10 @@ const DEFAULT_STATE = {
     },
     {
       id: "c3",
-      username: "sofia_living",
-      firstName: "Sofia",
-      lastName: "Lind",
-      email: "sofia.lind@icloud.com",
+      username: "line_4823",
+      firstName: "Line",
+      lastName: "#4823",
+      email: "line4823@partner-mail.net",
       phone: "+46 70-442-1190",
       registered: "2026-07-02",
       daysLeft: 0,
@@ -51,10 +51,10 @@ const DEFAULT_STATE = {
     },
     {
       id: "c4",
-      username: "tariq_sports",
-      firstName: "Tariq",
-      lastName: "Mansour",
-      email: "tariq.m@proton.me",
+      username: "line_4824",
+      firstName: "Line",
+      lastName: "#4824",
+      email: "line4824@partner-mail.net",
       phone: "+44 7700-900412",
       registered: "2026-11-15",
       daysLeft: 42,
@@ -62,10 +62,10 @@ const DEFAULT_STATE = {
     },
     {
       id: "c5",
-      username: "hannah_home",
-      firstName: "Hannah",
-      lastName: "Park",
-      email: "hannah.park@gmail.com",
+      username: "line_4825",
+      firstName: "Line",
+      lastName: "#4825",
+      email: "line4825@partner-mail.net",
       phone: "+1 646-712-9034",
       registered: "2026-12-18",
       daysLeft: 14,
@@ -73,10 +73,10 @@ const DEFAULT_STATE = {
     },
     {
       id: "c6",
-      username: "devon_4k",
-      firstName: "Devon",
-      lastName: "Brooks",
-      email: "devon.brooks@yahoo.com",
+      username: "line_4826",
+      firstName: "Line",
+      lastName: "#4826",
+      email: "line4826@partner-mail.net",
       phone: "+1 214-550-7741",
       registered: "2026-08-19",
       daysLeft: 118,
@@ -84,10 +84,10 @@ const DEFAULT_STATE = {
     },
     {
       id: "c7",
-      username: "carlos_family",
-      firstName: "Carlos",
-      lastName: "Mendez",
-      email: "carlos.mendez@gmail.com",
+      username: "line_4827",
+      firstName: "Line",
+      lastName: "#4827",
+      email: "line4827@partner-mail.net",
       phone: "+1 305-881-6420",
       registered: "2026-12-26",
       daysLeft: 0,
@@ -107,11 +107,11 @@ const DEFAULT_STATE = {
     },
   ],
   ledger: [
-    { id: "l1", date: "2026-12-27 14:18", client: "marcus_tv", action: "Add days", delta: -30, clientDelta: "+30d", balanceAfter: 4280, note: "Monthly renewal" },
-    { id: "l2", date: "2026-12-26 21:05", client: "tariq_sports", action: "Auto-refill", delta: -60, clientDelta: "+60d", balanceAfter: 4310, note: "Triggered at 7d threshold" },
-    { id: "l3", date: "2026-12-25 16:40", client: "hannah_home", action: "Deduct days", delta: 15, clientDelta: "-15d", balanceAfter: 4370, note: "Plan adjustment returned to bank" },
+    { id: "l1", date: "2026-12-27 14:18", client: "line_4821", action: "Add days", delta: -30, clientDelta: "+30d", balanceAfter: 4280, note: "Monthly renewal" },
+    { id: "l2", date: "2026-12-26 21:05", client: "line_4824", action: "Auto-refill", delta: -60, clientDelta: "+60d", balanceAfter: 4310, note: "Triggered at 7d threshold" },
+    { id: "l3", date: "2026-12-25 16:40", client: "line_4825", action: "Deduct days", delta: 15, clientDelta: "-15d", balanceAfter: 4370, note: "Plan adjustment returned to bank" },
     { id: "l4", date: "2026-12-24 11:12", client: "Reseller Bank", action: "Crypto Top-Up", delta: 3000, clientDelta: "+3,000d", balanceAfter: 4355, note: "Order ORD-9402 (USDT TRC-20)" },
-    { id: "l5", date: "2026-12-22 09:30", client: "devon_4k", action: "Add days", delta: -90, clientDelta: "+90d", balanceAfter: 1355, note: "Quarterly top-up" },
+    { id: "l5", date: "2026-12-22 09:30", client: "line_4826", action: "Add days", delta: -90, clientDelta: "+90d", balanceAfter: 1355, note: "Quarterly top-up" },
   ],
   purchases: [
     { id: "ORD-9402", date: "2026-12-24 11:12", days: 3000, rate: "$0.32/d", usd: "$960.00", network: "USDT (TRC-20)", status: "Confirmed" },
