@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cordless Show | Reseller Streaming Platform</title>
   <link rel="icon" href="assets/icon.png" />
-  <link rel="stylesheet" href="home-v27.css" />
+  <link rel="stylesheet" href="home-v29.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I become a reseller?","acceptedAnswer":{"@type":"Answer","text":"Open a partner account using your reseller code or submit your details on the sign-up page. Once active, you sign straight into your reseller panel."}},{"@type":"Question","name":"How do reseller payments work?","acceptedAnswer":{"@type":"Answer","text":"Reseller packages are funded in Bitcoin (BTC) or Tether (USDT). Days credit directly to your reseller balance after confirmation."}},{"@type":"Question","name":"How do my clients get access?","acceptedAnswer":{"@type":"Answer","text":"Create a line in your panel and email your buyer their M3U entry link, FireStick setup code, install guides and private portal login."}},{"@type":"Question","name":"Which devices are supported?","acceptedAnswer":{"@type":"Answer","text":"Lines run on Fire TV, Android TV, Apple (Apple TV, iPhone and Mac), Windows and Kodi."}},{"@type":"Question","name":"Do my clients ever contact Cordless?","acceptedAnswer":{"@type":"Answer","text":"No. You sell under your own brand, own the buyer relationship and remain their sole point of contact."}},{"@type":"Question","name":"Who sets the retail price?","acceptedAnswer":{"@type":"Answer","text":"You set your own retail packages, collect payment directly from your buyers and keep the margin."}},{"@type":"Question","name":"How do renewals and top-ups work?","acceptedAnswer":{"@type":"Answer","text":"Renew or add days to any client line directly inside your reseller panel whenever a buyer extends."}},{"@type":"Question","name":"What support is included for resellers?","acceptedAnswer":{"@type":"Answer","text":"Partners have access to 24/7 partner support whenever a feed, line or device setup needs help."}}]}</script>
 </head>
 <body>
@@ -106,46 +106,118 @@
           </div>
         </div>
 
-        <div class="hero-product mock-ui" aria-label="How your client watches while you manage their line">
-          <div class="hp-pair-block">
-            <div class="hp-caption">Your client watches</div>
-            <div class="hero-tv">
-              <div class="hero-tv-screen">
-                <img class="bg-match" src="assets/posters/sports-football.jpg" alt="Live sports playing on Fire TV" />
-                <div class="hero-tv-scrim"></div>
-                <div class="hero-tv-top">
-                  <svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg>
-                  <span class="live-pill">LIVE</span>
-                </div>
-                <div class="hero-tv-foot hp-tv-foot-row">
-                  <div>
-                    <div class="hero-tv-title">Live sports on Fire TV</div>
-                    <div class="hero-tv-meta">Under your brand</div>
+        <div class="hero-product hero-v29 mock-ui" aria-label="Cordless reseller dashboard and client TV playing live sports">
+          <div class="hv29-stage">
+            <!-- BACK-RIGHT: Realistic TV playing live sports -->
+            <div class="hv29-tv-wrap">
+              <div class="hv29-tv-frame">
+                <div class="hv29-tv-screen">
+                  <img src="assets/posters/sports-football.jpg" alt="Live sports playing on TV" />
+                  <div class="hv29-tv-scrim"></div>
+                  <div class="hv29-tv-top">
+                    <svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg>
+                    <span class="live-pill">LIVE</span>
                   </div>
-                  <span class="hp-line-pill">line #4821 active</span>
                 </div>
+              </div>
+              <div class="hv29-tv-stand" aria-hidden="true"><span></span><span></span></div>
+              <img class="hv29-remote" src="assets/devices/firestick-remote.png" alt="" aria-hidden="true" />
+            </div>
+
+            <!-- FRONT-LEFT (DESKTOP): Realistic Laptop showing the actual Reseller Panel -->
+            <div class="hv29-laptop-wrap">
+              <div class="hv29-laptop-lid">
+                <div class="hv29-cam" aria-hidden="true"></div>
+                <div class="hv29-panel">
+                  <div class="hv29-side">
+                    <div class="hv29-side-logo"><svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg></div>
+                    <div class="hv29-bal">
+                      <span>Balance</span>
+                      <strong>1,420 days</strong>
+                    </div>
+                    <div class="hv29-nav">
+                      <span class="active">Client lines <em>7</em></span>
+                      <span>Client access</span>
+                      <span>Guides</span>
+                      <span>Buy days</span>
+                    </div>
+                  </div>
+                  <div class="hv29-main">
+                    <div class="hv29-main-head">
+                      <strong>Client lines</strong>
+                      <span class="hv29-add">+ Add client</span>
+                    </div>
+                    <div class="hv29-tbl">
+                      <div class="hv29-tr hv29-th">
+                        <span>Client</span>
+                        <span>Device</span>
+                        <span>Days</span>
+                        <span>Actions</span>
+                      </div>
+                      <div class="hv29-tr">
+                        <span class="hv29-cname">Client A</span>
+                        <span>Fire TV</span>
+                        <span><b class="ok">12d</b></span>
+                        <span class="hv29-acts"><i>+30d</i><em>Copy access</em></span>
+                      </div>
+                      <div class="hv29-tr">
+                        <span class="hv29-cname">Client B</span>
+                        <span>Android TV</span>
+                        <span><b class="ok">28d</b></span>
+                        <span class="hv29-acts"><i>+30d</i><em>Copy access</em></span>
+                      </div>
+                      <div class="hv29-tr">
+                        <span class="hv29-cname">Client C</span>
+                        <span>Apple TV</span>
+                        <span><b class="warn">4d</b></span>
+                        <span class="hv29-acts"><i>+30d</i><em>Copy access</em></span>
+                      </div>
+                      <div class="hv29-tr">
+                        <span class="hv29-cname">Client D</span>
+                        <span>Windows</span>
+                        <span><b class="ok">45d</b></span>
+                        <span class="hv29-acts"><i>+30d</i><em>Copy access</em></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="hv29-laptop-base" aria-hidden="true"><span class="hv29-notch"></span></div>
+            </div>
+
+            <!-- FRONT (MOBILE <= 640px): Crisp Phone Frame with Mobile Reseller Panel -->
+            <div class="hv29-phone-wrap" aria-hidden="true">
+              <div class="hv29-phone-frame">
+                <div class="hv29-phone-pill"></div>
+                <div class="hv29-phone-screen">
+                  <div class="hv29-ph-top">
+                    <svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg>
+                    <span class="hv29-ph-bal">1,420 days</span>
+                  </div>
+                  <div class="hv29-ph-head">
+                    <strong>Client lines</strong>
+                    <span class="hv29-add">+ Add client</span>
+                  </div>
+                  <div class="hv29-ph-rows">
+                    <div class="hv29-ph-row">
+                      <div><strong>Client A</strong><span>Fire TV, 12 days left</span></div>
+                      <span class="hv29-ph-btn">+30d</span>
+                    </div>
+                    <div class="hv29-ph-row">
+                      <div><strong>Client B</strong><span>Android TV, 28 days left</span></div>
+                      <span class="hv29-ph-btn">+30d</span>
+                    </div>
+                    <div class="hv29-ph-row">
+                      <div><strong>Client C</strong><span>Apple TV, 4 days left</span></div>
+                      <span class="hv29-ph-btn">+30d</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="hv29-phone-bar"></div>
               </div>
             </div>
           </div>
-
-          <div class="hp-connector" aria-hidden="true">
-            <span class="hp-conn-dot"></span>
-            <span class="hp-conn-line"></span>
-            <span class="hp-conn-dot"></span>
-          </div>
-
-          <div class="hp-pair-block">
-            <div class="hp-caption">You manage it here</div>
-            <div class="hero-panel-card hp-panel-clean" aria-label="Reseller panel line control">
-              <div class="hpc-clean-row">
-                <div class="hpc-clean-info">
-                  <span class="hpc-line-tag">line #4821</span>
-                  <span class="hpc-meta">Fire TV, 12 days left</span>
-                </div>
-                <a class="hpc-btn" href="reseller.html">Renew +30 days</a>
-              </div>
-            </div>
-          </div>
+          <div class="hv29-caption">Your panel. Their TV.</div>
         </div>
       </div>
 

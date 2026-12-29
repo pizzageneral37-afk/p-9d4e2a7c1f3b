@@ -2874,3 +2874,376 @@ p { margin: 0; }
   .hero-panel-card.hp-panel-clean { padding: 14px 14px !important; }
   .hpc-clean-row .hpc-btn { font-size: 12.5px; padding: 9px 12px; }
 }
+
+
+/* ===== v29 HERO COMPOSITION: LAPTOP RESELLER PANEL + OVERLAPPING LIVE TV ===== */
+.hero-grid {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr) !important;
+  gap: 36px !important;
+  align-items: center !important;
+}
+.hero-v29 {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+}
+.hv29-stage {
+  position: relative;
+  width: 100%;
+  padding-bottom: 4px;
+}
+
+/* Back-right TV */
+.hv29-tv-wrap {
+  position: relative;
+  width: 72%;
+  margin-left: auto;
+  z-index: 1;
+}
+.hv29-tv-frame {
+  background: #0D1219;
+  border: 2px solid #2A3444;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.58);
+}
+.hv29-tv-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #080C12;
+}
+.hv29-tv-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hv29-tv-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 11, 16, 0.62) 0%, rgba(7, 11, 16, 0.08) 45%, rgba(7, 11, 16, 0.35) 100%);
+}
+.hv29-tv-top {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hv29-tv-top .brand-svg { height: 22px; width: auto; }
+.hv29-tv-stand {
+  display: flex;
+  justify-content: space-between;
+  width: 58%;
+  margin: 0 auto;
+  padding-top: 2px;
+}
+.hv29-tv-stand span {
+  width: 28px;
+  height: 5px;
+  background: #232C3A;
+  border-radius: 0 0 4px 4px;
+}
+.hv29-remote {
+  position: absolute;
+  right: -12px;
+  bottom: -10px;
+  width: 44px;
+  height: auto;
+  transform: rotate(10deg);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65));
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Front-left Realistic Laptop */
+.hv29-laptop-wrap {
+  position: relative;
+  width: 88%;
+  margin-top: -118px;
+  z-index: 3;
+}
+.hv29-laptop-lid {
+  background: #0F151E;
+  border: 2px solid #303B4D;
+  border-bottom-width: 6px;
+  border-radius: 14px 14px 4px 4px;
+  padding: 10px 8px 8px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+  position: relative;
+}
+.hv29-cam {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2C3748;
+  margin: 0 auto 6px;
+}
+.hv29-laptop-base {
+  height: 11px;
+  width: 106%;
+  margin-left: -3%;
+  background: linear-gradient(180deg, #3A4659 0%, #1F2733 100%);
+  border-radius: 2px 2px 10px 10px;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+}
+.hv29-notch {
+  width: 64px;
+  height: 4px;
+  background: #141B24;
+  border-radius: 0 0 4px 4px;
+}
+
+/* Actual Reseller Panel inside Laptop */
+.hv29-panel {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  background: #0A0E14;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  overflow: hidden;
+  min-height: 238px;
+}
+.hv29-side {
+  background: #070B10;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hv29-side-logo .brand-svg { height: 15px; width: auto; display: block; }
+.hv29-bal {
+  background: #0E151F;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 6px 7px;
+}
+.hv29-bal span { display: block; font-size: 8.5px; color: #8E9CB0; }
+.hv29-bal strong { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 12px; color: #19E6C1; }
+.hv29-nav { display: flex; flex-direction: column; gap: 3px; }
+.hv29-nav span {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #8E9CB0;
+  padding: 5px 6px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hv29-nav span.active {
+  background: rgba(25, 230, 193, 0.14);
+  color: #19E6C1;
+}
+.hv29-nav em {
+  font-style: normal;
+  font-size: 8.5px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  padding: 1px 5px;
+  border-radius: 99px;
+}
+
+.hv29-main {
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+.hv29-main-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hv29-main-head strong {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: #FFFFFF;
+}
+.hv29-add {
+  background: #19E6C1;
+  color: #070B10;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.hv29-tbl {
+  background: #0E151F;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.hv29-tr {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr 0.55fr 1.55fr;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 10px;
+  color: #C4CFD9;
+}
+.hv29-tr.hv29-th {
+  border-top: 0;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 9px;
+  font-weight: 700;
+  color: #8E9CB0;
+  padding: 6px 9px;
+}
+.hv29-cname { font-weight: 700; color: #FFFFFF; white-space: nowrap; }
+.hv29-tr b { font-weight: 700; }
+.hv29-tr b.ok { color: #19E6C1; }
+.hv29-tr b.warn { color: #FFB020; }
+.hv29-acts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.hv29-acts i {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 700;
+  color: #19E6C1;
+  border: 1px solid rgba(25, 230, 193, 0.45);
+  background: rgba(25, 230, 193, 0.09);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.hv29-acts em {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 600;
+  color: #E5EDF6;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+/* Phone frame hidden on desktop, shown on small mobile */
+.hv29-phone-wrap { display: none; }
+
+/* Single short caption */
+.hv29-caption {
+  text-align: center;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: #EEF2F7;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+  .hv29-tv-wrap { width: 82%; }
+  .hv29-laptop-wrap { width: 92%; margin-top: -86px; }
+}
+
+@media (max-width: 640px) {
+  .hv29-tv-wrap { width: 100%; margin-left: 0; }
+  .hv29-tv-top .brand-svg { height: 18px; }
+  .hv29-remote { right: 6px; bottom: -14px; width: 34px; }
+  .hv29-laptop-wrap { display: none; }
+  .hv29-phone-wrap {
+    display: block;
+    position: relative;
+    z-index: 3;
+    max-width: 300px;
+    margin: -46px auto 0;
+  }
+  .hv29-phone-frame {
+    background: #0F151E;
+    border: 2px solid #303B4D;
+    border-radius: 26px;
+    padding: 8px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.72);
+  }
+  .hv29-phone-pill {
+    width: 54px;
+    height: 4px;
+    border-radius: 99px;
+    background: #273142;
+    margin: 2px auto 8px;
+  }
+  .hv29-phone-screen {
+    background: #0A0E14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hv29-ph-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hv29-ph-top .brand-svg { height: 16px; width: auto; }
+  .hv29-ph-bal {
+    font-size: 11px;
+    font-weight: 800;
+    color: #19E6C1;
+    background: rgba(25, 230, 193, 0.12);
+    padding: 3px 8px;
+    border-radius: 99px;
+  }
+  .hv29-ph-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hv29-ph-head strong {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: #FFFFFF;
+  }
+  .hv29-ph-rows { display: flex; flex-direction: column; gap: 7px; }
+  .hv29-ph-row {
+    background: #0E151F;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hv29-ph-row strong { display: block; font-size: 12.5px; color: #FFFFFF; }
+  .hv29-ph-row span { font-size: 11px; color: #9AA7B8; }
+  .hv29-ph-btn {
+    font-size: 11px !important;
+    font-weight: 800;
+    color: #19E6C1 !important;
+    border: 1px solid rgba(25, 230, 193, 0.45);
+    background: rgba(25, 230, 193, 0.1);
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .hv29-phone-bar {
+    width: 72px;
+    height: 4px;
+    border-radius: 99px;
+    background: #2C3748;
+    margin: 8px auto 2px;
+  }
+}
