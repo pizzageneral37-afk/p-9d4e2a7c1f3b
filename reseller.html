@@ -102,12 +102,12 @@
           <div class="invite-bar">
             <div>
               <div style="font-size:12.5px;color:var(--signal-mint);font-weight:700;margin-bottom:4px;">Private Client Invite Link &amp; Reseller Code</div>
-              <div class="mono" style="font-size:13.5px;color:var(--ink-primary);" id="invite-url-text">https://cordless.show/register?ref=NORTH-4821</div>
+              <div class="mono" style="font-size:13.5px;color:var(--ink-primary);" id="invite-url-text">https://myportal.cordless.show/?partner=NORTH-4821</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="badge badge-neutral mono" id="invite-code-pill">Code: NORTH-4821</span>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-link">Copy Invite Link</button>
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-code">Copy Code</button>
+              <span class="badge badge-neutral mono" id="invite-code-pill">Partner: NORTH-4821</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-link">Copy Portal Subdomain</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-code">Copy ID</button>
             </div>
           </div>
 
@@ -118,7 +118,7 @@
                 <h2 style="font-size:19px;">Assigned Clients</h2>
                 <div style="font-size:13px;color:var(--ink-muted);">Add or deduct days, configure auto-refill thresholds, and filter by status or expiry date.</div>
               </div>
-              <a href="client.html" class="btn btn-ghost btn-sm">Preview Client View</a>
+              
             </div>
 
             <div class="pill-tabs" id="status-pills">
@@ -547,7 +547,7 @@
       document.getElementById("topbar-brand-name").textContent = r.name;
       document.getElementById("topbar-days-bank").textContent = r.daysBank.toLocaleString();
       document.getElementById("sidebar-billing-email").textContent = r.billingEmail;
-      document.getElementById("invite-url-text").textContent = "https://cordless.show/register?ref=" + r.code;
+      document.getElementById("invite-url-text").textContent = "https://myportal.cordless.show/?partner=" + r.code;
       document.getElementById("invite-code-pill").textContent = "Code: " + r.code;
 
       const activeClients = state.clients.filter(c => S.getClientStatus(c) === "Active" || S.getClientStatus(c) === "Expiring");
@@ -745,8 +745,8 @@
       renderClientsTable();
     });
 
-    // Copy invite link / code
-    document.getElementById("btn-copy-link").addEventListener("click", () => S.copyText("https://cordless.show/register?ref=" + state.reseller.code, "Invite link"));
+    // Copy Portal Subdomain / code
+    document.getElementById("btn-copy-link").addEventListener("click", () => S.copyText("https://myportal.cordless.show/?partner=" + state.reseller.code, "Invite link"));
     document.getElementById("btn-copy-code").addEventListener("click", () => S.copyText(state.reseller.code, "Reseller code"));
 
     // Add / Deduct Days Drawer

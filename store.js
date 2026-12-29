@@ -229,7 +229,7 @@ function mountViewSwitcher(currentPage) {
       <a href="auth.html#register?ref=NORTH-4821" class="${currentPage === 'register' ? 'current' : ''}"><span>Invite Register</span><span>3</span></a>
       <a href="auth.html#apply" class="${currentPage === 'apply' ? 'current' : ''}"><span>Reseller Application</span><span>4</span></a>
       <a href="reseller.html" class="${currentPage === 'reseller' ? 'current' : ''}"><span>Reseller Portal</span><span>5</span></a>
-      <a href="client.html" class="${currentPage === 'client' ? 'current' : ''}"><span>Client Portal</span><span>6</span></a>
+      
       <button type="button" id="vs-reset-btn" style="border-top:1px solid rgba(255,255,255,0.08);margin-top:4px;padding-top:10px;color:#FFC462;">Reset Demo Data</button>
     </div>
     <button type="button" class="view-switcher-toggle" id="vs-toggle-btn">

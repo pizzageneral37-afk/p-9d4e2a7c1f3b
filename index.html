@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cordless Show | Live TV, Sports Nights, Movies and Series</title>
+  <title>Cordless Show | Reseller Streaming Infrastructure &amp; Partner Portal</title>
   <link rel="icon" href="assets/icon.png" />
-  <link rel="stylesheet" href="home-v15.css" />
+  <link rel="stylesheet" href="home-v16.css" />
 </head>
 <body>
   <header class="nav">
@@ -14,16 +14,15 @@
         <img src="assets/cordless-logo.svg" alt="Cordless Show" />
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#watch">What to Watch</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#devices">Devices</a>
-        <a href="#support">Support</a>
+        <a href="#portal">Reseller Portal</a>
+        <a href="#feeds">Global Feeds</a>
+        <a href="#delivery">How Delivery Works</a>
+        <a href="#support">24/7 Support</a>
         <a href="#faq">FAQ</a>
-        <a href="#reseller-program">Resellers</a>
       </nav>
       <div class="nav-actions">
-        <a href="auth.html#register?ref=NORTH-4821" class="btn btn-ghost btn-sm">Invite Code</a>
-        <a href="auth.html#login" class="btn btn-primary btn-sm">Client Sign In</a>
+        <a href="auth.html#login" class="btn btn-ghost btn-sm">Reseller Sign In</a>
+        <a href="auth.html#apply" class="btn btn-primary btn-sm">Open Reseller Account</a>
       </div>
     </div>
   </header>
@@ -33,611 +32,457 @@
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy">
-            <h1>Live TV, match nights, and 4K cinema on every screen.</h1>
+            <h1>Run your streaming business on Cordless infrastructure.</h1>
             <p class="hero-lead">
-              Watch live channels, weekend sports, movies, and full series across your living room TV, FireStick, phone, tablet, or browser. Sign in with credentials from your reseller and press play in minutes.
+              Cordless Show is built exclusively for resellers. Buy wholesale day stock, manage every subscriber from one dashboard, and send ready-to-use M3U or FireStick links with install guides while our team runs the feeds and 24/7 technical support.
             </p>
             <div class="hero-ctas">
-              <a href="auth.html#login" class="btn btn-primary">Client Sign In</a>
-              <a href="auth.html#register?ref=NORTH-4821" class="btn btn-outline">Register with Invite Code</a>
+              <a href="auth.html#apply" class="btn btn-primary">Open Reseller Account</a>
+              <a href="auth.html#login" class="btn btn-outline">Reseller Sign In</a>
             </div>
-            <p class="hero-sublink">
-              Selling streaming to your own clients? <a href="#reseller-program">See the reseller program</a>
+            <p class="hero-note">
+              Partner approval required. End viewers never deal with Cordless Show directly.
             </p>
           </div>
 
-          <div class="tv-hardware" aria-label="Cordless Show TV app preview">
-            <div class="tv-bezel">
-              <div class="tv-screen">
-                <div class="tv-topbar">
-                  <div class="tv-brand-mark">
-                    <img src="assets/cordless-logo.svg" alt="Cordless Show" />
-                  </div>
-                  <div class="tv-tabs" aria-hidden="true">
-                    <span class="is-active">Live TV</span>
-                    <span>Sports</span>
-                    <span>Movies</span>
-                    <span>Series</span>
-                    <span>Guide</span>
-                  </div>
-                  <div class="tv-clock">20:42</div>
-                </div>
-
-                <div class="tv-stage">
-                  <img id="tv-img" src="assets/genre-sports.jpg" alt="Live sports stadium broadcast preview" />
-                  <div class="tv-stage-scrim"></div>
-                  <div class="tv-hud-top">
-                    <span class="tv-live-tag"><i class="tv-live-dot"></i><span id="tv-badge">LIVE</span></span>
-                    <span class="tv-spec-tag" id="tv-spec">4K HDR · 60fps</span>
-                  </div>
-                  <div class="tv-hud-bottom">
-                    <div class="tv-now-meta">
-                      <div>
-                        <div class="tv-ch-num" id="tv-ch-num">CH 104 · SPORTS</div>
-                        <div class="tv-ch-title" id="tv-title">Saturday Night Match Feed</div>
-                        <div class="tv-ch-sub" id="tv-sub">Adaptive 60fps stream with instant channel switching</div>
-                      </div>
-                      <div class="tv-controls" aria-hidden="true">
-                        <span class="tv-ctrl-chip">CC</span>
-                        <span class="tv-ctrl-chip">5.1</span>
-                        <span class="tv-ctrl-chip">EPG</span>
-                      </div>
-                    </div>
-                    <div class="tv-scrubber"><div class="tv-scrubber-fill" id="tv-bar"></div></div>
-                  </div>
-                </div>
-
-                <div class="tv-rail" role="tablist" aria-label="Switch preview channel">
-                  <button type="button" class="tv-ch-btn is-active" data-ch="0" role="tab" aria-selected="true">
-                    <strong>Sports 1 HD</strong>
-                    <span>Match night 60fps</span>
-                  </button>
-                  <button type="button" class="tv-ch-btn" data-ch="1" role="tab" aria-selected="false">
-                    <strong>Cinema 4K</strong>
-                    <span>Late night films</span>
-                  </button>
-                  <button type="button" class="tv-ch-btn" data-ch="2" role="tab" aria-selected="false">
-                    <strong>Drama Series</strong>
-                    <span>Full seasons</span>
-                  </button>
-                  <button type="button" class="tv-ch-btn" data-ch="3" role="tab" aria-selected="false">
-                    <strong>Wild Earth</strong>
-                    <span>4K documentaries</span>
-                  </button>
-                </div>
+          <div class="console-frame" aria-label="Interactive Reseller Portal preview">
+            <div class="console-top">
+              <div class="console-brand">
+                <img src="assets/cordless-logo.svg" alt="" />
+                <span>Reseller Portal</span>
+              </div>
+              <div class="console-tabs" role="tablist">
+                <button type="button" class="console-tab active" data-ctab="clients" role="tab" aria-selected="true">Clients</button>
+                <button type="button" class="console-tab" data-ctab="autofill" role="tab" aria-selected="false">Auto-Refill</button>
+                <button type="button" class="console-tab" data-ctab="ledger" role="tab" aria-selected="false">Day Ledger</button>
               </div>
             </div>
-            <div class="tv-stand" aria-hidden="true"></div>
+
+            <div class="console-body">
+              <div class="console-summary">
+                <div class="summary-cell">
+                  <div class="summary-label">Day Balance</div>
+                  <div class="summary-val mint mono" id="demo-balance">4,280</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-label">Active Accounts</div>
+                  <div class="summary-val mono">64</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-label">Auto-Refill Rules</div>
+                  <div class="summary-val mono">18 ON</div>
+                </div>
+              </div>
+
+              <div class="console-panel" id="cpanel-clients">
+                <table class="console-table">
+                  <thead>
+                    <tr>
+                      <th>Subscriber</th>
+                      <th>Days Left</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono">north_401</td>
+                      <td class="mono" data-days="north_401">84 d</td>
+                      <td><span class="status-pill status-active">Active</span></td>
+                      <td><button type="button" class="mini-act" data-add-days="north_401">+30 d</button></td>
+                    </tr>
+                    <tr>
+                      <td class="mono">west_118</td>
+                      <td class="mono" data-days="west_118">4 d</td>
+                      <td><span class="status-pill status-low">Expiring</span></td>
+                      <td><button type="button" class="mini-act" data-add-days="west_118">+30 d</button></td>
+                    </tr>
+                    <tr>
+                      <td class="mono">metro_209</td>
+                      <td class="mono" data-days="metro_209">165 d</td>
+                      <td><span class="status-pill status-active">Active</span></td>
+                      <td><button type="button" class="mini-act" data-add-days="metro_209">+30 d</button></td>
+                    </tr>
+                    <tr>
+                      <td class="mono">coast_077</td>
+                      <td class="mono" data-days="coast_077">29 d</td>
+                      <td><span class="status-pill status-active">Active</span></td>
+                      <td><button type="button" class="mini-act" data-add-days="coast_077">+30 d</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="console-panel" id="cpanel-autofill" hidden>
+                <table class="console-table">
+                  <thead>
+                    <tr>
+                      <th>Subscriber</th>
+                      <th>Trigger</th>
+                      <th>Top-Up</th>
+                      <th>Rule</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono">north_401</td>
+                      <td>At 3 days left</td>
+                      <td class="mono">+30 d</td>
+                      <td><span class="status-pill status-active">Enabled</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono">metro_209</td>
+                      <td>At 5 days left</td>
+                      <td class="mono">+90 d</td>
+                      <td><span class="status-pill status-active">Enabled</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono">coast_077</td>
+                      <td>At 2 days left</td>
+                      <td class="mono">+30 d</td>
+                      <td><span class="status-pill status-active">Enabled</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="console-panel" id="cpanel-ledger" hidden>
+                <table class="console-table">
+                  <thead>
+                    <tr>
+                      <th>Entry</th>
+                      <th>Account</th>
+                      <th>Days</th>
+                      <th>Balance</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Wholesale package</td>
+                      <td class="mono">Stock</td>
+                      <td class="mono" style="color:var(--mint);">+1,000</td>
+                      <td class="mono">4,400</td>
+                    </tr>
+                    <tr>
+                      <td>Manual allocation</td>
+                      <td class="mono">north_401</td>
+                      <td class="mono">-90</td>
+                      <td class="mono">4,310</td>
+                    </tr>
+                    <tr>
+                      <td>Auto-refill run</td>
+                      <td class="mono">coast_077</td>
+                      <td class="mono">-30</td>
+                      <td class="mono">4,280</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="console-foot">
+                <span id="demo-status">Click +30 d on any row to test instant day allocation.</span>
+                <a href="reseller.html" style="color:var(--mint);font-weight:600;">Explore full portal</a>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="hero-strip">
-          <div class="hero-strip-item">
-            <strong>4K HDR at 60fps</strong>
-            <p>Adaptive playback tuned for fast live sports and movie nights on large screens.</p>
-          </div>
-          <div class="hero-strip-item">
-            <strong>Two-minute QR setup</strong>
-            <p>Sign in once inside your Client Portal, scan the pairing code, and start watching.</p>
-          </div>
-          <div class="hero-strip-item">
-            <strong>24/7 live tech chat</strong>
-            <p>Real Cordless technicians ready around the clock for apps, TV guides, and streams.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec-watch" id="watch">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Everything you want to watch, in one place.</h2>
-          <p>Switch cleanly between live weekend sports, on-demand films, full series, documentaries, and daily live channels without juggling separate apps.</p>
-        </div>
-
-        <div class="cinema-grid">
-          <article class="cinema-tile span-7">
-            <img src="assets/genre-sports.jpg" alt="Floodlit stadium pitch at night" />
-            <div class="cinema-tile-scrim"></div>
-            <div class="cinema-tile-body">
-              <h3>Live Sports and Match Nights</h3>
-              <p>Football, basketball, fight nights, and international tournaments in smooth 60fps playback.</p>
-            </div>
-          </article>
-
-          <article class="cinema-tile span-5">
-            <img src="assets/genre-cinema.jpg" alt="Rain-slicked city street at night" />
-            <div class="cinema-tile-scrim"></div>
-            <div class="cinema-tile-body">
-              <h3>Weekend Cinema</h3>
-              <p>Action, thrillers, comedy, and classics ready on demand in crisp 4K HDR.</p>
-            </div>
-          </article>
-
-          <article class="cinema-tile span-4">
-            <img src="assets/genre-series.jpg" alt="Coastal lighthouse at dusk" />
-            <div class="cinema-tile-scrim"></div>
-            <div class="cinema-tile-body">
-              <h3>Full Series</h3>
-              <p>Pick up right where you paused across TV, tablet, and phone.</p>
-            </div>
-          </article>
-
-          <article class="cinema-tile span-4">
-            <img src="assets/genre-docs.jpg" alt="Glacial river valley at sunset" />
-            <div class="cinema-tile-scrim"></div>
-            <div class="cinema-tile-body">
-              <h3>Nature and Documentaries</h3>
-              <p>Wildlife, history, travel, and deep-dive specials with sharp detail.</p>
-            </div>
-          </article>
-
-          <article class="cinema-tile span-4 epg-tile" aria-label="Live TV and Family channel guide preview">
-            <div>
-              <div class="epg-tile-head">
-                <span class="epg-live"><i class="tv-live-dot"></i> Live TV Guide</span>
-                <span>Now playing</span>
-              </div>
-              <div class="epg-rows">
-                <div class="epg-row">
-                  <span class="epg-row-ch">101</span>
-                  <div>
-                    <strong>World News Desk</strong>
-                    <small>Live headlines and weather</small>
-                  </div>
-                  <span class="epg-bar"><i style="width:74%"></i></span>
-                </div>
-                <div class="epg-row">
-                  <span class="epg-row-ch">208</span>
-                  <div>
-                    <strong>Family Movie Night</strong>
-                    <small>Animated adventure feature</small>
-                  </div>
-                  <span class="epg-bar"><i style="width:42%"></i></span>
-                </div>
-                <div class="epg-row">
-                  <span class="epg-row-ch">312</span>
-                  <div>
-                    <strong>Classic Comedy</strong>
-                    <small>Back-to-back evening episodes</small>
-                  </div>
-                  <span class="epg-bar"><i style="width:86%"></i></span>
-                </div>
-              </div>
-            </div>
-            <div class="epg-foot">
-              <h3>24/7 Live TV and Family</h3>
-              <p>News, entertainment, kids, and local channels inside one clean program guide.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec-steps" id="how-it-works">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Start watching in three steps.</h2>
-          <p>Cordless Show accounts are issued by authorized resellers. Once you have your login or invite code, setup takes about two minutes.</p>
-        </div>
-
-        <div class="steps-rail">
-          <div class="step-col">
-            <div class="step-num">1</div>
-            <h3>Get your access from a reseller</h3>
-            <p>Sign in with the username and password your reseller sent you, or create your account right away with a private invite code.</p>
-            <div class="step-note"><a href="auth.html#login">Client Sign In</a> or <a href="auth.html#register?ref=NORTH-4821">Use Invite Code</a></div>
-          </div>
-
-          <div class="step-col">
-            <div class="step-num">2</div>
-            <h3>Pair your TV, stick, or phone</h3>
-            <p>Open your Client Portal to grab the setup code for FireStick, Android TV, Apple TV, iOS, or desktop browser. QR pairing links the player fast.</p>
-            <div class="step-note"><a href="client.html">Preview Client Portal</a></div>
-          </div>
-
-          <div class="step-col">
-            <div class="step-num">3</div>
-            <h3>Press play with 24/7 backup</h3>
-            <p>Browse live channels, match nights, movies, and series. If you ever need help with an app or guide refresh, Cordless Tech Chat is online day and night.</p>
-            <div class="step-note">Live technical chat included on every account</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec-devices" id="devices">
-      <div class="wrap">
-        <div class="devices-grid">
-          <div class="devices-copy">
-            <h2>One account across every screen you own.</h2>
-            <p>No proprietary cable box required. Install the player on your living room TV and keep watching on your phone or laptop when you travel.</p>
-
-            <div class="device-list">
-              <div class="device-row">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
-                <div>
-                  <strong>Fire TV and FireStick</strong>
-                  <span>Fast Downloader install with Startup Show and Playberry guides.</span>
-                </div>
-              </div>
-              <div class="device-row">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 17h6"/></svg>
-                <div>
-                  <strong>Android TV and Mobile</strong>
-                  <span>Google TV boxes, Nvidia Shield, tablets, and Android phones.</span>
-                </div>
-              </div>
-              <div class="device-row">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18h4"/></svg>
-                <div>
-                  <strong>Apple TV, iPhone and iPad</strong>
-                  <span>QR code pairing for Startup Show with smooth AirPlay support.</span>
-                </div>
-              </div>
-              <div class="device-row">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg>
-                <div>
-                  <strong>Windows, Mac and Browser</strong>
-                  <span>Watch right inside your desktop browser or native player app.</span>
-                </div>
-              </div>
-              <div class="device-row">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2"/><circle cx="7.5" cy="12" r="1"/><path d="M14 12h3"/></svg>
-                <div>
-                  <strong>Kodi and Set-Top Boxes</strong>
-                  <span>Clean M3U and EPG links ready inside your Client Portal.</span>
-                </div>
-              </div>
-            </div>
-
-            <a href="client.html" class="btn btn-outline">Open Setup Guides</a>
-          </div>
-
-          <div class="device-stage" aria-label="Multi-device Cordless Show interface preview">
-            <div class="mock-tv">
-              <div class="mock-tv-bar">
-                <img src="assets/cordless-logo.svg" alt="Cordless Show" />
-                <span>Home · Live TV · Movies · Series</span>
-                <span>Account active</span>
-              </div>
-              <div class="mock-tv-body">
-                <div class="mock-row-label">Continue watching</div>
-                <div class="mock-posters">
-                  <div class="mock-poster mp-1">
-                    <span>Match Night</span>
-                    <small>Live · 60fps</small>
-                  </div>
-                  <div class="mock-poster mp-2">
-                    <span>Late Thriller</span>
-                    <small>4K HDR · 1h 48m</small>
-                  </div>
-                  <div class="mock-poster mp-3">
-                    <span>North Coast</span>
-                    <small>S2 E4 · 34m left</small>
-                  </div>
-                  <div class="mock-poster mp-4">
-                    <span>Deep Valley</span>
-                    <small>Documentary</small>
-                  </div>
-                </div>
-
-                <div class="mock-row-label">Live TV guide</div>
-                <div class="mock-epg-strip">
-                  <div class="mock-epg-cell">
-                    <strong>104 · Sports 1 HD</strong>
-                    <span>Evening Kickoff Live</span>
-                  </div>
-                  <div class="mock-epg-cell">
-                    <strong>202 · Cinema 4K</strong>
-                    <span>Weekend Feature</span>
-                  </div>
-                  <div class="mock-epg-cell">
-                    <strong>305 · World News</strong>
-                    <span>Live Desk Update</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="mock-phone" aria-label="Mobile QR pairing preview">
-              <div class="mock-phone-top">
-                <span>9:41</span>
-                <span>Client Portal</span>
-              </div>
-              <h4>Pair your TV</h4>
-              <p>Scan with your player app or type the code on your screen.</p>
-              <div class="qr-box" aria-hidden="true">
-                <i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i>
-                <i></i><i class="w"></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i>
-                <i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i>
-                <i class="w"></i><i class="w"></i><i class="w"></i><i></i><i class="w"></i><i class="w"></i><i class="w"></i>
-                <i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i>
-                <i></i><i class="w"></i><i></i><i class="w"></i><i class="w"></i><i></i><i class="w"></i>
-                <i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i>
-              </div>
-              <div class="mock-phone-code">CRDL-4821</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec-features" id="features">
-      <div class="wrap">
-        <div class="features-grid">
-          <div class="features-sticky">
-            <h2>Built for steady streams, not troubleshooting.</h2>
-            <p>We focus on the unglamorous details that matter when you sit down to watch: clean picture, reliable guides, and fast help when you need it.</p>
-          </div>
-
-          <div class="spec-list">
-            <div class="spec-item">
-              <h3>Adaptive 4K and 60fps playback</h3>
-              <p>Streams adjust cleanly to your home Wi-Fi or mobile data so weekend matches stay smooth without constant buffering or quality drops.</p>
-            </div>
-            <div class="spec-item">
-              <h3>Clear live TV guide</h3>
-              <p>See what is on right now and what starts next across live channels, with fast search and favorites inside your player.</p>
-            </div>
-            <div class="spec-item">
-              <h3>Visible days remaining</h3>
-              <p>Your Client Portal shows your exact remaining days of service and your reseller contact email clearly, with no guesswork.</p>
-            </div>
-            <div class="spec-item">
-              <h3>Dedicated 24/7 tech chat</h3>
-              <p>Need help installing on a new FireStick or refreshing your channel guide? Message Cordless Tech Chat straight from your portal.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sample viewer quotes for design layout -->
-    <section class="sec-reviews" id="reviews">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>How households use Cordless Show.</h2>
-          <p>Notes from everyday viewers streaming live matches, movies, and series across Fire TV, Apple devices, Android TV, and desktop.</p>
-        </div>
-
-        <div class="quotes-grid">
-          <article class="quote-item is-lead">
-            <p class="quote-text">"Setup on my living room FireStick took less than three minutes using the Downloader guide in the portal. Saturday matches play clean in 60fps without lag."</p>
-            <div class="quote-meta">
-              <strong>Marcus D.</strong>
-              <span>Austin, TX · FireStick 4K</span>
-            </div>
-          </article>
-
-          <article class="quote-item">
-            <p class="quote-text">"QR pairing for Startup Show worked on the first try. I watch series on our TV at home and pick up the same episode on my iPad when I travel."</p>
-            <div class="quote-meta">
-              <strong>Rachel K.</strong>
-              <span>Toronto, ON · Apple TV and iPad</span>
-            </div>
-          </article>
-
-          <article class="quote-item">
-            <p class="quote-text">"Got stuck refreshing my TV guide on a Sunday evening and tech chat walked me through it in two minutes. Having real support online late at night makes a big difference."</p>
-            <div class="quote-meta">
-              <strong>Devon P.</strong>
-              <span>Manchester, UK · Android TV</span>
-            </div>
-          </article>
-
-          <article class="quote-item">
-            <p class="quote-text">"Even my parents navigate the channel guide without calling me. Checking remaining days in the portal is simple too."</p>
-            <div class="quote-meta">
-              <strong>Sofia R.</strong>
-              <span>Miami, FL · Smart TV and iPhone</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec-support" id="support">
-      <div class="wrap">
-        <div class="support-grid">
-          <div class="support-copy">
-            <h2>Real technical help whenever you sit down to watch.</h2>
-            <p>You are never left digging through outdated forums. Every active Cordless Show account includes direct access to live technical chat.</p>
-
-            <ul class="support-points">
-              <li><strong>Guided app installs:</strong> Step-by-step setup for FireStick, Android TV, Apple TV, iOS, and browser.</li>
-              <li><strong>Stream and guide checks:</strong> Fast fixes for sound sync, subtitles, playlist refresh, or missing guide data.</li>
-              <li><strong>Open day and night:</strong> Cordless handles technical questions 24/7 while your reseller handles days and renewals.</li>
-            </ul>
-
-            <a href="client.html" class="btn btn-primary">Open Client Support</a>
-          </div>
-
-          <div class="chat-window" aria-label="Sample 24/7 Cordless tech support conversation">
-            <div class="chat-head">
-              <strong>Cordless 24/7 Tech Chat</strong>
-              <span class="chat-status"><i></i> Online now</span>
-            </div>
-            <div class="chat-body">
-              <div class="chat-msg user">
-                <small>You · 20:14</small>
-                Hi, I just got a new FireStick 4K for the bedroom TV. Which app should I install first?
-              </div>
-              <div class="chat-msg agent">
-                <small>Cordless Support · 20:15</small>
-                Welcome. Open the Downloader app on your FireStick, enter the Playberry code from your Client Portal, and sign in with your Cordless login.
-              </div>
-              <div class="chat-msg user">
-                <small>You · 20:17</small>
-                Installed and signed in. The live guide loaded right away, thanks.
-              </div>
-              <div class="chat-msg agent">
-                <small>Cordless Support · 20:17</small>
-                Glad it is up and running. Reach out anytime if you add another screen.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec-faq" id="faq">
-      <div class="wrap">
-        <div class="faq-wrap">
-          <h2>Frequently asked questions.</h2>
-          <p>Clear answers on viewer access, supported screens, 24/7 technical support, and reseller accounts.</p>
-
-          <div class="faq-list">
-            <details open>
-              <summary>How do I get a Cordless Show viewer account?</summary>
-              <p>Viewer accounts are provided through authorized Cordless resellers. Use the login your reseller gave you on Client Sign In, or register right away if they sent you a private invite code.</p>
-            </details>
-            <details>
-              <summary>Which devices and apps work with Cordless Show?</summary>
-              <p>Cordless Show runs on Amazon FireStick and Fire TV, Android TV and mobile phones, iPhone, iPad, Apple TV, Windows, Mac, desktop web browsers, and Kodi. Setup guides live inside your Client Portal.</p>
-            </details>
-            <details>
-              <summary>How long does setup take on a Smart TV or FireStick?</summary>
-              <p>Most viewers finish in two to three minutes using the QR code pairing or Downloader guide inside the Client Portal.</p>
-            </details>
-            <details>
-              <summary>Who helps me if I have a technical issue?</summary>
-              <p>Cordless 24/7 Tech Chat handles all app installation, device pairing, guide refresh, and stream troubleshooting. Your reseller only handles your days and renewals.</p>
-            </details>
-            <details>
-              <summary>How do I see how many streaming days I have left?</summary>
-              <p>Sign in to your Client Portal anytime to see your exact remaining days, your setup links, and your reseller billing contact.</p>
-            </details>
-            <details>
-              <summary>Can I become an authorized Cordless Show reseller?</summary>
-              <p>Yes. Apply through the reseller program below to buy wholesale streaming day packs in bulk, set your own retail pricing, and manage clients from the Reseller Portal.</p>
-            </details>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec-reseller" id="reseller-program">
-      <div class="wrap">
-        <div class="reseller-grid">
-          <div class="reseller-copy">
-            <div class="reseller-label">Reseller program</div>
-            <h2>Sell streaming under your own brand.</h2>
-            <p>Build your own customer base without running servers or late-night tech support. Buy wholesale streaming days in bulk, set your own retail pricing, and manage every client from one portal.</p>
-
-            <div class="reseller-list">
-              <div class="reseller-item">
-                <strong>Wholesale day packs with volume savings</strong>
-                <span>Purchase streaming days in bulk packs where larger volume tiers lower your cost per day automatically.</span>
-              </div>
-              <div class="reseller-item">
-                <strong>Instant allocation and automated refills</strong>
-                <span>Add or deduct days in one click, share your private invite link, and set auto-refill rules so active viewers stay online.</span>
-              </div>
-              <div class="reseller-item">
-                <strong>We handle 24/7 viewer technical support</strong>
-                <span>Your billing contact stays on client accounts for renewals while Cordless Tech Chat handles every device setup and stream question.</span>
-              </div>
-            </div>
-
-            <div class="reseller-ctas">
-              <a href="auth.html#apply" class="btn btn-primary">Apply as a Reseller</a>
-              <a href="reseller.html" class="btn btn-outline">Preview Reseller Portal</a>
-            </div>
-          </div>
-
-          <div class="portal-preview" aria-label="Reseller Portal dashboard preview">
-            <div class="portal-bar">
-              <span class="portal-bar-url">cordless.show/reseller</span>
-              <span class="portal-bar-status">Wholesale Bank Active</span>
-            </div>
-
-            <div class="portal-metrics">
-              <div class="portal-metric">
-                <span>Days Bank</span>
-                <strong class="is-accent">4,280</strong>
-              </div>
-              <div class="portal-metric">
-                <span>Active Clients</span>
-                <strong>48</strong>
-              </div>
-              <div class="portal-metric">
-                <span>Auto-Refills</span>
-                <strong>12 rules</strong>
-              </div>
-            </div>
-
-            <table class="portal-table">
-              <thead>
-                <tr>
-                  <th>Client</th>
-                  <th>Days Left</th>
-                  <th>Status</th>
-                  <th>Auto-Refill</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>marcus_tv</td>
-                  <td>28d</td>
-                  <td class="status-ok">Active</td>
-                  <td>ON (+30d)</td>
-                </tr>
-                <tr>
-                  <td>elena_stream</td>
-                  <td>4d</td>
-                  <td class="status-warn">Expiring</td>
-                  <td>OFF</td>
-                </tr>
-                <tr>
-                  <td>devon_4k</td>
-                  <td>118d</td>
-                  <td class="status-ok">Active</td>
-                  <td>ON (+90d)</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <div class="portal-packs">
-              <div class="portal-packs-head">
-                <strong>Wholesale Day Packs</strong>
-                <span>More days lowers cost per day</span>
-              </div>
-              <div class="pack-tiers">
-                <div class="pack-tier">
-                  <strong>Starter</strong>
-                  <span>Base tier</span>
-                </div>
-                <div class="pack-tier">
-                  <strong>Growth</strong>
-                  <span>Volume tier</span>
-                </div>
-                <div class="pack-tier">
-                  <strong>Scale</strong>
-                  <span>Lower per day</span>
-                </div>
-                <div class="pack-tier is-best">
-                  <strong>Pro Volume</strong>
-                  <span>Best per day</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec-cta">
-      <div class="wrap">
-        <div class="cta-row">
           <div>
-            <h2>Ready to press play?</h2>
-            <p>Sign in with the credentials from your reseller or activate your private invite code to start streaming across every screen.</p>
+            <h3>Wholesale day stock</h3>
+            <p>Keep a shared balance of streaming days in your reseller account and allocate or deduct days for any subscriber in seconds.</p>
           </div>
-          <div class="cta-actions">
-            <a href="auth.html#login" class="btn btn-primary">Client Sign In</a>
-            <a href="auth.html#register?ref=NORTH-4821" class="btn btn-outline">Register with Invite Code</a>
+          <div>
+            <h3>Complete client ownership</h3>
+            <p>You handle pricing, billing, and renewals. Cordless never contacts your buyers or shows retail offers anywhere.</p>
           </div>
+          <div>
+            <h3>24/7 technical backup</h3>
+            <p>Dedicated streaming engineers monitor live feeds and resolve setup or playback tickets for your accounts around the clock.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portal">
+      <div class="wrap">
+        <div class="split-grid">
+          <div>
+            <h2>One system to manage every subscriber and renewal.</h2>
+            <p style="margin:18px 0 0;color:var(--ink-2);font-size:16px;line-height:1.65;">
+              Run your entire operation from the Cordless Reseller Portal. Create subscriber logins, add or deduct days, schedule automatic refills, and audit every transaction in a single day ledger.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <strong>Instant account provisioning</strong>
+                <span>Create a subscriber username and password, assign their initial days, and generate their M3U and FireStick entry link immediately.</span>
+              </li>
+              <li>
+                <strong>Flexible day adjustments</strong>
+                <span>Add renewal days or deduct unused days back into your stock pool with every change logged to your ledger.</span>
+              </li>
+              <li>
+                <strong>Automated refill rules</strong>
+                <span>Set low-day thresholds on long-term accounts so your best buyers stay active without manual intervention.</span>
+              </li>
+              <li>
+                <strong>Clean client handoff</strong>
+                <span>Email each buyer their login credentials, M3U or FireStick link, and step-by-step device install guides in one message.</span>
+              </li>
+            </ul>
+            <a href="reseller.html" class="btn btn-outline">Open Reseller Portal Preview</a>
+          </div>
+
+          <div class="handoff-card" aria-label="Subscriber handoff package preview">
+            <div class="handoff-head">
+              <strong>Subscriber Handoff Package</strong>
+              <span class="status-pill status-active">Ready to send</span>
+            </div>
+            <div class="handoff-grid">
+              <div class="handoff-field">
+                <div class="handoff-label">Username</div>
+                <div class="handoff-row"><code id="h-user">north_401</code></div>
+              </div>
+              <div class="handoff-field">
+                <div class="handoff-label">Days Allocated</div>
+                <div class="handoff-row"><code>90 days</code></div>
+              </div>
+            </div>
+            <div class="handoff-field">
+              <div class="handoff-label">M3U Playlist Entry Link</div>
+              <div class="handoff-row">
+                <code id="h-m3u">https://edge.cordless.show/get.php?u=north_401&amp;t=88a4c2f9</code>
+                <button type="button" class="mini-act" data-copy="h-m3u">Copy</button>
+              </div>
+            </div>
+            <div class="handoff-field">
+              <div class="handoff-label">FireStick Downloader Code</div>
+              <div class="handoff-row">
+                <code id="h-fire">482910 (Cordless Player APK)</code>
+                <button type="button" class="mini-act" data-copy="h-fire">Copy</button>
+              </div>
+            </div>
+            <div class="handoff-field" style="margin-bottom:0;">
+              <div class="handoff-label">Private Client Portal Address</div>
+              <div class="handoff-row">
+                <code id="h-portal">https://myportal.cordless.show</code>
+                <button type="button" class="mini-act" data-copy="h-portal">Copy</button>
+              </div>
+            </div>
+            <p class="handoff-note">
+              Your buyer signs in on the separate client subdomain to view only three things: their entry link, remaining days, and install guides. Nothing on the main Cordless site links to it.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="feeds">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Feeds from the biggest events worldwide.</h2>
+          <p>
+            Give your subscribers reliable 4K HDR and 60fps feeds across major global sports nights, live international TV, cinema releases, and complete series without building your own headend.
+          </p>
+        </div>
+
+        <div class="mosaic">
+          <article class="tile tile-wide">
+            <img src="assets/genre-sports.jpg" alt="Stadium under floodlights for global live sports feeds" />
+            <div class="tile-scrim"></div>
+            <div class="tile-copy">
+              <h3>Global Match Nights and Live Sports</h3>
+              <p>High-bitrate 60fps feeds engineered for peak weekend traffic, international fixtures, and major fight cards.</p>
+            </div>
+          </article>
+
+          <article class="tile tile-med">
+            <img src="assets/genre-cinema.jpg" alt="Cinema feeds in 4K" />
+            <div class="tile-scrim"></div>
+            <div class="tile-copy">
+              <h3>On-Demand Cinema</h3>
+              <p>Curated movie library updated continuously with multi-language audio and subtitle tracks.</p>
+            </div>
+          </article>
+
+          <article class="tile tile-third">
+            <img src="assets/genre-series.jpg" alt="Complete TV series seasons" />
+            <div class="tile-scrim"></div>
+            <div class="tile-copy">
+              <h3>Complete Series</h3>
+              <p>Full seasons organized cleanly so subscribers resume episodes across devices without broken links.</p>
+            </div>
+          </article>
+
+          <article class="tile tile-third">
+            <img src="assets/genre-docs.jpg" alt="Nature and documentary feeds" />
+            <div class="tile-scrim"></div>
+            <div class="tile-copy">
+              <h3>International Live TV</h3>
+              <p>News, regional broadcasts, documentaries, and family programming across North America, Europe, and beyond.</p>
+            </div>
+          </article>
+
+          <article class="tile tile-third guide-tile">
+            <div class="guide-list">
+              <div class="guide-row">
+                <div>
+                  <div class="guide-ch">FEED 104</div>
+                  <div class="guide-title">Saturday Stadium Main</div>
+                </div>
+                <span class="guide-meta">4K 60fps</span>
+              </div>
+              <div class="guide-row">
+                <div>
+                  <div class="guide-ch">FEED 212</div>
+                  <div class="guide-title">Championship Arena</div>
+                </div>
+                <span class="guide-meta">HD 60fps</span>
+              </div>
+              <div class="guide-row">
+                <div>
+                  <div class="guide-ch">FEED 308</div>
+                  <div class="guide-title">Global News Desk</div>
+                </div>
+                <span class="guide-meta">24/7 Live</span>
+              </div>
+            </div>
+            <div>
+              <h3>EPG and Multi-Device Ready</h3>
+              <p style="margin:6px 0 0;font-size:14px;color:var(--ink-2);line-height:1.5;">Works out of the box on FireStick, Android TV, Apple TV, iOS, Windows, and Mac players.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="delivery">
+      <div class="wrap">
+        <div class="spec-grid">
+          <div>
+            <h2>You own the buyer. We run the backend.</h2>
+            <p style="margin:18px 0 0;color:var(--ink-2);font-size:16px;line-height:1.65;">
+              No confusing retail storefronts or split loyalty. Cordless Show operates strictly as your wholesale infrastructure partner from account approval to daily stream delivery.
+            </p>
+          </div>
+          <div class="spec-rows">
+            <div class="spec-row">
+              <strong>Partner onboarding</strong>
+              <p>Submit your reseller application with your expected volume and contact handle. Once approved in our partner CRM, your wholesale balance and portal unlock.</p>
+            </div>
+            <div class="spec-row">
+              <strong>Wholesale day packages</strong>
+              <p>Top up your account balance whenever you need stock. Days stay in your pool until you assign them to active subscribers, with no forced retail pricing.</p>
+            </div>
+            <div class="spec-row">
+              <strong>Direct link delivery</strong>
+              <p>You collect payment from your buyer directly, activate their account in the portal, and email them their M3U or FireStick link plus device install guides.</p>
+            </div>
+            <div class="spec-row">
+              <strong>Isolated client subdomain</strong>
+              <p>Clients only ever visit the standalone subdomain you send them. It displays their entry link, remaining days, and download guides, with nothing else to distract or confuse them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="wrap">
+        <div class="split-grid">
+          <div>
+            <h2>24/7 technical support for you and your subscribers.</h2>
+            <p style="margin:18px 0 0;color:var(--ink-2);font-size:16px;line-height:1.65;">
+              When a big match starts or a subscriber needs help loading an M3U playlist on a new FireStick, our technical desk is online around the clock so you are never stuck troubleshooting alone.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <strong>Live stream monitoring</strong>
+                <span>Engineers watch primary and backup routes during major global events and switch feeds proactively before your buyers notice.</span>
+              </li>
+              <li>
+                <strong>Device and app setup help</strong>
+                <span>Fast answers for FireStick Downloader codes, Android TV players, Apple TV setup, and EPG refresh issues.</span>
+              </li>
+              <li>
+                <strong>Direct partner escalation</strong>
+                <span>Reach our technical operations desk anytime while keeping all billing and renewal conversations strictly between you and your buyer.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="support-thread" aria-label="24/7 Partner Technical Support preview">
+            <div class="support-bar">
+              <span>Cordless Partner Tech Desk</span>
+              <span class="live-tag"><span class="live-dot"></span> Online 24/7</span>
+            </div>
+            <div class="support-msgs">
+              <div class="msg msg-partner">
+                <span class="msg-meta">Reseller Partner, 20:14</span>
+                Account west_118 just switched to a new FireStick 4K Max. Can you confirm the latest Downloader code and refresh their EPG?
+              </div>
+              <div class="msg msg-ops">
+                <span class="msg-meta">Cordless Tech Ops, 20:15</span>
+                Checked west_118. EPG cache is refreshed and active. Send them Downloader code 482910 and their existing M3U link from your portal.
+              </div>
+              <div class="msg msg-partner">
+                <span class="msg-meta">Reseller Partner, 20:18</span>
+                Loaded on their TV and the match feed is running smooth in 60fps. Thanks for the quick turnaround.
+              </div>
+              <div class="msg msg-ops">
+                <span class="msg-meta">Cordless Tech Ops, 20:18</span>
+                Anytime. We are monitoring tonight's stadium feeds live if anything else comes up.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="faq-head">
+          <h2>Reseller questions, answered plainly.</h2>
+          <p>Everything you need to know about opening a partner account, managing days, and delivering access to your buyers.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I open a Cordless Show reseller account?</summary>
+            <p>Click Open Reseller Account and submit your partner details and estimated subscriber volume. Our team reviews every application and activates approved resellers inside the partner portal.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do my clients ever deal with Cordless Show directly?</summary>
+            <p>No. Cordless Show is reseller-only. You set your own prices, collect payment directly from your clients, and send them their login details, M3U or FireStick link, and install guides.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What do my clients see when they open their access link?</summary>
+            <p>You send each client their private subdomain address along with their username and password. That standalone page shows only three things: their entry link, their remaining days, and download guides for their devices.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do wholesale days and auto-refill work?</summary>
+            <p>You fund a shared balance of streaming days in your reseller portal and allocate days to each subscriber as needed. You can also turn on auto-refill rules so selected accounts top up automatically before they expire.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which devices are supported for my subscribers?</summary>
+            <p>Subscribers can watch on FireStick, Android TV, Google TV, Apple TV, iPhone, iPad, Windows, Mac, and standard M3U-compatible smart TV players.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is wholesale pricing shared?</summary>
+            <p>Wholesale day packages are shared directly inside the Reseller Portal once your partner application is approved, based on your expected monthly volume.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap cta-inner">
+        <div>
+          <h2>Ready to start bringing clients onto Cordless Show?</h2>
+          <p>Apply for partner access to unlock the Reseller Portal, wholesale day stock, and 24/7 technical support.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="auth.html#apply" class="btn btn-primary">Open Reseller Account</a>
+          <a href="auth.html#login" class="btn btn-outline">Reseller Sign In</a>
         </div>
       </div>
     </section>
@@ -646,15 +491,13 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div class="footer-left">
-        <a href="index.html" aria-label="Cordless Show Home">
-          <img src="assets/cordless-logo.svg" alt="Cordless Show" />
-        </a>
-        <span>24/7 Tech Support: support@cordless.show</span>
+        <img src="assets/cordless-logo.svg" alt="Cordless Show" />
+        <span>Reseller Partner Infrastructure</span>
       </div>
       <div class="footer-links">
-        <a href="auth.html#login">Client Sign In</a>
-        <a href="auth.html#register?ref=NORTH-4821">Invite Register</a>
-        <a href="auth.html#apply">Become a Reseller</a>
+        <a href="auth.html#login">Reseller Sign In</a>
+        <a href="auth.html#apply">Open Reseller Account</a>
+        <a href="reseller.html">Reseller Portal</a>
         <a href="#faq">FAQ</a>
       </div>
     </div>
@@ -662,76 +505,56 @@
 
   <script>
     (function () {
-      var channels = [
-        {
-          img: 'assets/genre-sports.jpg',
-          alt: 'Live sports stadium broadcast preview',
-          badge: 'LIVE',
-          spec: '4K HDR · 60fps',
-          num: 'CH 104 · SPORTS',
-          title: 'Saturday Night Match Feed',
-          sub: 'Adaptive 60fps stream with instant channel switching',
-          bar: '68%'
-        },
-        {
-          img: 'assets/genre-cinema.jpg',
-          alt: 'Late night cinema preview',
-          badge: 'ON DEMAND',
-          spec: '4K HDR · 5.1',
-          num: 'CH 202 · CINEMA',
-          title: 'Late Night Feature',
-          sub: 'On-demand movies with multi-language subtitles',
-          bar: '44%'
-        },
-        {
-          img: 'assets/genre-series.jpg',
-          alt: 'Drama series preview',
-          badge: 'SERIES',
-          spec: '4K HDR · Dolby',
-          num: 'CH 219 · SERIES',
-          title: 'North Coast · Season 2',
-          sub: 'Resume on any TV, tablet, or phone in your home',
-          bar: '81%'
-        },
-        {
-          img: 'assets/genre-docs.jpg',
-          alt: 'Nature documentary preview',
-          badge: 'LIVE',
-          spec: '4K HDR · 60fps',
-          num: 'CH 308 · DOCS',
-          title: 'Wild Earth: Glacial Valleys',
-          sub: 'Nature, science, and travel specials on demand',
-          bar: '55%'
-        }
-      ];
-
-      var btns = document.querySelectorAll('.tv-ch-btn');
-      var imgEl = document.getElementById('tv-img');
-      var badgeEl = document.getElementById('tv-badge');
-      var specEl = document.getElementById('tv-spec');
-      var numEl = document.getElementById('tv-ch-num');
-      var titleEl = document.getElementById('tv-title');
-      var subEl = document.getElementById('tv-sub');
-      var barEl = document.getElementById('tv-bar');
-
-      btns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var c = channels[Number(btn.getAttribute('data-ch'))];
-          if (!c) return;
-          btns.forEach(function (b) {
-            b.classList.remove('is-active');
-            b.setAttribute('aria-selected', 'false');
+      const tabs = document.querySelectorAll("[data-ctab]");
+      const panels = {
+        clients: document.getElementById("cpanel-clients"),
+        autofill: document.getElementById("cpanel-autofill"),
+        ledger: document.getElementById("cpanel-ledger"),
+      };
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-ctab");
+          tabs.forEach((t) => {
+            const active = t === btn;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", active ? "true" : "false");
           });
-          btn.classList.add('is-active');
-          btn.setAttribute('aria-selected', 'true');
-          imgEl.src = c.img;
-          imgEl.alt = c.alt;
-          badgeEl.textContent = c.badge;
-          specEl.textContent = c.spec;
-          numEl.textContent = c.num;
-          titleEl.textContent = c.title;
-          subEl.textContent = c.sub;
-          barEl.style.width = c.bar;
+          Object.entries(panels).forEach(([key, el]) => {
+            if (el) el.hidden = key !== target;
+          });
+        });
+      });
+
+      let balance = 4280;
+      const daysState = { north_401: 84, west_118: 4, metro_209: 165, coast_077: 29 };
+      const balEl = document.getElementById("demo-balance");
+      const statusEl = document.getElementById("demo-status");
+
+      document.querySelectorAll("[data-add-days]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-add-days");
+          if (!id || balance < 30) return;
+          balance -= 30;
+          daysState[id] += 30;
+          if (balEl) balEl.textContent = balance.toLocaleString("en-US");
+          const cell = document.querySelector('[data-days="' + id + '"]');
+          if (cell) cell.textContent = daysState[id] + " d";
+          if (statusEl) statusEl.textContent = "Added 30 days to " + id + ". Balance updated in ledger.";
+        });
+      });
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-copy");
+          const el = targetId ? document.getElementById(targetId) : null;
+          if (!el) return;
+          const text = el.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(() => {});
+          }
+          const orig = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = orig; }, 1400);
         });
       });
     })();
