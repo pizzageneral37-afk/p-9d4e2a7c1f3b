@@ -6,413 +6,552 @@
   <title>My Portal | Access Details &amp; Install Guides</title>
   <link rel="icon" href="../assets/icon.png" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
 
     :root {
-      --bg: #07090C;
-      --surface: #0D1117;
-      --surface-2: #131922;
-      --ink: #F2F5F9;
-      --ink-2: #98A4B3;
-      --ink-3: #647182;
+      --midnight: #0A0E14;
+      --forest: #06251F;
+      --paper: #F5F7FA;
+      --white: #FFFFFF;
       --mint: #19E6C1;
       --mint-hover: #2FF2CF;
-      --mint-ink: #051A16;
-      --line: rgba(242, 245, 249, 0.09);
-      --line-strong: rgba(242, 245, 249, 0.16);
-      --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ink: #0D1520;
+      --ink-2: #4D5B6E;
+      --ink-3: #718096;
+      --line: #E2E8F0;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
       font-family: var(--font-body);
       font-size: 15.5px;
-      line-height: 1.6;
+      line-height: 1.58;
       -webkit-font-smoothing: antialiased;
     }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
     h1, h2, h3 {
       font-family: var(--font-display);
       margin: 0;
       letter-spacing: -0.03em;
-      line-height: 1.1;
+      line-height: 1.12;
     }
-    .mono { font-family: var(--font-mono); }
 
-    .topbar {
-      border-bottom: 1px solid var(--line);
-      background: rgba(7, 9, 12, 0.92);
+    p { margin: 0; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .portal-header {
+      background: var(--midnight);
+      color: #EEF2F7;
+      padding: 20px 24px;
     }
-    .topbar-inner {
-      max-width: 860px;
+
+    .portal-header-inner {
+      max-width: 820px;
       margin: 0 auto;
-      padding: 0 24px;
-      height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
+
     .portal-title {
       font-family: var(--font-display);
+      font-size: 19px;
       font-weight: 700;
-      font-size: 18px;
-      letter-spacing: -0.02em;
+      color: #FFFFFF;
     }
-    .account-pill {
-      display: inline-flex;
+
+    .portal-user {
+      display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 13.5px;
-      color: var(--ink-2);
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .btn-primary {
-      background: var(--mint);
-      color: var(--mint-ink);
-    }
-    .btn-primary:hover { background: var(--mint-hover); }
-    .btn-outline {
-      border: 1px solid var(--line-strong);
-      color: var(--ink);
-    }
-    .btn-outline:hover { border-color: var(--mint); color: var(--mint); }
-
-    .wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 40px 24px 72px;
+      font-size: 14px;
+      color: #98A4B5;
     }
 
-    /* Two-card top row: Days Left + Entry Link */
-    .top-grid {
-      display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
-      gap: 20px;
-      margin-bottom: 28px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 14px;
-      padding: 24px;
-    }
-    .label {
+    .btn-signout {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(238, 242, 247, 0.22);
+      color: #EEF2F7;
       font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-2);
-      margin-bottom: 10px;
+      font-weight: 500;
     }
-    .days-big {
-      font-family: var(--font-display);
-      font-size: 52px;
-      font-weight: 800;
-      line-height: 1;
-      color: var(--mint);
+
+    .btn-signout:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .portal-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* Sign-in Gate */
+    .gate-card {
+      max-width: 440px;
+      margin: 48px auto;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 16px 40px rgba(13, 21, 32, 0.06);
+    }
+
+    .gate-card h1 {
+      font-size: 26px;
       margin-bottom: 8px;
     }
-    .days-sub {
-      font-size: 13.5px;
+
+    .gate-card p {
       color: var(--ink-2);
+      font-size: 14.5px;
+      margin-bottom: 24px;
     }
 
-    .link-block {
-      background: var(--bg);
-      border: 1px solid var(--line);
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #CBD5E1;
       border-radius: 10px;
-      padding: 13px 14px;
+      font: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    .field input:focus {
+      outline: 2px solid var(--mint);
+      border-color: var(--forest);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .btn-primary:hover {
+      background: #0A382F;
+    }
+
+    /* Main 3-Item View */
+    .days-banner {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 28px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .days-label {
+      font-size: 13.5px;
+      color: rgba(238, 242, 247, 0.78);
+      font-weight: 500;
+    }
+
+    .days-num {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--mint);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .days-meta {
+      text-align: right;
+      font-size: 14px;
+      color: rgba(238, 242, 247, 0.85);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(25, 230, 193, 0.16);
+      color: var(--mint);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .section-card {
+      margin-top: 24px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 30px;
+      box-shadow: 0 10px 28px rgba(13, 21, 32, 0.04);
+    }
+
+    .section-card h2 {
+      font-size: 21px;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      margin-bottom: 20px;
+    }
+
+    .copy-block {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       margin-bottom: 12px;
     }
-    .link-block:last-child { margin-bottom: 0; }
-    .link-val {
-      font-family: var(--font-mono);
-      font-size: 13px;
+
+    .copy-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .copy-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .copy-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+
+    .copy-val {
+      margin-top: 3px;
+      font-size: 14.5px;
+      font-weight: 600;
       color: var(--ink);
       word-break: break-all;
     }
-    .link-sublabel {
-      font-size: 11.5px;
-      color: var(--ink-3);
-      margin-bottom: 4px;
+
+    .btn-copy {
+      flex-shrink: 0;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--midnight);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    /* Download & Install Guides */
-    .guides-head {
-      margin-bottom: 18px;
+    .btn-copy:hover {
+      background: #1C2636;
     }
-    .guides-head h2 {
-      font-size: 26px;
-      margin-bottom: 6px;
+
+    .btn-copy.copied {
+      background: var(--mint);
+      color: var(--forest);
     }
-    .guides-head p {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--ink-2);
-    }
+
+    /* Install Guides Tabs */
     .guide-tabs {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 18px;
     }
-    .gtab {
-      padding: 9px 14px;
-      border-radius: 8px;
+
+    .guide-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px 8px 9px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
       font-size: 13.5px;
       font-weight: 600;
       color: var(--ink-2);
-      border: 1px solid var(--line);
-      background: var(--bg);
     }
-    .gtab.active {
-      background: rgba(25, 230, 193, 0.14);
-      border-color: rgba(25, 230, 193, 0.45);
-      color: var(--mint);
+
+    .guide-tab img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
     }
+
+    .guide-tab.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+
     .guide-panel {
-      background: var(--bg);
+      background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 22px;
+      border-radius: 14px;
+      padding: 20px 22px;
     }
-    .guide-panel[hidden] { display: none; }
+
     .guide-panel h3 {
-      font-size: 19px;
+      font-size: 17px;
       margin-bottom: 12px;
     }
+
     .guide-steps {
       margin: 0;
       padding-left: 20px;
-      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       font-size: 14.5px;
-      line-height: 1.7;
-    }
-    .guide-steps li { margin-bottom: 8px; }
-    .guide-steps strong { color: var(--ink); }
-
-    /* Minimal Login View */
-    .login-box {
-      max-width: 420px;
-      margin: 56px auto;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 14px;
-      padding: 28px;
-    }
-    .login-box h1 { font-size: 26px; margin-bottom: 8px; }
-    .login-box p { margin: 0 0 22px; font-size: 14.5px; color: var(--ink-2); }
-    .field { margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
       color: var(--ink-2);
-      margin-bottom: 6px;
     }
-    .input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--line-strong);
-      background: var(--bg);
+
+    .guide-steps strong {
       color: var(--ink);
-      font: inherit;
     }
 
-    [hidden] { display: none !important; }
+    .hidden { display: none !important; }
 
-    @media (max-width: 720px) {
-      .top-grid { grid-template-columns: 1fr; }
-      .wrap { padding: 24px 16px 56px; }
-      .topbar-inner { padding: 0 16px; }
-      .link-block { flex-direction: column; align-items: flex-start; }
+    @media (max-width: 640px) {
+      .portal-wrap { padding: 24px 16px 48px; }
+      .days-banner { padding: 22px 20px; }
+      .days-meta { text-align: left; }
+      .section-card { padding: 22px 18px; }
+      .copy-block { flex-direction: column; align-items: stretch; }
+      .btn-copy { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="portal-title">My Streaming Portal</div>
-      <div class="account-pill" id="signed-in-bar">
-        <span class="mono" id="active-user">north_401</span>
-        <button type="button" class="btn btn-outline" id="btn-signout">Sign Out</button>
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <div class="portal-title">My Portal</div>
+      <div class="portal-user" id="portalUserBar">
+        <span id="signedInUser">marcus.webb</span>
+        <button type="button" class="btn-signout" id="signOutBtn">Sign Out</button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- SIGNED-IN VIEW: ONLY 3 THINGS (Days Left, Entry Link, Download/Install Guides) -->
-    <div id="portal-view">
-      <div class="top-grid">
-        <section class="card" aria-label="Days remaining">
-          <div class="label">Days Left</div>
-          <div class="days-big mono">84</div>
-          <div class="days-sub">Active through Mar 23, 2027</div>
-        </section>
-
-        <section class="card" aria-label="Your entry link">
-          <div class="label">Your Entry Link</div>
-          <div class="link-block">
-            <div>
-              <div class="link-sublabel">M3U Playlist URL</div>
-              <div class="link-val" id="m3u-url">https://edge.myportal.stream/get.php?u=north_401&amp;t=88a4c2f9</div>
-            </div>
-            <button type="button" class="btn btn-primary" data-copy="m3u-url">Copy Link</button>
-          </div>
-          <div class="link-block">
-            <div>
-              <div class="link-sublabel">FireStick Downloader Code</div>
-              <div class="link-val" id="fire-code">482910</div>
-            </div>
-            <button type="button" class="btn btn-outline" data-copy="fire-code">Copy Code</button>
-          </div>
-        </section>
-      </div>
-
-      <section class="card" aria-label="Download and install guides">
-        <div class="guides-head">
-          <h2>Download and Install Guides</h2>
-          <p>Select your device below and paste your entry link from above when prompted.</p>
-        </div>
-
-        <div class="guide-tabs" role="tablist">
-          <button type="button" class="gtab active" data-gtab="firestick" role="tab" aria-selected="true">FireStick</button>
-          <button type="button" class="gtab" data-gtab="android" role="tab" aria-selected="false">Android TV</button>
-          <button type="button" class="gtab" data-gtab="apple" role="tab" aria-selected="false">Apple TV &amp; iOS</button>
-          <button type="button" class="gtab" data-gtab="desktop" role="tab" aria-selected="false">Windows &amp; Mac</button>
-        </div>
-
-        <div class="guide-panel" id="gpanel-firestick">
-          <h3>Amazon FireStick Setup</h3>
-          <ol class="guide-steps">
-            <li>Open the Amazon Appstore on your FireStick and install the <strong>Downloader</strong> app.</li>
-            <li>Go to <strong>Settings, My Fire TV, Developer Options</strong> and enable Install unknown apps for Downloader.</li>
-            <li>Open Downloader, enter code <strong class="mono">482910</strong>, and press Go to install the player app.</li>
-            <li>Open the player, select <strong>Add M3U Playlist</strong>, and paste your M3U Playlist URL from above.</li>
-          </ol>
-        </div>
-
-        <div class="guide-panel" id="gpanel-android" hidden>
-          <h3>Android TV and Google TV Setup</h3>
-          <ol class="guide-steps">
-            <li>Open Google Play Store on your TV and install an M3U-compatible player such as <strong>TiviMate</strong> or <strong>OTT Navigator</strong>.</li>
-            <li>Open the player and choose <strong>Add Playlist, M3U URL</strong>.</li>
-            <li>Paste your M3U Playlist URL from above and confirm to load channels and TV guide.</li>
-          </ol>
-        </div>
-
-        <div class="guide-panel" id="gpanel-apple" hidden>
-          <h3>Apple TV, iPhone and iPad Setup</h3>
-          <ol class="guide-steps">
-            <li>Open the App Store and install <strong>Smarters Player Lite</strong> or <strong>UHF</strong>.</li>
-            <li>Choose <strong>Load Your Playlist or File/URL</strong>.</li>
-            <li>Paste your M3U Playlist URL from above, name the playlist, and save.</li>
-          </ol>
-        </div>
-
-        <div class="guide-panel" id="gpanel-desktop" hidden>
-          <h3>Windows and Mac Setup</h3>
-          <ol class="guide-steps">
-            <li>Download and install <strong>VLC Media Player</strong> from videolan.org.</li>
-            <li>Open VLC, go to <strong>Media, Open Network Stream</strong> (or File, Open Network on Mac).</li>
-            <li>Paste your M3U Playlist URL from above and click Play.</li>
-          </ol>
-        </div>
-      </section>
-    </div>
-
-    <!-- MINIMAL LOGIN VIEW (shown when signed out) -->
-    <section class="login-box" id="login-view" hidden>
-      <h1>Sign in to your portal</h1>
-      <p>Use the username and password sent to your email.</p>
-      <form id="portal-login-form">
+  <main class="portal-wrap">
+    <!-- Sign-in Gate (shown when signed out) -->
+    <section class="gate-card hidden" id="loginGate">
+      <h1>Access My Portal</h1>
+      <p>Sign in with the username and password sent to you to view your remaining days, entry link, and install guides.</p>
+      <form id="portalLoginForm">
         <div class="field">
-          <label for="p-user">Username</label>
-          <input id="p-user" class="input" type="text" value="north_401" required />
+          <label for="portalUsername">Username</label>
+          <input id="portalUsername" type="text" value="marcus.webb" required />
         </div>
         <div class="field">
-          <label for="p-pass">Password</label>
-          <input id="p-pass" class="input" type="password" value="Access2026!" required />
+          <label for="portalPassword">Password</label>
+          <input id="portalPassword" type="password" value="demo-access" required />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">Sign In</button>
+        <button type="submit" class="btn-primary">Sign In</button>
       </form>
     </section>
+
+    <!-- 3-Item Client Access View -->
+    <div id="portalContent">
+      <!-- 1. Days Left -->
+      <section class="days-banner" aria-label="Days remaining">
+        <div>
+          <div class="days-label">Time Remaining</div>
+          <div class="days-num" id="daysLeftVal">84 days</div>
+        </div>
+        <div class="days-meta">
+          <div class="status-pill">Active Access</div>
+          <div>Valid through March 23, 2027</div>
+        </div>
+      </section>
+
+      <!-- 2. Entry Link -->
+      <section class="section-card" aria-label="Entry links">
+        <h2>Your Entry Link</h2>
+        <p class="section-sub">Copy your M3U playlist URL or FireStick Downloader code into your streaming app.</p>
+
+        <div class="copy-block">
+          <div class="copy-info">
+            <div class="copy-label">M3U Playlist URL</div>
+            <div class="copy-val" id="m3uValue">https://streams.partner-edge.tv/get.php?username=marcus.webb&amp;type=m3u_plus&amp;output=ts</div>
+          </div>
+          <button type="button" class="btn-copy" data-copy="m3uValue">Copy M3U Link</button>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-info">
+            <div class="copy-label">FireStick Downloader Code</div>
+            <div class="copy-val" id="fireCodeValue">482914</div>
+          </div>
+          <button type="button" class="btn-copy" data-copy="fireCodeValue">Copy Code</button>
+        </div>
+      </section>
+
+      <!-- 3. Install Guides -->
+      <section class="section-card" aria-label="Install guides">
+        <h2>Install Guides</h2>
+        <p class="section-sub">Select your device to follow the setup steps.</p>
+
+        <div class="guide-tabs" role="tablist">
+          <button type="button" class="guide-tab active" data-guide="firetv">
+            <img src="../assets/device-firetv.png" alt="" />
+            <span>FireStick / Fire TV</span>
+          </button>
+          <button type="button" class="guide-tab" data-guide="android">
+            <img src="../assets/device-android.png" alt="" />
+            <span>Android TV &amp; Mobile</span>
+          </button>
+          <button type="button" class="guide-tab" data-guide="apple">
+            <img src="../assets/device-ios-mac.png" alt="" />
+            <span>Apple TV &amp; iOS</span>
+          </button>
+          <button type="button" class="guide-tab" data-guide="windows">
+            <img src="../assets/device-windows.png" alt="" />
+            <span>Windows</span>
+          </button>
+          <button type="button" class="guide-tab" data-guide="kodi">
+            <img src="../assets/device-kodi.png" alt="" />
+            <span>Kodi</span>
+          </button>
+        </div>
+
+        <div class="guide-panel" id="guidePanel"></div>
+      </section>
+    </div>
   </main>
 
   <script>
     (function () {
-      const gtabs = document.querySelectorAll("[data-gtab]");
-      const gpanels = {
-        firestick: document.getElementById("gpanel-firestick"),
-        android: document.getElementById("gpanel-android"),
-        apple: document.getElementById("gpanel-apple"),
-        desktop: document.getElementById("gpanel-desktop"),
+      const guides = {
+        firetv: {
+          title: 'Amazon FireStick and Fire TV',
+          steps: [
+            'Open the <strong>Amazon Appstore</strong> on your Fire TV and install the free <strong>Downloader</strong> app.',
+            'Go to <strong>Settings &gt; My Fire TV &gt; Developer Options &gt; Install unknown apps</strong> and enable Downloader.',
+            'Open Downloader, enter code <strong>482914</strong>, and select <strong>Go</strong> to download and install the player.',
+            'Launch the player, paste your <strong>M3U Playlist URL</strong> from above, and start watching.'
+          ]
+        },
+        android: {
+          title: 'Android TV, Google TV, and Android Mobile',
+          steps: [
+            'Install a compatible M3U player such as <strong>TiviMate</strong> or <strong>IPTV Smarters</strong> from Google Play.',
+            'Open the player and choose <strong>Add Playlist &gt; M3U URL</strong>.',
+            'Paste your <strong>M3U Playlist URL</strong> copied from above and confirm.',
+            'Wait a few seconds for channels and program guide data to finish loading.'
+          ]
+        },
+        apple: {
+          title: 'Apple TV, iPhone, iPad, and Mac',
+          steps: [
+            'Download a compatible M3U player such as <strong>UHF</strong> or <strong>IPTVX</strong> from the App Store.',
+            'Select <strong>Add Playlist</strong> and choose the <strong>M3U Link</strong> option.',
+            'Paste your <strong>M3U Playlist URL</strong> from above and save.',
+            'Your live channels and on-demand library will sync automatically.'
+          ]
+        },
+        windows: {
+          title: 'Windows PC and Laptop',
+          steps: [
+            'Install <strong>VLC Media Player</strong> or a dedicated Windows M3U player.',
+            'Open <strong>Media &gt; Open Network Stream</strong> (or Add Playlist in your player).',
+            'Paste your <strong>M3U Playlist URL</strong> from above and press Play.',
+            'Use the playlist view to browse live channels and categories.'
+          ]
+        },
+        kodi: {
+          title: 'Kodi (PVR IPTV Simple Client)',
+          steps: [
+            'Open Kodi and go to <strong>Add-ons &gt; Install from repository &gt; PVR clients</strong>.',
+            'Install and open <strong>PVR IPTV Simple Client</strong>, then select <strong>Configure</strong>.',
+            'Set Location to <strong>Remote Path (Internet address)</strong> and paste your <strong>M3U Playlist URL</strong>.',
+            'Save settings and restart Kodi to load live channels under the TV menu.'
+          ]
+        }
       };
-      gtabs.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const t = btn.getAttribute("data-gtab");
-          gtabs.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("active", active);
-            b.setAttribute("aria-selected", active ? "true" : "false");
-          });
-          Object.entries(gpanels).forEach(([k, el]) => { if (el) el.hidden = k !== t; });
+
+      const guidePanel = document.getElementById('guidePanel');
+      function renderGuide(key) {
+        const g = guides[key] || guides.firetv;
+        guidePanel.innerHTML = '<h3>' + g.title + '</h3><ol class="guide-steps">' +
+          g.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>';
+      }
+
+      document.querySelectorAll('.guide-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.guide-tab').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderGuide(btn.getAttribute('data-guide'));
         });
       });
+      renderGuide('firetv');
 
-      document.querySelectorAll("[data-copy]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-copy");
-          const el = id ? document.getElementById(id) : null;
-          if (!el) return;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(el.textContent || "").catch(() => {});
-          }
+      // Copy buttons
+      document.querySelectorAll('.btn-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-copy');
+          const text = document.getElementById(targetId).textContent.trim();
           const orig = btn.textContent;
-          btn.textContent = "Copied";
-          setTimeout(() => { btn.textContent = orig; }, 1400);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          btn.textContent = 'Copied';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1600);
         });
       });
 
-      const portalView = document.getElementById("portal-view");
-      const loginView = document.getElementById("login-view");
-      const signedBar = document.getElementById("signed-in-bar");
-      const activeUser = document.getElementById("active-user");
+      // Sign-in / Sign-out toggle
+      const gate = document.getElementById('loginGate');
+      const content = document.getElementById('portalContent');
+      const userBar = document.getElementById('portalUserBar');
+      const signedInUser = document.getElementById('signedInUser');
 
-      document.getElementById("btn-signout").addEventListener("click", () => {
-        portalView.hidden = true;
-        signedBar.hidden = true;
-        loginView.hidden = false;
+      document.getElementById('signOutBtn').addEventListener('click', function () {
+        content.classList.add('hidden');
+        userBar.classList.add('hidden');
+        gate.classList.remove('hidden');
       });
 
-      document.getElementById("portal-login-form").addEventListener("submit", (e) => {
+      document.getElementById('portalLoginForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        const u = document.getElementById("p-user").value.trim() || "north_401";
-        activeUser.textContent = u;
-        loginView.hidden = true;
-        portalView.hidden = false;
-        signedBar.hidden = false;
+        const u = document.getElementById('portalUsername').value.trim() || 'marcus.webb';
+        signedInUser.textContent = u;
+        gate.classList.add('hidden');
+        content.classList.remove('hidden');
+        userBar.classList.remove('hidden');
       });
     })();
   </script>

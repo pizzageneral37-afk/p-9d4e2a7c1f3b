@@ -3,213 +3,298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reseller Sign In &amp; Partner Application | Cordless Show</title>
+  <title>Reseller Access | Cordless Show</title>
   <link rel="icon" href="assets/icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+
+    :root {
+      --midnight: #0A0E14;
+      --forest: #06251F;
+      --paper: #F5F7FA;
+      --white: #FFFFFF;
+      --mint: #19E6C1;
+      --mint-hover: #2FF2CF;
+      --ink: #0D1520;
+      --ink-2: #4D5B6E;
+      --line: #E2E8F0;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .auth-brand-side {
+      background: var(--midnight);
+      color: #EEF2F7;
+      padding: 48px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-brand-side::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 85%, rgba(25, 230, 193, 0.14), transparent 55%);
+      pointer-events: none;
+    }
+
+    .auth-logo img { height: 32px; }
+
+    .auth-side-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 460px;
+    }
+
+    .auth-side-copy h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.4vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      color: #FFFFFF;
+    }
+
+    .auth-side-copy p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #98A4B5;
+      margin: 0;
+    }
+
+    .auth-side-foot {
+      position: relative;
+      z-index: 2;
+      font-size: 13.5px;
+      color: #7D8B9E;
+    }
+
+    .auth-form-side {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: 0 18px 46px rgba(13, 21, 32, 0.06);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--paper);
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(13, 21, 32, 0.08);
+    }
+
+    .auth-card h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      margin: 0 0 6px;
+      letter-spacing: -0.03em;
+    }
+
+    .auth-sub {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      margin: 0 0 22px;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 15px;
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--forest);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover { background: var(--mint-hover); }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+
+    .back-link:hover { color: var(--ink); }
+
+    .notice {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #E6F9F2;
+      color: #064E3B;
+      font-size: 14px;
+      display: none;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 900px) {
+      body { grid-template-columns: 1fr; }
+      .auth-brand-side { padding: 32px 24px; gap: 28px; }
+      .auth-form-side { padding: 28px 20px 48px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="auth-shell">
-    <aside class="auth-visual">
-      <img src="assets/home-pic-1.2tns-7_-zptam.png" alt="" class="auth-visual-bg" />
-      <div class="auth-visual-scrim"></div>
-      <div>
-        <a href="index.html" class="brand-logo"><img src="assets/cordless-logo.svg" alt="Cordless Show" /></a>
-      </div>
-      <div>
-        <span class="badge badge-mint" style="margin-bottom:16px;">Reseller Partner Access</span>
-        <h1 id="aside-title" style="font-size:36px;margin-bottom:14px;">Manage your streaming business from one portal.</h1>
-        <p id="aside-desc" style="color:var(--ink-secondary);font-size:15.5px;max-width:42ch;margin:0;">
-          Sign in to your approved reseller account to manage subscribers, allocate wholesale days, and generate M3U or FireStick links, or apply to become a Cordless Show partner.
-        </p>
-      </div>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-muted);">
-        <span>24/7 Cordless Partner Tech Desk</span>
-        <span>support@cordless.show</span>
-      </div>
-    </aside>
-
-    <main class="auth-form-pane">
-      <div class="auth-card">
-        <div class="pill-tabs" style="margin-bottom:24px;" role="tablist">
-          <button type="button" class="pill-tab" data-tab="login">Reseller Sign In</button>
-          <button type="button" class="pill-tab" data-tab="apply">Open Reseller Account</button>
-        </div>
-
-        <section id="panel-login" hidden>
-          <h2 style="font-size:28px;margin-bottom:8px;">Reseller Sign In</h2>
-          <p style="margin:0 0 22px;color:var(--ink-secondary);font-size:14.5px;">
-            Enter your approved partner email and password to open the Reseller Portal.
-          </p>
-          <form id="form-login" style="display:flex;flex-direction:column;gap:15px;">
-            <div class="field">
-              <label for="login-user">Partner Email or Username</label>
-              <input id="login-user" class="input" type="text" value="alex@northstar.tv" required />
-            </div>
-            <div class="field">
-              <label for="login-pass">Password</label>
-              <div style="display:flex;gap:8px;">
-                <input id="login-pass" class="input" type="password" value="Partner2026!" required />
-                <button type="button" class="btn btn-secondary btn-sm" id="toggle-login-pass">Show</button>
-              </div>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13.5px;">
-              <label style="display:inline-flex;align-items:center;gap:8px;color:var(--ink-secondary);cursor:pointer;">
-                <input type="checkbox" checked /> Keep me signed in
-              </label>
-              <button type="button" class="btn btn-ghost btn-sm" id="open-forgot">Forgot password?</button>
-            </div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Sign In to Reseller Portal</button>
-          </form>
-        </section>
-
-        <section id="panel-apply" hidden>
-          <h2 style="font-size:28px;margin-bottom:8px;">Open a Reseller Account</h2>
-          <p style="margin:0 0 20px;color:var(--ink-secondary);font-size:14.5px;">
-            Submit your partner profile for CRM review. Approved resellers unlock wholesale day stock and full subscriber management.
-          </p>
-          <form id="form-apply" style="display:flex;flex-direction:column;gap:14px;">
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="app-name">Your Name</label>
-                <input id="app-name" class="input" type="text" placeholder="Alex Rivera" required />
-              </div>
-              <div class="field">
-                <label for="app-brand">Reseller Brand Name</label>
-                <input id="app-brand" class="input" type="text" placeholder="Pacific Coast Media" required />
-              </div>
-            </div>
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="app-email">Contact Email</label>
-                <input id="app-email" class="input" type="email" placeholder="alex@pacificmedia.tv" required />
-              </div>
-              <div class="field">
-                <label for="app-phone">Phone Number</label>
-                <input id="app-phone" class="input" type="tel" placeholder="+1 310-555-0148" required />
-              </div>
-            </div>
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="app-handle">Telegram or WhatsApp</label>
-                <input id="app-handle" class="input" type="text" placeholder="@alex_pacific" required />
-              </div>
-              <div class="field">
-                <label for="app-volume">Estimated Active Subscribers</label>
-                <select id="app-volume" class="select">
-                  <option>10 to 50 subscribers</option>
-                  <option selected>50 to 250 subscribers</option>
-                  <option>250 to 1,000 subscribers</option>
-                  <option>1,000+ subscribers</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="app-billing">Partner Billing Email</label>
-              <input id="app-billing" class="input" type="email" placeholder="billing@pacificmedia.tv" required />
-            </div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Submit Reseller Application</button>
-          </form>
-        </section>
-
-        <section id="panel-pending" hidden>
-          <div class="panel" style="border-color:var(--border-mint);background:linear-gradient(165deg,rgba(25,230,193,0.08),var(--bg-stage) 55%);">
-            <span class="badge badge-amber" style="margin-bottom:14px;"><span class="dot dot-amber"></span> Partner Review Pending</span>
-            <h2 style="font-size:26px;margin-bottom:10px;">Application logged for review</h2>
-            <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14.5px;line-height:1.6;">
-              Your reseller request for <strong id="pending-brand-name" style="color:var(--ink-primary);">Pacific Coast Media</strong> has been logged in our partner CRM. Portal access activates once our team verifies your account.
-            </p>
-            <div style="background:var(--bg-cinema);border:1px solid var(--border-subtle);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:13px;margin-bottom:20px;">
-              <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-muted);">Application ID</span><span class="mono" id="pending-ref">CRM-RES-88412</span></div>
-              <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-muted);">Billing Email on File</span><span class="mono" id="pending-billing">billing@pacificmedia.tv</span></div>
-              <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-muted);">Typical Review Window</span><span>Within 24 hours</span></div>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="index.html" class="btn btn-secondary">Back to Homepage</a>
-              <a href="reseller.html" class="btn btn-primary">Open Approved Reseller Portal</a>
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
-  </div>
-
-  <div class="modal-backdrop" id="forgot-modal">
-    <div class="modal-card">
-      <div class="panel-head" style="margin-bottom:12px;">
-        <h3>Reset partner password</h3>
-        <button type="button" class="btn btn-ghost btn-sm" id="close-forgot">Close</button>
-      </div>
-      <p style="margin:0 0 16px;font-size:14px;color:var(--ink-secondary);">
-        Enter the email address on your reseller account. We will send a password reset link immediately.
-      </p>
-      <form id="form-forgot" style="display:flex;flex-direction:column;gap:14px;">
-        <div class="field">
-          <label for="forgot-email">Partner Email</label>
-          <input id="forgot-email" class="input" type="email" value="alex@northstar.tv" required />
-        </div>
-        <button type="submit" class="btn btn-primary">Send Reset Link</button>
-      </form>
+  <aside class="auth-brand-side">
+    <a href="index.html" class="auth-logo"><img src="assets/cordless-logo.svg" alt="Cordless Show" /></a>
+    <div class="auth-side-copy">
+      <h1>Partner access for approved resellers.</h1>
+      <p>Sign in to manage wholesale day stock, provision M3U and FireStick links, and monitor subscriber renewals, or apply to open a new reseller account.</p>
     </div>
-  </div>
+    <div class="auth-side-foot">Cordless Show is strictly reseller-only. End subscribers never sign in here.</div>
+  </aside>
 
-  <script src="store.js"></script>
+  <main class="auth-form-side">
+    <div class="auth-card">
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="tabLogin">Reseller Sign In</button>
+        <button type="button" class="mode-btn" id="tabApply">Open Reseller Account</button>
+      </div>
+
+      <form id="loginForm">
+        <h2>Reseller Sign In</h2>
+        <p class="auth-sub">Enter your partner credentials to open your workspace.</p>
+        <div class="field">
+          <label for="loginEmail">Partner Email</label>
+          <input id="loginEmail" type="email" placeholder="partner@yourcompany.com" value="partner@cordless.show" required />
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" value="demo-partner" required />
+        </div>
+        <button type="submit" class="btn-submit">Sign In to Reseller Portal</button>
+      </form>
+
+      <form id="applyForm" class="hidden">
+        <h2>Apply for a Reseller Account</h2>
+        <p class="auth-sub">Share your partner details and expected monthly volume for review.</p>
+        <div class="field">
+          <label for="appName">Full Name or Business</label>
+          <input id="appName" type="text" placeholder="Your name or company" required />
+        </div>
+        <div class="field">
+          <label for="appEmail">Work Email</label>
+          <input id="appEmail" type="email" placeholder="you@company.com" required />
+        </div>
+        <div class="field">
+          <label for="appContact">Telegram or WhatsApp Handle</label>
+          <input id="appContact" type="text" placeholder="@handle or phone" required />
+        </div>
+        <div class="field">
+          <label for="appVolume">Expected Monthly Subscribers</label>
+          <select id="appVolume">
+            <option>Under 50 subscribers</option>
+            <option>50 to 250 subscribers</option>
+            <option>250 to 1,000 subscribers</option>
+            <option>1,000+ subscribers</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">Submit Reseller Application</button>
+        <div class="notice" id="applyNotice">Application received. Our partner team reviews new reseller requests and sends portal credentials upon approval.</div>
+      </form>
+
+      <a href="index.html" class="back-link">Back to Cordless Show</a>
+    </div>
+  </main>
+
   <script>
-    const tabs = document.querySelectorAll("[data-tab]");
-    const panels = {
-      login: document.getElementById("panel-login"),
-      apply: document.getElementById("panel-apply"),
-      pending: document.getElementById("panel-pending"),
-    };
+    (function () {
+      const tabLogin = document.getElementById('tabLogin');
+      const tabApply = document.getElementById('tabApply');
+      const loginForm = document.getElementById('loginForm');
+      const applyForm = document.getElementById('applyForm');
+      const notice = document.getElementById('applyNotice');
 
-    function activateTab(name) {
-      const target = name === "apply" ? "apply" : name === "pending" ? "pending" : "login";
-      tabs.forEach((t) => t.classList.toggle("active", t.getAttribute("data-tab") === target));
-      Object.entries(panels).forEach(([k, el]) => { if (el) el.hidden = k !== target; });
-    }
+      function setMode(mode) {
+        const isApply = mode === 'apply';
+        tabApply.classList.toggle('active', isApply);
+        tabLogin.classList.toggle('active', !isApply);
+        applyForm.classList.toggle('hidden', !isApply);
+        loginForm.classList.toggle('hidden', isApply);
+      }
 
-    tabs.forEach((t) => {
-      t.addEventListener("click", () => {
-        const name = t.getAttribute("data-tab");
-        history.replaceState(null, "", "#" + name);
-        activateTab(name);
+      tabLogin.addEventListener('click', function () { setMode('login'); });
+      tabApply.addEventListener('click', function () { setMode('apply'); });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'apply') setMode('apply');
+
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.location.href = 'reseller.html';
       });
-    });
 
-    const initialHash = (location.hash || "#login").replace("#", "").split("?")[0];
-    activateTab(initialHash === "apply" ? "apply" : "login");
-
-    const passInput = document.getElementById("login-pass");
-    const toggleBtn = document.getElementById("toggle-login-pass");
-    if (toggleBtn && passInput) {
-      toggleBtn.addEventListener("click", () => {
-        const isPass = passInput.type === "password";
-        passInput.type = isPass ? "text" : "password";
-        toggleBtn.textContent = isPass ? "Hide" : "Show";
+      applyForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        notice.style.display = 'block';
       });
-    }
-
-    document.getElementById("form-login").addEventListener("submit", (e) => {
-      e.preventDefault();
-      location.href = "reseller.html";
-    });
-
-    document.getElementById("form-apply").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const brand = document.getElementById("app-brand").value.trim() || "Your Reseller Brand";
-      const billing = document.getElementById("app-billing").value.trim() || "billing@partner.tv";
-      document.getElementById("pending-brand-name").textContent = brand;
-      document.getElementById("pending-billing").textContent = billing;
-      document.getElementById("pending-ref").textContent = "CRM-RES-" + Math.floor(10000 + Math.random() * 89999);
-      activateTab("pending");
-    });
-
-    const forgotModal = document.getElementById("forgot-modal");
-    document.getElementById("open-forgot").addEventListener("click", () => forgotModal.classList.add("open"));
-    document.getElementById("close-forgot").addEventListener("click", () => forgotModal.classList.remove("open"));
-    document.getElementById("form-forgot").addEventListener("submit", (e) => {
-      e.preventDefault();
-      forgotModal.classList.remove("open");
-    });
+    })();
   </script>
 </body>
 </html>
