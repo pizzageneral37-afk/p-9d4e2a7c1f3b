@@ -590,6 +590,389 @@
     }
     .toast.show { display: block; }
 
+    
+    /* v28: Client Access, Guides Library, Guide Viewer & Buy Days Profit Calculator */
+    .brand-bar {
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-bar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; flex: 1; min-width: 220px; }
+    .brand-bar-left label { font-size: 13px; font-weight: 700; color: #C4CFD9; white-space: nowrap; }
+    .brand-bar-left input {
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 8px 12px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      min-width: 200px;
+      outline: none;
+    }
+    .brand-bar-left input:focus { border-color: #19E6C1; }
+    .brand-bar-note { font-size: 12.5px; color: #8E9CB0; }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .access-card {
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .access-card h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: #FFFFFF;
+      margin: 0;
+    }
+    .picker-search {
+      width: 100%;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .picker-search:focus { border-color: #19E6C1; }
+    .picker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .picker-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: inherit;
+      color: #EEF2F7;
+    }
+    .picker-item:hover { border-color: rgba(255, 255, 255, 0.22); }
+    .picker-item.active {
+      border-color: #19E6C1;
+      background: rgba(25, 230, 193, 0.09);
+    }
+    .pi-main strong { display: block; font-size: 14px; color: #FFFFFF; }
+    .pi-main span { font-size: 12px; color: #8E9CB0; }
+    .pi-days {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.06);
+      color: #C4CFD9;
+    }
+    .picker-item.active .pi-days { background: rgba(25, 230, 193, 0.16); color: #19E6C1; }
+
+    .fmt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .fmt-toggle {
+      display: inline-flex;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .fmt-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: #8E9CB0;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .fmt-btn.active { background: #19E6C1; color: #070B10; }
+
+    .quick-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .qf-item {
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .qf-item.full { grid-column: 1 / -1; }
+    .qf-meta { min-width: 0; }
+    .qf-meta span { display: block; font-size: 11px; color: #8E9CB0; margin-bottom: 2px; }
+    .qf-meta strong { display: block; font-size: 12.5px; color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .qf-meta strong.teal { color: #19E6C1; }
+    .qf-copy {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #EEF2F7;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .qf-copy:hover { border-color: #19E6C1; color: #19E6C1; }
+
+    .msg-card {
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .msg-subj {
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: #9AA7B8;
+    }
+    .msg-subj strong { color: #FFFFFF; }
+    .msg-pre {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: #E5EDF6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-big-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .copy-big-row .btn-primary { flex: 1; min-width: 180px; text-align: center; padding: 13px 18px; font-size: 15px; }
+
+    /* Guides Library */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .guide-card {
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .gc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .gc-logo-wrap { display: flex; align-items: center; gap: 10px; }
+    .gc-logo-wrap img { height: 22px; width: auto; }
+    .gc-code {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #19E6C1;
+      background: rgba(25, 230, 193, 0.12);
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .guide-card h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      color: #FFFFFF;
+      margin: 0 0 6px;
+    }
+    .guide-card p { margin: 0; font-size: 13.5px; color: #9AA7B8; line-height: 1.48; }
+    .gc-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .gc-actions a { text-decoration: none; }
+
+    /* Guide Viewer Modal */
+    .gv-steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .gv-step {
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 170px;
+      gap: 14px;
+      align-items: center;
+    }
+    .gv-step h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 15.5px; color: #FFFFFF; margin: 0 0 5px; }
+    .gv-step p { margin: 0; font-size: 13.5px; color: #A7B3C4; line-height: 1.48; }
+    .gv-mock {
+      background: #141E2C;
+      border: 1px solid rgba(25, 230, 193, 0.28);
+      border-radius: 9px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .gv-mock span { display: block; font-size: 10.5px; color: #8E9CB0; margin-bottom: 4px; }
+    .gv-mock strong { display: block; font-size: 13px; color: #19E6C1; word-break: break-word; }
+    .gv-tip {
+      background: rgba(25, 230, 193, 0.08);
+      border: 1px solid rgba(25, 230, 193, 0.26);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #E5EDF6;
+      margin-bottom: 16px;
+    }
+    .gv-tip strong { color: #19E6C1; }
+
+    /* v28 Buy Days: Real Tiers + Custom Volume + Live Profit Calculator */
+    .tier-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .tier-card { padding: 16px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+    .tier-rate { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; color: #FFFFFF; letter-spacing: -0.02em; }
+    .tier-rate small { font-size: 12.5px; font-weight: 600; color: #8E9CB0; }
+    .tier-total { font-size: 13.5px; font-weight: 700; color: #19E6C1; }
+    .tier-save { font-size: 12px; color: #A7B3C4; }
+    .tier-card.custom {
+      border-style: dashed;
+      border-color: rgba(255, 176, 32, 0.45);
+      background: rgba(255, 176, 32, 0.05);
+      cursor: default;
+    }
+    .tier-card.custom .tier-badge { background: rgba(255, 176, 32, 0.16); color: #FFB020; }
+    .tier-note { font-size: 12.5px; color: #8E9CB0; margin: 0 0 20px; }
+
+    .calc-box {
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .calc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .calc-head h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: #FFFFFF; margin: 0; }
+    .calc-head span { font-size: 13px; color: #19E6C1; font-weight: 700; }
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+      align-items: end;
+    }
+    .calc-field label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #C4CFD9; margin-bottom: 6px; }
+    .calc-field input[type="number"] {
+      width: 100%;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      outline: none;
+    }
+    .calc-field input[type="number"]:focus { border-color: #19E6C1; }
+    .calc-slider-row { display: flex; align-items: center; gap: 10px; }
+    .calc-slider-row input[type="range"] { flex: 1; accent-color: #19E6C1; cursor: pointer; }
+    .calc-slider-row input[type="number"] { width: 104px; flex-shrink: 0; }
+    .calc-out-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .calc-stat {
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .calc-stat.hl { border-color: rgba(25, 230, 193, 0.45); background: rgba(25, 230, 193, 0.06); }
+    .calc-stat span { display: block; font-size: 11.5px; color: #8E9CB0; margin-bottom: 4px; }
+    .calc-stat strong { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; color: #FFFFFF; letter-spacing: -0.02em; }
+    .calc-stat.hl strong { color: #19E6C1; }
+    .calc-stat small { display: block; font-size: 11.5px; color: #8E9CB0; margin-top: 3px; }
+    .calc-foot { margin: 0; font-size: 13px; color: #A7B3C4; }
+
+    .pay-total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .pay-total-val { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; color: #19E6C1; }
+
+    @media (max-width: 1200px) {
+      .tier-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1024px) {
+      .access-grid { grid-template-columns: minmax(0, 1fr); }
+      .calc-inputs { grid-template-columns: minmax(0, 1fr); }
+      .calc-out-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .tier-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .guides-grid { grid-template-columns: minmax(0, 1fr); }
+      .quick-fields { grid-template-columns: minmax(0, 1fr); }
+      .gv-step { grid-template-columns: minmax(0, 1fr); }
+      .mob-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+      .mob-tab { padding: 8px 4px; font-size: 11.5px; }
+    }
+    @media (max-width: 480px) {
+      .tier-grid-5 { grid-template-columns: minmax(0, 1fr); }
+    }
+
     @media (max-width: 1024px) {
       .filter-row-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -620,8 +1003,9 @@
     </div>
     <div class="mob-tabs">
       <button class="mob-tab active" type="button" data-view="lines">Clients</button>
+      <button class="mob-tab" type="button" data-view="access">Access</button>
+      <button class="mob-tab" type="button" data-view="guides">Guides</button>
       <button class="mob-tab" type="button" data-view="crypto">Buy days</button>
-      <button class="mob-tab" type="button" data-view="profile">Emails</button>
       <button class="mob-tab" type="button" data-view="support">Support</button>
     </div>
   </div>
@@ -636,8 +1020,9 @@
         </div>
         <nav class="side-nav" aria-label="Reseller panel navigation">
           <button class="nav-btn active" type="button" data-view="lines">Client lines <span class="nav-pill" id="nav-count">7</span></button>
+          <button class="nav-btn" type="button" data-view="access">Client access</button>
+          <button class="nav-btn" type="button" data-view="guides">Guides</button>
           <button class="nav-btn" type="button" data-view="crypto">Buy days (Crypto)</button>
-          <button class="nav-btn" type="button" data-view="profile">Guides &amp; emails</button>
           <button class="nav-btn" type="button" data-view="support">24/7 Support</button>
         </nav>
       </div>
@@ -756,141 +1141,255 @@
         </div>
       </section>
 
-      <!-- VIEW 2: BUY DAYS IN CRYPTO + VOLUME DISCOUNT TIERS (LABELS ONLY) -->
+      <!-- VIEW 2: CLIENT ACCESS (COPY-PASTE READY MESSAGE PER CLIENT) -->
+      <section class="view-pane" id="view-access">
+        <div class="ws-head">
+          <div>
+            <h1>Client access</h1>
+            <p>Pick a client to get their filled access details. Copy and paste into your email, WhatsApp, or chat.</p>
+          </div>
+        </div>
+
+        <div class="brand-bar">
+          <div class="brand-bar-left">
+            <label for="prof-brand">Your brand name</label>
+            <input id="prof-brand" type="text" value="Your Brand TV" />
+          </div>
+          <span class="brand-bar-note">Shown in the copied client message. Saved automatically.</span>
+        </div>
+
+        <div class="access-grid">
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="access-card">
+              <h2>1. Pick a client</h2>
+              <input class="picker-search" id="picker-search" type="search" placeholder="Search name, line #, or device..." />
+              <div class="picker-list" id="picker-list"></div>
+            </div>
+
+            <div class="access-card">
+              <h2>2. Include setup guides</h2>
+              <p style="margin:0;font-size:13px;color:#8E9CB0;">Checked guide links are added to the message below. Pre-selected for this client's device.</p>
+              <div class="guide-check-list" id="access-guide-checks">
+                <label class="guide-check"><span class="guide-check-left"><img class="mono-inv" src="assets/logos/firetv.png" alt="Fire TV" /> Fire TV Downloader guide</span><input type="checkbox" value="firetv" /></label>
+                <label class="guide-check"><span class="guide-check-left"><img class="mono-inv" src="assets/logos/androidtv.svg" alt="Android TV" /> M3U setup guide</span><input type="checkbox" value="androidtv" /></label>
+                <label class="guide-check"><span class="guide-check-left"><img class="mono-inv" src="assets/logos/apple.svg" alt="Apple" /> Apple TV, iPhone &amp; Mac guide</span><input type="checkbox" value="apple" /></label>
+                <label class="guide-check"><span class="guide-check-left"><img src="assets/logos/windows.svg" alt="Windows" /> Windows desktop guide</span><input type="checkbox" value="windows" /></label>
+                <label class="guide-check"><span class="guide-check-left"><img class="mono-inv" src="assets/logos/kodi.svg" alt="Kodi" /> Kodi PVR playlist guide</span><input type="checkbox" value="kodi" /></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="access-card">
+            <div class="fmt-row">
+              <h2 id="access-client-title">Ready-to-copy message</h2>
+              <div class="fmt-toggle" role="tablist" aria-label="Message format">
+                <button class="fmt-btn active" type="button" data-fmt="email">Copy as email text</button>
+                <button class="fmt-btn" type="button" data-fmt="whatsapp">Copy as WhatsApp text</button>
+              </div>
+            </div>
+
+            <div class="quick-fields" id="quick-fields">
+              <div class="qf-item full">
+                <div class="qf-meta"><span>Entry M3U link</span><strong class="teal" id="qf-m3u"></strong></div>
+                <button class="qf-copy" type="button" data-copy-field="m3u">Copy</button>
+              </div>
+              <div class="qf-item">
+                <div class="qf-meta"><span>FireStick Downloader code</span><strong id="qf-code">482190</strong></div>
+                <button class="qf-copy" type="button" data-copy-field="code">Copy</button>
+              </div>
+              <div class="qf-item">
+                <div class="qf-meta"><span>Private portal URL</span><strong id="qf-portal"></strong></div>
+                <button class="qf-copy" type="button" data-copy-field="portal">Copy</button>
+              </div>
+              <div class="qf-item">
+                <div class="qf-meta"><span>Portal username</span><strong id="qf-user"></strong></div>
+                <button class="qf-copy" type="button" data-copy-field="user">Copy</button>
+              </div>
+              <div class="qf-item">
+                <div class="qf-meta"><span>Portal password</span><strong id="qf-pass"></strong></div>
+                <button class="qf-copy" type="button" data-copy-field="pass">Copy</button>
+              </div>
+            </div>
+
+            <div class="msg-card">
+              <div class="msg-subj" id="msg-subj-wrap">Subject: <strong id="msg-subj"></strong></div>
+              <pre class="msg-pre" id="msg-body"></pre>
+            </div>
+
+            <div class="copy-big-row">
+              <button class="btn-primary" type="button" id="copy-full-msg-btn">Copy message</button>
+              <button class="btn-outline" type="button" id="open-client-guide-btn">Open device guide</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: GUIDES LIBRARY (OPEN IN-PAGE OR DOWNLOAD PDF) -->
+      <section class="view-pane" id="view-guides">
+        <div class="ws-head">
+          <div>
+            <h1>Setup guides</h1>
+            <p>Open step-by-step device instructions, download printable PDFs, or copy direct guide links for your clients.</p>
+          </div>
+        </div>
+
+        <div class="guides-grid" id="guides-grid"></div>
+      </section>
+
+      <!-- VIEW 4: BUY DAYS IN CRYPTO (REAL TIERS + LIVE PROFIT CALCULATOR) -->
       <section class="view-pane" id="view-crypto">
         <div class="ws-head">
           <div>
             <h1>Buy days in crypto</h1>
-            <p>Current balance: <strong style="color:#19E6C1;" id="crypto-bank">1,420 days</strong>. Larger packs unlock volume discount tiers.</p>
+            <p>Current balance: <strong style="color:#19E6C1;" id="crypto-bank">1,420 days</strong>. Pick a pack or enter any day volume below.</p>
           </div>
         </div>
 
-        <div class="tier-grid" id="tier-grid">
-          <button class="tier-card active" type="button" data-tier="Starter package">
-            <span class="tier-badge">Standard tier</span>
-            <strong>Starter pack</strong>
-            <span>Entry reseller day bundle</span>
+        <div class="tier-grid-5" id="tier-grid">
+          <button class="tier-card" type="button" data-tier-key="starter" data-days="100" data-rate="0.45">
+            <div>
+              <span class="tier-badge">Standard rate</span>
+              <strong>Starter</strong>
+              <span style="display:block;margin-bottom:8px;">100 days</span>
+            </div>
+            <div>
+              <div class="tier-rate">$0.45 <small>/ day</small></div>
+              <div class="tier-total">$45.00 pack total</div>
+              <div class="tier-save">Baseline wholesale rate</div>
+            </div>
           </button>
-          <button class="tier-card" type="button" data-tier="Growth package">
-            <span class="tier-badge">Volume discount</span>
-            <strong>Growth pack</strong>
-            <span>Discounted rate for active sellers</span>
+          <button class="tier-card" type="button" data-tier-key="growth" data-days="500" data-rate="0.35">
+            <div>
+              <span class="tier-badge">Save 22% vs Starter</span>
+              <strong>Growth</strong>
+              <span style="display:block;margin-bottom:8px;">500 days</span>
+            </div>
+            <div>
+              <div class="tier-rate">$0.35 <small>/ day</small></div>
+              <div class="tier-total">$175.00 pack total</div>
+              <div class="tier-save">$10.50 per 30d client</div>
+            </div>
           </button>
-          <button class="tier-card" type="button" data-tier="Agency package">
-            <span class="tier-badge">Higher discount</span>
-            <strong>Agency pack</strong>
-            <span>Bulk days for scaling resellers</span>
+          <button class="tier-card active" type="button" data-tier-key="agency" data-days="2000" data-rate="0.28">
+            <div>
+              <span class="tier-badge">Save 38% vs Starter</span>
+              <strong>Agency</strong>
+              <span style="display:block;margin-bottom:8px;">2,000 days</span>
+            </div>
+            <div>
+              <div class="tier-rate">$0.28 <small>/ day</small></div>
+              <div class="tier-total">$560.00 pack total</div>
+              <div class="tier-save">$8.40 per 30d client</div>
+            </div>
           </button>
-          <button class="tier-card" type="button" data-tier="Enterprise package">
-            <span class="tier-badge">Best wholesale tier</span>
-            <strong>Enterprise pack</strong>
-            <span>Highest volume partner discount</span>
+          <button class="tier-card" type="button" data-tier-key="enterprise" data-days="5000" data-rate="0.22">
+            <div>
+              <span class="tier-badge">Save 51% vs Starter</span>
+              <strong>Enterprise</strong>
+              <span style="display:block;margin-bottom:8px;">5,000+ days</span>
+            </div>
+            <div>
+              <div class="tier-rate">$0.22 <small>/ day</small></div>
+              <div class="tier-total">$1,100.00 for 5,000d</div>
+              <div class="tier-save">$6.60 per 30d client</div>
+            </div>
           </button>
+          <div class="tier-card custom">
+            <div>
+              <span class="tier-badge">Negotiated rate</span>
+              <strong>Custom volume</strong>
+              <span style="display:block;margin-bottom:10px;">Talk to us for a negotiated rate on larger ongoing packs.</span>
+            </div>
+            <button class="btn-outline" type="button" id="custom-vol-btn" style="width:100%;">Contact partner desk</button>
+          </div>
+        </div>
+        <p class="tier-note">Rates shown are current partner rates and can change. Volume deals available.</p>
+
+        <div class="calc-box">
+          <div class="calc-head">
+            <h2>Profit calculator</h2>
+            <span id="calc-tier-pill">Agency tier ($0.28/day, save 38% vs Starter)</span>
+          </div>
+          <div class="calc-inputs">
+            <div class="calc-field">
+              <label for="calc-days"><span>Days to buy</span><span id="calc-days-hint">2,000 days</span></label>
+              <div class="calc-slider-row">
+                <input id="calc-days-slider" type="range" min="100" max="10000" step="50" value="2000" aria-label="Days to buy slider" />
+                <input id="calc-days" type="number" min="100" max="50000" step="50" value="2000" />
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="calc-retail"><span>Your retail price / month ($)</span></label>
+              <input id="calc-retail" type="number" min="1" max="200" step="0.05" value="13.35" />
+            </div>
+            <div class="calc-field">
+              <label for="calc-clients"><span>Active clients / lines</span></label>
+              <input id="calc-clients" type="number" min="1" max="5000" step="1" value="25" />
+            </div>
+          </div>
+          <div class="calc-out-grid">
+            <div class="calc-stat">
+              <span>Your cost</span>
+              <strong id="out-cost">$560.00</strong>
+              <small id="out-cost-sub">$8.40 per 30d client</small>
+            </div>
+            <div class="calc-stat">
+              <span>Revenue if resold</span>
+              <strong id="out-rev">$890.00</strong>
+              <small id="out-rev-sub">66.7 client-months</small>
+            </div>
+            <div class="calc-stat hl">
+              <span>Estimated profit</span>
+              <strong id="out-profit">$330.00</strong>
+              <small id="out-profit-sub">Estimated net profit</small>
+            </div>
+            <div class="calc-stat">
+              <span>Profit margin</span>
+              <strong id="out-margin">37.1%</strong>
+              <small id="out-runway">Covers 2.7 months for 25 clients</small>
+            </div>
+          </div>
+          <p class="calc-foot">Lines renew every month, so buying bigger packs lowers your cost per client.</p>
         </div>
 
         <div class="crypto-grid">
-          <button class="coin-card active" type="button" data-coin="btc">
-            <div class="coin-top"><img class="mono-inv" src="assets/logos/bitcoin.svg" alt="Bitcoin" /><span>Selected</span></div>
-            <strong>Bitcoin (BTC)</strong>
-            <p>Direct on-chain wallet settlement.</p>
-          </button>
-          <button class="coin-card" type="button" data-coin="usdt">
-            <div class="coin-top"><img class="mono-inv" src="assets/logos/tether.svg" alt="USDT" /><span>Available</span></div>
+          <button class="coin-card active" type="button" data-coin="usdt">
+            <div class="coin-top"><img class="mono-inv" src="assets/logos/tether.svg" alt="USDT" /><span>Selected</span></div>
             <strong>Tether (USDT)</strong>
             <p>Fast TRC20 or ERC20 stablecoin top-up.</p>
+          </button>
+          <button class="coin-card" type="button" data-coin="btc">
+            <div class="coin-top"><img class="mono-inv" src="assets/logos/bitcoin.svg" alt="Bitcoin" /><span>Available</span></div>
+            <strong>Bitcoin (BTC)</strong>
+            <p>Direct on-chain wallet settlement.</p>
           </button>
         </div>
 
         <div class="deposit-box">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div class="pay-total-bar">
             <div>
-              <strong style="display:block;font-size:17px;margin-bottom:4px;" id="tier-sel-label">Generate deposit address for Starter package</strong>
-              <span style="font-size:14px;color:#8E9CB0;">Days credit directly to your reseller balance after confirmation.</span>
+              <span style="display:block;font-size:12px;color:#8E9CB0;margin-bottom:3px;">Total to pay</span>
+              <div class="pay-total-val" id="pay-total-usdt">$560.00 USDT</div>
             </div>
             <button class="btn-primary" type="button" id="gen-addr-btn">Generate address</button>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <div>
+              <strong style="display:block;font-size:15.5px;margin-bottom:3px;" id="tier-sel-label">Agency pack (2,000 days at $0.28/day)</strong>
+              <span style="font-size:13.5px;color:#8E9CB0;">Days credit directly to your reseller balance after confirmation.</span>
+            </div>
+          </div>
 
           <div class="deposit-addr" id="deposit-addr">
-            <span style="font-size:12px;color:#8E9CB0;" id="addr-label">Bitcoin (BTC) deposit address</span>
+            <span style="font-size:12px;color:#8E9CB0;" id="addr-label">Tether (USDT TRC20) deposit address</span>
             <div class="addr-line">
-              <code id="addr-val">bc1q9x7k4m2p8v5n3w6r0t2y4u8c5f9h2j6k8m3p9q</code>
+              <code id="addr-val">TY8x4m2p9v5n3w6r0t2y4u8c5f9h2j6k8m</code>
               <button class="btn-teal-outline" type="button" id="copy-addr-btn">Copy address</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 3: RESELLER PROFILE, AUTOMATIC ACCESS EMAIL TEMPLATE & GUIDES LIBRARY -->
-      <section class="view-pane" id="view-profile">
-        <div class="ws-head">
-          <div>
-            <h1>Guides &amp; automatic emails</h1>
-            <p>Customize the access email sent under your brand and choose which device guides attach.</p>
-          </div>
-        </div>
-
-        <div class="prof-grid">
-          <div class="prof-card">
-            <h2>Automatic access email template</h2>
-            <form id="tpl-form">
-              <div class="m-field">
-                <label for="prof-brand">Your brand name (shown to buyers)</label>
-                <input id="prof-brand" type="text" value="Your Brand TV" />
-              </div>
-              <div class="m-field">
-                <label for="tpl-subject">Email subject</label>
-                <input id="tpl-subject" type="text" value="Your streaming access is ready" />
-              </div>
-              <div class="m-field">
-                <label for="tpl-body">Email body</label>
-                <textarea id="tpl-body">Hi {{client_name}},
-
-Your streaming line is active for {{days}} days.
-Entry link: {{m3u_link}}
-FireStick Downloader code: 482190
-Private portal login: {{portal_user}} / {{portal_pass}}
-
-Setup guides are attached below.</textarea>
-              </div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
-                <span style="font-size:13.5px;color:#D9E2EC;font-weight:600;">Auto-send email when adding a client</span>
-                <button class="ar-toggle on" type="button" id="tpl-autosend" aria-pressed="true"></button>
-              </div>
-              <button class="btn-primary" type="submit">Save email settings</button>
-            </form>
-          </div>
-
-          <div class="prof-card">
-            <h2>Setup guides library</h2>
-            <p style="font-size:13.5px;color:#8E9CB0;margin:-8px 0 16px;">Selected guides are automatically attached to client access emails.</p>
-            <div class="guide-check-list" id="guide-lib">
-              <label class="guide-check">
-                <span class="guide-check-left"><img src="assets/logos/firetv.png" alt="Fire TV" /> Fire TV Downloader guide</span>
-                <input type="checkbox" value="Fire TV" checked />
-              </label>
-              <label class="guide-check">
-                <span class="guide-check-left"><img class="mono-inv" src="assets/logos/androidtv.svg" alt="Android TV" /> Android TV M3U guide</span>
-                <input type="checkbox" value="Android TV" checked />
-              </label>
-              <label class="guide-check">
-                <span class="guide-check-left"><img class="mono-inv" src="assets/logos/apple.svg" alt="Apple" /> Apple TV, iPhone &amp; Mac guide</span>
-                <input type="checkbox" value="Apple" checked />
-              </label>
-              <label class="guide-check">
-                <span class="guide-check-left"><img src="assets/logos/windows.svg" alt="Windows" /> Windows desktop guide</span>
-                <input type="checkbox" value="Windows" />
-              </label>
-              <label class="guide-check">
-                <span class="guide-check-left"><img class="mono-inv" src="assets/logos/kodi.svg" alt="Kodi" /> Kodi PVR playlist guide</span>
-                <input type="checkbox" value="Kodi" />
-              </label>
-            </div>
-            <button class="btn-teal-outline" type="button" id="save-guides-btn" style="width:100%;padding:10px;">Save guide attachments</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 4: 24/7 PARTNER SUPPORT -->
       <section class="view-pane" id="view-support">
         <div class="ws-head">
           <div>
@@ -1032,202 +1531,320 @@ Setup guides are attached below.</textarea>
     </div>
   </div>
 
+  
+  <!-- GUIDE VIEWER MODAL -->
+  <div class="modal-backdrop" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="gv-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img id="gv-logo" src="assets/logos/firetv.png" alt="" style="height:22px;width:auto;" />
+          <h2 id="gv-title">Fire TV setup guide</h2>
+        </div>
+        <button class="modal-close" type="button" id="close-guide-modal" aria-label="Close">x</button>
+      </div>
+      <div class="modal-body" style="max-height:78vh;overflow-y:auto;">
+        <p id="gv-sub" style="margin:0 0 16px;font-size:14px;color:#9AA7B8;"></p>
+        <div class="gv-steps" id="gv-steps"></div>
+        <div class="gv-tip" id="gv-tip"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" id="gv-pdf-btn" href="guides/cordless-firetv-guide.pdf" download="cordless-firetv-guide.pdf" style="text-decoration:none;">Download PDF</a>
+          <button class="btn-teal-outline" type="button" id="gv-copy-link-btn">Copy guide link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status"></div>
 
   <script>
     (function () {
-      var daysBank = 1420;
-      var nextNum = 4828;
-      var todayStr = '2026-12-29';
+      var BASE_URL = 'https://pizzageneral37-afk.github.io/p-9d4e2a7c1f3b/';
+      var resellerDaysBalance = 1420;
+      var brandName = 'Your Brand TV';
+      var activeStatus = 'all';
+      var activeQuick = '';
+      var deductTargetId = null;
+      var drawerTargetId = null;
+      var selectedAccessId = '#4821';
+      var accessFormat = 'email';
+      var selectedCoin = 'usdt';
+      var currentGuideKey = 'firetv';
 
-      function addDaysStr(days) {
-        var d = new Date('2026-12-29T00:00:00Z');
-        d.setUTCDate(d.getUTCDate() + days);
-        return d.toISOString().slice(0, 10);
+      var GUIDES = {
+        firetv: {
+          key: 'firetv',
+          name: 'Fire TV & FireStick',
+          shortLabel: 'Fire TV Downloader guide',
+          logo: 'assets/logos/firetv.png',
+          inv: true,
+          code: 'Code: 482190',
+          pdf: 'guides/cordless-firetv-guide.pdf',
+          summary: 'Install with the orange Downloader app in under 3 minutes using code 482190.',
+          shortSteps: '1. Install Downloader on Fire TV.\n2. Allow unknown apps in Developer Options.\n3. Open Downloader, enter code 482190, install, and sign in with your details above.',
+          steps: [
+            { title: '1. Install Downloader from Amazon Appstore', desc: 'Open Find, search Downloader, and install the orange Downloader app by AFTVnews.', mockLabel: 'Fire TV Search', mockVal: 'Downloader (AFTVnews)' },
+            { title: '2. Turn on Install unknown apps', desc: 'Open Settings, My Fire TV, Developer Options, Install unknown apps, and turn Downloader ON.', mockLabel: 'Developer Options', mockVal: 'Downloader: ON' },
+            { title: '3. Enter setup code 482190', desc: 'Launch Downloader, type 482190 into the URL bar, press Go, and tap Install.', mockLabel: 'Downloader URL', mockVal: '482190' },
+            { title: '4. Sign in and watch', desc: 'Open the installed app, enter your portal username and password or paste your M3U link.', mockLabel: 'Ready to play', mockVal: 'Live feeds synced' }
+          ],
+          tip: 'If Developer Options is hidden, open Settings, My Fire TV, About, and click your Fire TV name 7 times.'
+        },
+        androidtv: {
+          key: 'androidtv',
+          name: 'Android TV & Google TV',
+          shortLabel: 'Android TV M3U guide',
+          logo: 'assets/logos/androidtv.svg',
+          inv: true,
+          code: 'M3U or 482190',
+          pdf: 'guides/cordless-androidtv-guide.pdf',
+          summary: 'Set up on Nvidia Shield, Chromecast with Google TV, Sony, TCL, and Android boxes.',
+          shortSteps: '1. Install TiviMate or IPTV Smarters from Google Play.\n2. Choose Add Playlist (M3U URL).\n3. Paste your personal entry link above and wait 10 seconds for channels to load.',
+          steps: [
+            { title: '1. Install player from Google Play', desc: 'Open Google Play Store on Android TV and install TiviMate or IPTV Smarters.', mockLabel: 'Google Play', mockVal: 'TiviMate / Smarters' },
+            { title: '2. Add M3U playlist', desc: 'Launch the app and select Add Playlist, then M3U URL.', mockLabel: 'Playlist type', mockVal: 'M3U URL' },
+            { title: '3. Paste your entry link', desc: 'Paste the exact entry M3U link from your access message using the Google TV phone keyboard.', mockLabel: 'Entry link', mockVal: 'https://live.cordless.show/m3u/...' },
+            { title: '4. Sync channels and guide', desc: 'Save the playlist and wait 10 seconds for live channels and TV guide to load.', mockLabel: 'TV Guide', mockVal: 'Synced automatically' }
+          ],
+          tip: 'Use the Google TV mobile app remote keyboard to paste your M3U URL in one tap.'
+        },
+        apple: {
+          key: 'apple',
+          name: 'Apple TV, iPhone & Mac',
+          shortLabel: 'Apple TV, iPhone & Mac guide',
+          logo: 'assets/logos/apple.svg',
+          inv: true,
+          code: 'App Store',
+          pdf: 'guides/cordless-apple-guide.pdf',
+          summary: 'Watch smoothly on tvOS, iOS, iPadOS, and macOS using native App Store players.',
+          shortSteps: '1. Install UHF or iPlayTV from the Apple App Store.\n2. Tap + and choose Remote M3U Playlist.\n3. Paste your entry link above and tap Save.',
+          steps: [
+            { title: '1. Download player from App Store', desc: 'Install UHF, iPlayTV, or GSE Smart IPTV on Apple TV, iPhone, iPad, or Mac.', mockLabel: 'App Store', mockVal: 'UHF / iPlayTV' },
+            { title: '2. Tap + to add playlist', desc: 'Open the player, tap +, and select Remote Playlist (M3U URL).', mockLabel: 'Add source', mockVal: 'Remote M3U URL' },
+            { title: '3. Paste your entry link', desc: 'Paste your personal M3U link. On Apple TV, accept the iPhone keyboard prompt.', mockLabel: 'iPhone paste', mockVal: 'One-tap paste' },
+            { title: '4. Enable iCloud sync', desc: 'Tap Save. Turn on iCloud sync so favorites stay matched across Apple devices.', mockLabel: 'iCloud Sync', mockVal: 'Active across devices' }
+          ],
+          tip: 'Turn on iCloud sync in your player so your favorite channels appear on both iPhone and Apple TV.'
+        },
+        windows: {
+          key: 'windows',
+          name: 'Windows Desktop',
+          shortLabel: 'Windows desktop guide',
+          logo: 'assets/logos/windows.svg',
+          inv: false,
+          code: 'VLC / Desktop',
+          pdf: 'guides/cordless-windows-guide.pdf',
+          summary: 'Play live channels and on-demand streams on Windows 10 and Windows 11 PCs.',
+          shortSteps: '1. Open VLC Media Player on Windows.\n2. Press Ctrl + N (Open Network Stream).\n3. Paste your M3U link above and click Play. Press Ctrl + L to browse all channels.',
+          steps: [
+            { title: '1. Install VLC Media Player', desc: 'Download VLC from videolan.org or install IPTV Smarters Pro from Microsoft Store.', mockLabel: 'Windows App', mockVal: 'VLC Media Player' },
+            { title: '2. Open Network Stream', desc: 'Click Media in the top menu and select Open Network Stream (Ctrl + N).', mockLabel: 'Shortcut', mockVal: 'Ctrl + N' },
+            { title: '3. Paste your entry link', desc: 'Paste your M3U URL into the network address field and click Play.', mockLabel: 'Network URL', mockVal: 'M3U entry link' },
+            { title: '4. Open searchable channel list', desc: 'Press Ctrl + L to open the Playlist view and search any channel or sports feed.', mockLabel: 'Channel list', mockVal: 'Ctrl + L' }
+          ],
+          tip: 'Use the search box inside VLC Playlist view (Ctrl + L) to jump straight to any live match.'
+        },
+        kodi: {
+          key: 'kodi',
+          name: 'Kodi PVR Simple Client',
+          shortLabel: 'Kodi PVR playlist guide',
+          logo: 'assets/logos/kodi.svg',
+          inv: true,
+          code: 'PVR Add-on',
+          pdf: 'guides/cordless-kodi-guide.pdf',
+          summary: 'Add live TV channels directly inside Kodi using the official PVR IPTV Simple Client.',
+          shortSteps: '1. In Kodi, install PVR IPTV Simple Client from the Kodi Add-on repository.\n2. Open Configure, General, Remote Path.\n3. Paste your M3U URL, press OK, and restart Kodi.',
+          steps: [
+            { title: '1. Install PVR IPTV Simple Client', desc: 'Open Add-ons, Install from repository, Kodi Add-on repository, PVR clients, and install PVR IPTV Simple Client.', mockLabel: 'Kodi Repo', mockVal: 'PVR IPTV Simple Client' },
+            { title: '2. Open add-on configuration', desc: 'Click Configure, open the General tab, and set Location to Remote Path (Internet address).', mockLabel: 'Location', mockVal: 'Remote Path' },
+            { title: '3. Paste your M3U link', desc: 'Select M3U Play List URL, enter your entry link, and save with OK.', mockLabel: 'M3U URL', mockVal: 'Saved to add-on' },
+            { title: '4. Restart Kodi and open TV', desc: 'Restart Kodi. The TV section now appears on the left sidebar with all channels ready.', mockLabel: 'Sidebar', mockVal: 'TV menu enabled' }
+          ],
+          tip: 'Keep Auto-update enabled in Kodi so channel list updates load automatically.'
+        }
+      };
+
+      function deviceToGuideKey(dev) {
+        var d = (dev || '').toLowerCase();
+        if (d.indexOf('fire') !== -1) return 'firetv';
+        if (d.indexOf('android') !== -1) return 'androidtv';
+        if (d.indexOf('apple') !== -1) return 'apple';
+        if (d.indexOf('windows') !== -1) return 'windows';
+        if (d.indexOf('kodi') !== -1) return 'kodi';
+        return 'firetv';
       }
 
       var lines = [
-        { code: 'line #4821', name: 'Samir Patel', email: 'samir@example.com', phone: '+1 305-555-0142', notes: 'Living room FireStick, prefers sports', device: 'FireStick', days: 12, created: '2026-10-14', autoRefill: true, history: [{ text: 'Access email sent', at: 'Dec 28' }, { text: 'Added 30 days', at: 'Dec 11' }, { text: 'Line created', at: 'Oct 14' }] },
-        { code: 'line #4822', name: 'Hannah Brooks', email: 'hannah@example.com', phone: '+44 20 7946 0188', notes: 'Annual family renewal', device: 'Android TV', days: 84, created: '2026-09-02', autoRefill: true, history: [{ text: 'Added 90 days', at: 'Dec 20' }, { text: 'Line created', at: 'Sep 02' }] },
-        { code: 'line #4823', name: 'David Kim', email: 'david.k@example.com', phone: '+1 415-555-0194', notes: 'Apple TV 4K', device: 'Apple TV', days: 165, created: '2026-08-19', autoRefill: false, history: [{ text: 'Added 180 days', at: 'Dec 14' }] },
-        { code: 'line #4824', name: 'Nadia Benali', email: 'nadia@example.com', phone: '+33 1 42 68 53 00', notes: 'Kodi setup verified', device: 'Kodi', days: 31, created: '2026-11-28', autoRefill: false, history: [{ text: 'Line created', at: 'Nov 28' }] },
-        { code: 'line #4825', name: 'Tom Carter', email: 'tom.c@example.com', phone: '+1 646-555-0177', notes: 'Desktop VLC user', device: 'Windows', days: 58, created: '2026-11-01', autoRefill: true, history: [{ text: 'Access email sent', at: 'Nov 01' }] },
-        { code: 'line #4826', name: 'Lina Morales', email: 'lina@example.com', phone: '+1 786-555-0123', notes: 'Two TVs at home', device: 'FireStick', days: 112, created: '2026-10-05', autoRefill: true, history: [{ text: 'Added 90 days', at: 'Dec 01' }] },
-        { code: 'line #4827', name: 'Owen Hughes', email: 'owen@example.com', phone: '+44 161 496 0110', notes: 'Waiting on buyer renewal', device: 'FireStick', days: 0, created: '2026-09-18', autoRefill: false, history: [{ text: 'Line expired', at: 'Dec 27' }] }
+        { id: '#4821', name: 'Client A (Sports)', email: 'client4821@example.com', phone: '+1 555 014 4821', notes: 'Prefers Fire TV sports setup, renews monthly.', device: 'Fire TV', days: 12, created: '2026-10-14', autoRefill: true, history: ['Dec 20: Topped up +30 days', 'Nov 20: Topped up +30 days', 'Oct 14: Line created (30 days)'] },
+        { id: '#4819', name: 'Client B (Family)', email: 'client4819@example.com', phone: '+1 555 014 4819', notes: 'Android TV living room box.', device: 'Android TV', days: 28, created: '2026-11-02', autoRefill: true, history: ['Dec 27: Topped up +30 days', 'Nov 02: Line created (30 days)'] },
+        { id: '#4814', name: 'Client C (Apple)', email: 'client4814@example.com', phone: '+1 555 014 4814', notes: 'Watches on Apple TV 4K and iPad.', device: 'Apple TV / iOS', days: 4, created: '2026-09-28', autoRefill: false, history: ['Dec 03: Topped up +30 days', 'Sep 28: Line created (60 days)'] },
+        { id: '#4808', name: 'Client D (PC)', email: 'client4808@example.com', phone: '+1 555 014 4808', notes: 'Uses VLC on Windows laptop.', device: 'Windows', days: 45, created: '2026-11-15', autoRefill: true, history: ['Dec 15: Topped up +60 days', 'Nov 15: Line created (30 days)'] },
+        { id: '#4802', name: 'Client E (Kodi)', email: 'client4802@example.com', phone: '+1 555 014 4802', notes: 'Needs manual renewal reminder.', device: 'Kodi', days: 0, created: '2026-08-10', autoRefill: false, history: ['Nov 28: Line expired', 'Oct 29: Topped up +30 days'] },
+        { id: '#4796', name: 'Client F (Fire)', email: 'client4796@example.com', phone: '+1 555 014 4796', notes: '90-day quarterly buyer.', device: 'Fire TV', days: 74, created: '2026-12-13', autoRefill: true, history: ['Dec 13: Line created (90 days)'] },
+        { id: '#4790', name: 'Client G (Fire)', email: 'client4790@example.com', phone: '+1 555 014 4790', notes: 'Expiring soon, ask about 90d renewal.', device: 'Fire TV', days: 6, created: '2026-11-05', autoRefill: false, history: ['Dec 05: Topped up +30 days', 'Nov 05: Line created (30 days)'] }
       ];
 
-      var statusFilter = 'all';
-      var savedFilter = null;
-      var deductTarget = null;
-      var crmTarget = null;
-
+      function addDaysIso(daysFromNow) {
+        var d = new Date('2026-12-29T00:00:00Z');
+        d.setUTCDate(d.getUTCDate() + daysFromNow);
+        return d.toISOString().slice(0, 10);
+      }
+      function statusOf(days) {
+        if (days <= 0) return 'expired';
+        if (days <= 7) return 'expiring';
+        return 'active';
+      }
       function showToast(msg) {
         var t = document.getElementById('toast');
         t.textContent = msg;
         t.classList.add('show');
-        clearTimeout(t._t);
-        t._t = setTimeout(function () { t.classList.remove('show'); }, 2500);
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function () { t.classList.remove('show'); }, 2800);
+      }
+      function copyText(text, toastMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        showToast(toastMsg || 'Copied to clipboard');
+      }
+      function updateBankUI() {
+        var txt = resellerDaysBalance.toLocaleString() + ' days';
+        document.getElementById('side-bank').textContent = txt;
+        document.getElementById('mob-bank').textContent = txt;
+        document.getElementById('kpi-bank').textContent = resellerDaysBalance.toLocaleString();
+        document.getElementById('crypto-bank').textContent = txt;
       }
 
-      function syncBank() {
-        var fmt = daysBank.toLocaleString();
-        document.getElementById('side-bank').textContent = fmt + ' days';
-        document.getElementById('mob-bank').textContent = fmt + ' days';
-        document.getElementById('kpi-bank').textContent = fmt;
-        document.getElementById('crypto-bank').textContent = fmt + ' days';
-      }
-
-      function getSelectedGuides() {
-        return Array.from(document.querySelectorAll('#guide-lib input:checked')).map(function (i) { return i.value; }).join(', ') || 'None';
-      }
-
-      function renderLines() {
-        syncBank();
-        var q = (document.getElementById('f-search').value || '').toLowerCase().trim();
-        var dev = document.getElementById('f-device').value;
-        var daysR = document.getElementById('f-days').value;
-        var fromD = document.getElementById('f-from').value;
-        var toD = document.getElementById('f-to').value;
-        var arF = document.getElementById('f-ar').value;
-        var sort = document.getElementById('f-sort').value;
-
-        var activeC = 0, expC = 0, deadC = 0;
-        lines.forEach(function (l) {
-          if (l.days <= 0) deadC++;
-          else if (l.days <= 14) expC++;
-          else activeC++;
+      function switchView(view) {
+        document.querySelectorAll('.view-pane').forEach(function (v) { v.classList.remove('active'); });
+        var target = document.getElementById('view-' + view);
+        if (target) target.classList.add('active');
+        document.querySelectorAll('.nav-btn, .mob-tab').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-view') === view);
         });
-        document.getElementById('kpi-active').textContent = String(activeC);
-        document.getElementById('kpi-expiring').textContent = String(expC);
-        document.getElementById('kpi-expired').textContent = String(deadC);
-        document.getElementById('nav-count').textContent = String(lines.length);
+        if (view === 'access') {
+          renderPicker();
+          renderAccessMessage();
+        }
+      }
+      document.querySelectorAll('.nav-btn, .mob-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchView(btn.getAttribute('data-view')); });
+      });
 
-        var out = lines.filter(function (l) {
-          var expDate = addDaysStr(l.days);
-          if (statusFilter === 'active' && l.days <= 14) return false;
-          if (statusFilter === 'expiring' && !(l.days > 0 && l.days <= 14)) return false;
-          if (statusFilter === 'expired' && l.days > 0) return false;
-          if (savedFilter === 'renewal' && l.days > 14) return false;
-          if (savedFilter === 'autorefill' && !l.autoRefill) return false;
-          if (savedFilter === 'firetv' && l.device !== 'FireStick') return false;
-          if (dev !== 'all' && l.device !== dev) return false;
-          if (daysR === '0' && l.days !== 0) return false;
-          if (daysR === '1-14' && !(l.days >= 1 && l.days <= 14)) return false;
-          if (daysR === '15-60' && !(l.days >= 15 && l.days <= 60)) return false;
-          if (daysR === '61+' && l.days < 61) return false;
-          if (fromD && expDate < fromD) return false;
-          if (toD && expDate > toD) return false;
-          if (arF === 'on' && !l.autoRefill) return false;
-          if (arF === 'off' && l.autoRefill) return false;
+      var brandInput = document.getElementById('prof-brand');
+      brandInput.addEventListener('input', function () {
+        brandName = brandInput.value.trim() || 'Your Brand TV';
+        document.getElementById('side-brand-label').textContent = brandName;
+        renderAccessMessage();
+        updateAddPreview();
+      });
+
+      // VIEW 1: CLIENT LINES
+      function renderLines() {
+        var q = document.getElementById('f-search').value.trim().toLowerCase();
+        var fDev = document.getElementById('f-device').value;
+        var fDays = document.getElementById('f-days').value;
+        var fFrom = document.getElementById('f-from').value;
+        var fTo = document.getElementById('f-to').value;
+        var fAr = document.getElementById('f-ar').value;
+        var fSort = document.getElementById('f-sort').value;
+
+        var filtered = lines.filter(function (l) {
+          var st = statusOf(l.days);
+          var exp = addDaysIso(l.days);
+          if (activeStatus !== 'all' && st !== activeStatus) return false;
+          if (fDev !== 'all' && l.device !== fDev) return false;
+          if (fDays === '0' && l.days !== 0) return false;
+          if (fDays === '1-7' && (l.days < 1 || l.days > 7)) return false;
+          if (fDays === '8-30' && (l.days < 8 || l.days > 30)) return false;
+          if (fDays === '31-60' && (l.days < 31 || l.days > 60)) return false;
+          if (fDays === '61+' && l.days < 61) return false;
+          if (fFrom && exp < fFrom) return false;
+          if (fTo && exp > fTo) return false;
+          if (fAr === 'on' && !l.autoRefill) return false;
+          if (fAr === 'off' && l.autoRefill) return false;
           if (q) {
-            var hay = (l.code + ' ' + l.name + ' ' + l.email + ' ' + l.notes + ' ' + l.device).toLowerCase();
+            var hay = (l.id + ' ' + l.name + ' ' + l.email + ' ' + l.notes + ' ' + l.device).toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
         });
 
-        out.sort(function (a, b) {
-          if (sort === 'days-asc') return a.days - b.days;
-          if (sort === 'days-desc') return b.days - a.days;
-          if (sort === 'exp-asc') return addDaysStr(a.days).localeCompare(addDaysStr(b.days));
-          if (sort === 'created-desc') return b.created.localeCompare(a.created);
+        filtered.sort(function (a, b) {
+          if (fSort === 'days-asc') return a.days - b.days;
+          if (fSort === 'days-desc') return b.days - a.days;
+          if (fSort === 'exp-asc') return addDaysIso(a.days).localeCompare(addDaysIso(b.days));
+          if (fSort === 'created-desc') return b.created.localeCompare(a.created);
           return 0;
         });
 
         var tbody = document.getElementById('lines-tbody');
-        if (!out.length) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:28px;color:#8E9CB0;">No client lines match the active filters.</td></tr>';
-          return;
+        tbody.innerHTML = '';
+        if (!filtered.length) {
+          var emptyTr = document.createElement('tr');
+          emptyTr.innerHTML = '<td colspan="6" style="text-align:center;color:#8E9CB0;padding:28px;">No client lines match these filters.</td>';
+          tbody.appendChild(emptyTr);
+        } else {
+          filtered.forEach(function (l) {
+            var st = statusOf(l.days);
+            var stLabel = st === 'active' ? 'Active' : (st === 'expiring' ? 'Expiring soon' : 'Expired');
+            var exp = addDaysIso(l.days);
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+              '<td><button class="line-btn" type="button" data-open-crm="' + l.id + '">' + l.id + '</button><span class="client-sub">' + l.name + '</span></td>' +
+              '<td>' + l.device + '</td>' +
+              '<td><strong>' + l.days + ' days</strong> <span class="badge ' + st + '" style="margin-left:6px;">' + stLabel + '</span></td>' +
+              '<td style="color:#9AA7B8;">' + exp + '</td>' +
+              '<td><button class="ar-toggle ' + (l.autoRefill ? 'on' : '') + '" type="button" data-ar="' + l.id + '" aria-label="Toggle auto-refill for ' + l.id + '" aria-pressed="' + (l.autoRefill ? 'true' : 'false') + '"></button></td>' +
+              '<td><div class="row-actions">' +
+                '<button class="btn-teal-outline" type="button" data-topup="' + l.id + '">+30d</button>' +
+                '<button class="btn-danger-outline" type="button" data-deduct="' + l.id + '">- Days</button>' +
+                '<button class="btn-outline" type="button" data-access="' + l.id + '">Copy access</button>' +
+              '</div></td>';
+            tbody.appendChild(tr);
+          });
         }
 
-        tbody.innerHTML = out.map(function (l) {
-          var stCls = l.days <= 0 ? 'bad' : (l.days <= 14 ? 'warn' : 'ok');
-          var stTxt = l.days <= 0 ? 'Expired' : (l.days <= 14 ? 'Expiring' : 'Active');
-          var expDate = addDaysStr(l.days);
-          return '<tr>' +
-            '<td><button class="line-btn" type="button" data-crm="' + l.code + '"><strong>' + l.code + '</strong><span>' + l.name + '</span></button></td>' +
-            '<td>' + l.device + '</td>' +
-            '<td><span class="st-pill ' + stCls + '">' + l.days + 'd ' + stTxt + '</span></td>' +
-            '<td>' + expDate + '</td>' +
-            '<td><button class="ar-toggle ' + (l.autoRefill ? 'on' : '') + '" type="button" data-ar="' + l.code + '" aria-label="Toggle auto-refill for ' + l.code + '"></button></td>' +
-            '<td><div class="row-actions">' +
-              '<button class="btn-teal-outline" type="button" data-add="' + l.code + '">+30d</button>' +
-              '<button class="btn-danger-outline" type="button" data-ded="' + l.code + '">- Days</button>' +
-              '<button class="btn-outline" type="button" data-send="' + l.code + '">Send</button>' +
-            '</div></td>' +
-          '</tr>';
-        }).join('');
-
-        tbody.querySelectorAll('[data-crm]').forEach(function (b) {
-          b.addEventListener('click', function () { openCrm(b.getAttribute('data-crm')); });
-        });
-        tbody.querySelectorAll('[data-ar]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            var item = lines.find(function (x) { return x.code === b.getAttribute('data-ar'); });
-            if (item) {
-              item.autoRefill = !item.autoRefill;
-              item.history.unshift({ text: 'Auto-refill turned ' + (item.autoRefill ? 'on' : 'off'), at: 'Today' });
-              renderLines();
-              showToast(item.code + ' auto-refill ' + (item.autoRefill ? 'enabled' : 'disabled'));
-            }
-          });
-        });
-        tbody.querySelectorAll('[data-add]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            var item = lines.find(function (x) { return x.code === b.getAttribute('data-add'); });
-            if (item && daysBank >= 30) {
-              item.days += 30;
-              daysBank -= 30;
-              item.history.unshift({ text: 'Added 30 days', at: 'Today' });
-              renderLines();
-              showToast('Added 30 days to ' + item.code);
-            }
-          });
-        });
-        tbody.querySelectorAll('[data-ded]').forEach(function (b) {
-          b.addEventListener('click', function () { openDeduct(b.getAttribute('data-ded')); });
-        });
-        tbody.querySelectorAll('[data-send]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            var item = lines.find(function (x) { return x.code === b.getAttribute('data-send'); });
-            if (item) {
-              updateEmailPreview(item.code.replace('line #', ''), item.device);
-              document.getElementById('add-modal').classList.add('open');
-            }
-          });
-        });
+        document.getElementById('nav-count').textContent = String(lines.length);
+        document.getElementById('kpi-active').textContent = String(lines.filter(function (x) { return statusOf(x.days) === 'active'; }).length);
+        document.getElementById('kpi-expiring').textContent = String(lines.filter(function (x) { return statusOf(x.days) === 'expiring'; }).length);
+        document.getElementById('kpi-expired').textContent = String(lines.filter(function (x) { return statusOf(x.days) === 'expired'; }).length);
+        updateBankUI();
       }
 
-      // Navigation
-      function switchView(v) {
-        document.querySelectorAll('.view-pane').forEach(function (p) { p.classList.toggle('active', p.id === 'view-' + v); });
-        document.querySelectorAll('.nav-btn, .mob-tab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-view') === v); });
-      }
-      document.querySelectorAll('.nav-btn, .mob-tab').forEach(function (b) {
-        b.addEventListener('click', function () { switchView(b.getAttribute('data-view')); });
-      });
-
-      // Filter listeners
-      ['f-search', 'f-device', 'f-days', 'f-from', 'f-to', 'f-ar', 'f-sort'].forEach(function (id) {
-        document.getElementById(id).addEventListener('input', renderLines);
-        document.getElementById(id).addEventListener('change', renderLines);
-      });
-      document.querySelectorAll('#status-pills .f-pill').forEach(function (p) {
-        p.addEventListener('click', function () {
-          statusFilter = p.getAttribute('data-status');
-          document.querySelectorAll('#status-pills .f-pill').forEach(function (x) { x.classList.toggle('active', x === p); });
+      document.querySelectorAll('.f-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeStatus = pill.getAttribute('data-status');
+          activeQuick = '';
+          document.querySelectorAll('.saved-chip').forEach(function (c) { c.classList.remove('active'); });
+          document.querySelectorAll('.f-pill').forEach(function (p) { p.classList.toggle('active', p === pill); });
           renderLines();
         });
       });
-      document.querySelectorAll('.saved-chip').forEach(function (c) {
-        c.addEventListener('click', function () {
-          var key = c.getAttribute('data-saved');
-          savedFilter = savedFilter === key ? null : key;
-          document.querySelectorAll('.saved-chip').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-saved') === savedFilter); });
+
+      document.querySelectorAll('.saved-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var qk = chip.getAttribute('data-quick');
+          if (activeQuick === qk) { document.getElementById('btn-clear-filters').click(); return; }
+          activeQuick = qk;
+          document.querySelectorAll('.saved-chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+          document.getElementById('f-search').value = '';
+          document.getElementById('f-device').value = 'all';
+          document.getElementById('f-days').value = 'all';
+          document.getElementById('f-from').value = '';
+          document.getElementById('f-to').value = '';
+          document.getElementById('f-ar').value = 'all';
+          activeStatus = 'all';
+          if (qk === 'needs-renewal') activeStatus = 'expiring';
+          if (qk === 'auto-on') document.getElementById('f-ar').value = 'on';
+          if (qk === 'firetv') document.getElementById('f-device').value = 'Fire TV';
+          document.querySelectorAll('.f-pill').forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-status') === activeStatus); });
           renderLines();
         });
       });
+
       document.getElementById('btn-clear-filters').addEventListener('click', function () {
+        activeStatus = 'all';
+        activeQuick = '';
         document.getElementById('f-search').value = '';
         document.getElementById('f-device').value = 'all';
         document.getElementById('f-days').value = 'all';
@@ -1235,184 +1852,485 @@ Setup guides are attached below.</textarea>
         document.getElementById('f-to').value = '';
         document.getElementById('f-ar').value = 'all';
         document.getElementById('f-sort').value = 'days-asc';
-        statusFilter = 'all';
-        savedFilter = null;
-        document.querySelectorAll('#status-pills .f-pill').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-status') === 'all'); });
-        document.querySelectorAll('.saved-chip').forEach(function (x) { x.classList.remove('active'); });
+        document.querySelectorAll('.f-pill').forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-status') === 'all'); });
+        document.querySelectorAll('.saved-chip').forEach(function (c) { c.classList.remove('active'); });
         renderLines();
       });
 
-      // Close modals
-      document.querySelectorAll('[data-close]').forEach(function (b) {
-        b.addEventListener('click', function () { document.getElementById(b.getAttribute('data-close')).classList.remove('open'); });
+      ['f-search', 'f-device', 'f-days', 'f-from', 'f-to', 'f-ar', 'f-sort'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', renderLines);
+        document.getElementById(id).addEventListener('change', renderLines);
       });
 
-      // Add client modal + preview
-      function updateEmailPreview(num, dev) {
-        document.getElementById('ep-sender').textContent = 'From ' + (document.getElementById('prof-brand').value || 'Your Brand TV');
-        document.getElementById('ep-subj').textContent = document.getElementById('tpl-subject').value || 'Your streaming access is ready';
-        document.getElementById('ep-m3u').textContent = 'https://stream.../line-' + num + '.m3u';
-        document.getElementById('ep-login').textContent = 'User: line' + num + ' | Pass: 84K2-91M4';
-        document.getElementById('ep-guides').textContent = getSelectedGuides();
-      }
-      document.getElementById('open-add-modal').addEventListener('click', function () {
-        updateEmailPreview(nextNum, document.getElementById('ac-device').value);
-        document.getElementById('add-modal').classList.add('open');
+      document.getElementById('lines-tbody').addEventListener('click', function (e) {
+        var topupBtn = e.target.closest('[data-topup]');
+        var deductBtn = e.target.closest('[data-deduct]');
+        var accessBtn = e.target.closest('[data-access]');
+        var arBtn = e.target.closest('[data-ar]');
+        var crmBtn = e.target.closest('[data-open-crm]');
+
+        if (topupBtn) {
+          var id = topupBtn.getAttribute('data-topup');
+          var line = lines.find(function (x) { return x.id === id; });
+          if (line) {
+            line.days += 30;
+            resellerDaysBalance = Math.max(0, resellerDaysBalance - 30);
+            line.history.unshift('Dec 29: Topped up +30 days');
+            renderLines();
+            showToast('Added +30 days to line ' + id);
+          }
+        } else if (deductBtn) {
+          openDeductModal(deductBtn.getAttribute('data-deduct'));
+        } else if (accessBtn) {
+          selectAccessClient(accessBtn.getAttribute('data-access'), true);
+          switchView('access');
+        } else if (arBtn) {
+          var id3 = arBtn.getAttribute('data-ar');
+          var line3 = lines.find(function (x) { return x.id === id3; });
+          if (line3) {
+            line3.autoRefill = !line3.autoRefill;
+            line3.history.unshift('Dec 29: Auto-refill turned ' + (line3.autoRefill ? 'ON' : 'OFF'));
+            renderLines();
+            showToast('Auto-refill ' + (line3.autoRefill ? 'enabled' : 'disabled') + ' for ' + id3);
+          }
+        } else if (crmBtn) {
+          openCrmDrawer(crmBtn.getAttribute('data-open-crm'));
+        }
       });
-      document.getElementById('add-client-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var days = parseInt(document.getElementById('ac-days').value, 10) || 30;
-        var code = 'line #' + nextNum++;
-        daysBank = Math.max(0, daysBank - days);
-        lines.unshift({
-          code: code,
-          name: document.getElementById('ac-name').value.trim() || 'New Buyer',
-          email: document.getElementById('ac-email').value.trim() || 'buyer@domain.com',
-          phone: '',
-          notes: '',
-          device: document.getElementById('ac-device').value,
-          days: days,
-          created: todayStr,
-          autoRefill: false,
-          history: [{ text: 'Line created (' + days + ' days) and access email sent', at: 'Today' }]
+
+      // VIEW 2: CLIENT ACCESS
+      function setGuideCheckboxesForDevice(dev) {
+        var key = deviceToGuideKey(dev);
+        document.querySelectorAll('#access-guide-checks input[type="checkbox"]').forEach(function (cb) {
+          cb.checked = (cb.value === key);
         });
-        document.getElementById('add-modal').classList.remove('open');
-        renderLines();
-        showToast(code + ' created and access email sent');
-      });
+      }
 
-      // Remove / Deduct Days Modal
-      function syncDeductMath() {
-        if (!deductTarget) return;
-        var amt = Math.min(deductTarget.days, Math.max(0, parseInt(document.getElementById('ded-amount').value, 10) || 0));
-        document.getElementById('ded-after-client').textContent = Math.max(0, deductTarget.days - amt) + ' days';
-        document.getElementById('ded-after-bank').textContent = (daysBank + amt).toLocaleString() + ' days';
+      function selectAccessClient(id, autoCheckGuide) {
+        var found = lines.find(function (x) { return x.id === id; }) || lines[0];
+        if (!found) return;
+        selectedAccessId = found.id;
+        if (autoCheckGuide) setGuideCheckboxesForDevice(found.device);
+        renderPicker();
+        renderAccessMessage();
       }
-      function openDeduct(code) {
-        deductTarget = lines.find(function (x) { return x.code === code; });
-        if (!deductTarget) return;
-        document.getElementById('ded-line-label').textContent = deductTarget.code + ' (' + deductTarget.days + ' days left)';
-        var defAmt = Math.min(deductTarget.days, 7) || 0;
-        document.getElementById('ded-amount').value = String(defAmt);
-        document.getElementById('ded-amount').max = String(deductTarget.days);
-        document.getElementById('ded-note').value = '';
-        syncDeductMath();
-        document.getElementById('deduct-modal').classList.add('open');
+
+      function renderPicker() {
+        var q = document.getElementById('picker-search').value.trim().toLowerCase();
+        var list = document.getElementById('picker-list');
+        list.innerHTML = '';
+        lines.filter(function (l) {
+          if (!q) return true;
+          return (l.name + ' ' + l.id + ' ' + l.device + ' ' + l.email).toLowerCase().indexOf(q) !== -1;
+        }).forEach(function (l) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'picker-item' + (l.id === selectedAccessId ? ' active' : '');
+          btn.setAttribute('data-pick', l.id);
+          btn.innerHTML =
+            '<div class="pi-main"><strong>' + l.name + ' (' + l.id + ')</strong><span>' + l.device + ', expires ' + addDaysIso(l.days) + '</span></div>' +
+            '<span class="pi-days">' + l.days + 'd left</span>';
+          list.appendChild(btn);
+        });
       }
-      document.querySelectorAll('#ded-chips .day-chip').forEach(function (c) {
-        c.addEventListener('click', function () {
-          document.querySelectorAll('#ded-chips .day-chip').forEach(function (x) { x.classList.toggle('active', x === c); });
-          var want = parseInt(c.getAttribute('data-d'), 10);
-          document.getElementById('ded-amount').value = String(deductTarget ? Math.min(deductTarget.days, want) : want);
-          syncDeductMath();
+
+      function getClientCreds(l) {
+        var num = l.id.replace('#', '');
+        return {
+          m3u: 'https://live.cordless.show/m3u/' + num,
+          code: '482190',
+          portal: 'https://portal.yourbrand.tv',
+          user: 'line_' + num,
+          pass: 'TV' + num + 'x9'
+        };
+      }
+
+      function buildAccessMessage(l) {
+        var c = getClientCreds(l);
+        var exp = addDaysIso(l.days);
+        var gKey = deviceToGuideKey(l.device);
+        var gMain = GUIDES[gKey];
+        var checkedGuides = Array.from(document.querySelectorAll('#access-guide-checks input:checked')).map(function (cb) {
+          return GUIDES[cb.value];
+        }).filter(Boolean);
+
+        var subject = brandName + ': Your streaming access is ready (' + l.id + ')';
+        var guideLines = '';
+        if (checkedGuides.length) {
+          guideLines = '\n\nSetup guides:\n' + checkedGuides.map(function (g) {
+            return '- ' + g.name + ': ' + BASE_URL + g.pdf;
+          }).join('\n');
+        }
+
+        if (accessFormat === 'whatsapp') {
+          var wa =
+            '*' + brandName + ' Access Ready*\n' +
+            'Hi ' + l.name + ',\n\n' +
+            'Your streaming line (' + l.id + ') is active for *' + l.days + ' days* (expires ' + exp + ').\n\n' +
+            '*Entry M3U link:* ' + c.m3u + '\n' +
+            '*FireStick Downloader code:* ' + c.code + '\n' +
+            '*Private portal:* ' + c.portal + '\n' +
+            '*Username:* ' + c.user + '\n' +
+            '*Password:* ' + c.pass + '\n\n' +
+            '*Quick setup (' + l.device + '):*\n' +
+            gMain.shortSteps +
+            guideLines;
+          return { subject: subject, body: wa, creds: c };
+        }
+
+        var em =
+          'Hi ' + l.name + ',\n\n' +
+          'Welcome to ' + brandName + '. Your streaming line (' + l.id + ') is ready and active for ' + l.days + ' days (expires ' + exp + ').\n\n' +
+          'Your access details:\n' +
+          'Entry M3U link: ' + c.m3u + '\n' +
+          'FireStick Downloader code: ' + c.code + '\n' +
+          'Private portal URL: ' + c.portal + '\n' +
+          'Username: ' + c.user + '\n' +
+          'Password: ' + c.pass + '\n\n' +
+          'Quick setup for ' + l.device + ':\n' +
+          gMain.shortSteps +
+          guideLines + '\n\n' +
+          'Reply to this message any time if you need help getting set up.\n' +
+          brandName;
+        return { subject: subject, body: em, creds: c };
+      }
+
+      function renderAccessMessage() {
+        var l = lines.find(function (x) { return x.id === selectedAccessId; }) || lines[0];
+        if (!l) return;
+        var built = buildAccessMessage(l);
+        document.getElementById('access-client-title').textContent = 'Access for ' + l.name + ' (' + l.id + ')';
+        document.getElementById('qf-m3u').textContent = built.creds.m3u;
+        document.getElementById('qf-code').textContent = built.creds.code;
+        document.getElementById('qf-portal').textContent = built.creds.portal;
+        document.getElementById('qf-user').textContent = built.creds.user;
+        document.getElementById('qf-pass').textContent = built.creds.pass;
+        document.getElementById('msg-subj').textContent = built.subject;
+        document.getElementById('msg-subj-wrap').style.display = accessFormat === 'email' ? 'block' : 'none';
+        document.getElementById('msg-body').textContent = built.body;
+      }
+
+      document.getElementById('picker-search').addEventListener('input', renderPicker);
+      document.getElementById('picker-list').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-pick]');
+        if (!btn) return;
+        selectAccessClient(btn.getAttribute('data-pick'), true);
+      });
+      document.querySelectorAll('.fmt-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          accessFormat = btn.getAttribute('data-fmt');
+          document.querySelectorAll('.fmt-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          renderAccessMessage();
         });
       });
-      document.getElementById('ded-amount').addEventListener('input', syncDeductMath);
-      document.getElementById('deduct-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!deductTarget) return;
-        var amt = Math.min(deductTarget.days, Math.max(0, parseInt(document.getElementById('ded-amount').value, 10) || 0));
-        if (amt <= 0) { showToast('No days available to remove'); return; }
-        var note = document.getElementById('ded-note').value.trim();
-        deductTarget.days -= amt;
-        daysBank += amt;
-        deductTarget.history.unshift({ text: 'Removed ' + amt + ' days' + (note ? ' (' + note + ')' : ''), at: 'Today' });
-        document.getElementById('deduct-modal').classList.remove('open');
-        renderLines();
-        showToast('Removed ' + amt + ' days from ' + deductTarget.code);
+      document.querySelectorAll('#access-guide-checks input[type="checkbox"]').forEach(function (cb) {
+        cb.addEventListener('change', renderAccessMessage);
+      });
+      document.getElementById('quick-fields').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-copy-field]');
+        if (!btn) return;
+        var field = btn.getAttribute('data-copy-field');
+        var val = document.getElementById('qf-' + field).textContent;
+        copyText(val, 'Copied ' + field + ' to clipboard');
+      });
+      document.getElementById('copy-full-msg-btn').addEventListener('click', function () {
+        var l = lines.find(function (x) { return x.id === selectedAccessId; }) || lines[0];
+        var built = buildAccessMessage(l);
+        var txt = accessFormat === 'email' ? ('Subject: ' + built.subject + '\n\n' + built.body) : built.body;
+        copyText(txt, 'Copied access message for ' + l.name);
+      });
+      document.getElementById('open-client-guide-btn').addEventListener('click', function () {
+        var l = lines.find(function (x) { return x.id === selectedAccessId; }) || lines[0];
+        openGuideModal(deviceToGuideKey(l.device));
       });
 
-      // Client Details Slide-Over Drawer (Light CRM)
-      function openCrm(code) {
-        crmTarget = lines.find(function (x) { return x.code === code; });
-        if (!crmTarget) return;
-        document.getElementById('crm-title').textContent = crmTarget.code;
-        document.getElementById('crm-device').textContent = crmTarget.device;
-        document.getElementById('crm-days').textContent = crmTarget.days + ' days';
-        document.getElementById('crm-created').textContent = crmTarget.created;
-        document.getElementById('crm-expiry').textContent = addDaysStr(crmTarget.days);
-        document.getElementById('crm-ar-toggle').classList.toggle('on', crmTarget.autoRefill);
-        document.getElementById('crm-name').value = crmTarget.name;
-        document.getElementById('crm-email').value = crmTarget.email;
-        document.getElementById('crm-phone').value = crmTarget.phone;
-        document.getElementById('crm-notes').value = crmTarget.notes;
-        document.getElementById('crm-history').innerHTML = crmTarget.history.map(function (h) {
-          return '<li>' + h.text + '<span>' + h.at + '</span></li>';
+      // VIEW 3: GUIDES LIBRARY + VIEWER
+      function renderGuidesLibrary() {
+        var grid = document.getElementById('guides-grid');
+        grid.innerHTML = '';
+        Object.keys(GUIDES).forEach(function (key) {
+          var g = GUIDES[key];
+          var card = document.createElement('div');
+          card.className = 'guide-card';
+          card.innerHTML =
+            '<div>' +
+              '<div class="gc-head">' +
+                '<div class="gc-logo-wrap"><img class="' + (g.inv ? 'mono-inv' : '') + '" src="' + g.logo + '" alt="' + g.name + '" /></div>' +
+                '<span class="gc-code">' + g.code + '</span>' +
+              '</div>' +
+              '<h3 style="margin-top:14px;">' + g.name + '</h3>' +
+              '<p>' + g.summary + '</p>' +
+            '</div>' +
+            '<div class="gc-actions">' +
+              '<button class="btn-primary" type="button" data-open-guide="' + g.key + '" style="padding:9px 14px;font-size:13px;">Open</button>' +
+              '<a class="btn-teal-outline" href="' + g.pdf + '" download="' + g.pdf.split('/').pop() + '" style="padding:8px 12px;font-size:13px;">Download PDF</a>' +
+              '<button class="btn-outline" type="button" data-copy-guide="' + g.key + '" style="padding:8px 12px;font-size:13px;">Copy guide link</button>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      function openGuideModal(key) {
+        var g = GUIDES[key] || GUIDES.firetv;
+        currentGuideKey = g.key;
+        var logo = document.getElementById('gv-logo');
+        logo.src = g.logo;
+        logo.className = g.inv ? 'mono-inv' : '';
+        document.getElementById('gv-title').textContent = g.name + ' setup guide';
+        document.getElementById('gv-sub').textContent = g.summary;
+        document.getElementById('gv-steps').innerHTML = g.steps.map(function (st) {
+          return '<div class="gv-step">' +
+            '<div><h4>' + st.title + '</h4><p>' + st.desc + '</p></div>' +
+            '<div class="gv-mock"><span>' + st.mockLabel + '</span><strong>' + st.mockVal + '</strong></div>' +
+          '</div>';
         }).join('');
-        document.getElementById('crm-drawer').classList.add('open');
+        document.getElementById('gv-tip').innerHTML = '<strong>Quick tip:</strong> ' + g.tip;
+        var pdfBtn = document.getElementById('gv-pdf-btn');
+        pdfBtn.href = g.pdf;
+        pdfBtn.setAttribute('download', g.pdf.split('/').pop());
+        document.getElementById('guide-modal').classList.add('open');
       }
-      document.getElementById('close-crm').addEventListener('click', function () {
-        document.getElementById('crm-drawer').classList.remove('open');
+
+      document.getElementById('guides-grid').addEventListener('click', function (e) {
+        var openBtn = e.target.closest('[data-open-guide]');
+        var copyBtn = e.target.closest('[data-copy-guide]');
+        if (openBtn) openGuideModal(openBtn.getAttribute('data-open-guide'));
+        if (copyBtn) {
+          var g = GUIDES[copyBtn.getAttribute('data-copy-guide')];
+          copyText(BASE_URL + g.pdf, 'Copied ' + g.name + ' PDF link');
+        }
       });
-      document.getElementById('crm-drawer').addEventListener('click', function (e) {
-        if (e.target === this) this.classList.remove('open');
+      document.getElementById('close-guide-modal').addEventListener('click', function () {
+        document.getElementById('guide-modal').classList.remove('open');
       });
-      document.getElementById('crm-ar-toggle').addEventListener('click', function () {
-        if (!crmTarget) return;
-        crmTarget.autoRefill = !crmTarget.autoRefill;
-        this.classList.toggle('on', crmTarget.autoRefill);
-        renderLines();
-      });
-      document.getElementById('crm-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!crmTarget) return;
-        crmTarget.name = document.getElementById('crm-name').value.trim();
-        crmTarget.email = document.getElementById('crm-email').value.trim();
-        crmTarget.phone = document.getElementById('crm-phone').value.trim();
-        crmTarget.notes = document.getElementById('crm-notes').value.trim();
-        crmTarget.history.unshift({ text: 'Client details updated', at: 'Today' });
-        document.getElementById('crm-drawer').classList.remove('open');
-        renderLines();
-        showToast('Saved details for ' + crmTarget.code);
+      document.getElementById('gv-copy-link-btn').addEventListener('click', function () {
+        var g = GUIDES[currentGuideKey];
+        copyText(BASE_URL + g.pdf, 'Copied ' + g.name + ' PDF link');
       });
 
-      // Crypto tiers & deposit address
-      var selTier = 'Starter package';
-      var selCoin = 'btc';
-      document.querySelectorAll('.tier-card').forEach(function (t) {
-        t.addEventListener('click', function () {
-          selTier = t.getAttribute('data-tier');
-          document.querySelectorAll('.tier-card').forEach(function (x) { x.classList.toggle('active', x === t); });
-          document.getElementById('tier-sel-label').textContent = 'Generate deposit address for ' + selTier;
-          document.getElementById('deposit-addr').classList.remove('show');
+      // VIEW 4: BUY DAYS + LIVE PROFIT CALCULATOR
+      function tierForDays(days) {
+        if (days >= 5000) return { key: 'enterprise', name: 'Enterprise', rate: 0.22, savePct: 51 };
+        if (days >= 2000) return { key: 'agency', name: 'Agency', rate: 0.28, savePct: 38 };
+        if (days >= 500) return { key: 'growth', name: 'Growth', rate: 0.35, savePct: 22 };
+        return { key: 'starter', name: 'Starter', rate: 0.45, savePct: 0 };
+      }
+
+      function fmtMoney(n) {
+        return (n < 0 ? '-
+      }
+
+      function updateCalculator() {
+        var days = Math.max(100, parseInt(document.getElementById('calc-days').value, 10) || 100);
+        var retail = Math.max(0.5, parseFloat(document.getElementById('calc-retail').value) || 13.35);
+        var clients = Math.max(1, parseInt(document.getElementById('calc-clients').value, 10) || 1);
+
+        var t = tierForDays(days);
+        var cost = days * t.rate;
+        var clientMonths = days / 30;
+        var revenue = clientMonths * retail;
+        var profit = revenue - cost;
+        var margin = revenue > 0 ? (profit / revenue) * 100 : 0;
+        var costPerClient30 = t.rate * 30;
+        var runwayMonths = days / (clients * 30);
+
+        document.getElementById('calc-days-hint').textContent = days.toLocaleString() + ' days';
+        document.getElementById('calc-tier-pill').textContent =
+          t.name + ' tier ($' + t.rate.toFixed(2) + '/day' + (t.savePct > 0 ? ', save ' + t.savePct + '% vs Starter' : '') + ')';
+
+        document.getElementById('out-cost').textContent = fmtMoney(cost);
+        document.getElementById('out-cost-sub').textContent = fmtMoney(costPerClient30) + ' per 30d client';
+        document.getElementById('out-rev').textContent = fmtMoney(revenue);
+        document.getElementById('out-rev-sub').textContent = clientMonths.toFixed(1) + ' client-months at ' + fmtMoney(retail);
+        document.getElementById('out-profit').textContent = fmtMoney(profit);
+        document.getElementById('out-profit-sub').textContent = profit >= 0 ? 'Estimated net profit' : 'Below cost at this retail price';
+        document.getElementById('out-margin').textContent = margin.toFixed(1) + '%';
+        document.getElementById('out-runway').textContent = 'Covers ' + runwayMonths.toFixed(1) + ' months for ' + clients + ' clients';
+
+        document.getElementById('pay-total-usdt').textContent = fmtMoney(cost) + ' USDT';
+        document.getElementById('tier-sel-label').textContent = t.name + ' pack (' + days.toLocaleString() + ' days at $' + t.rate.toFixed(2) + '/day)';
+
+        document.querySelectorAll('#tier-grid .tier-card[data-tier-key]').forEach(function (card) {
+          card.classList.toggle('active', card.getAttribute('data-tier-key') === t.key);
+        });
+      }
+
+      document.querySelectorAll('#tier-grid .tier-card[data-tier-key]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var d = parseInt(card.getAttribute('data-days'), 10);
+          document.getElementById('calc-days').value = d;
+          document.getElementById('calc-days-slider').value = Math.min(10000, d);
+          updateCalculator();
         });
       });
-      document.querySelectorAll('.coin-card').forEach(function (c) {
-        c.addEventListener('click', function () {
-          selCoin = c.getAttribute('data-coin');
-          document.querySelectorAll('.coin-card').forEach(function (x) {
-            var act = x === c;
-            x.classList.toggle('active', act);
-            x.querySelector('.coin-top span').textContent = act ? 'Selected' : 'Available';
+      document.getElementById('calc-days-slider').addEventListener('input', function () {
+        document.getElementById('calc-days').value = this.value;
+        updateCalculator();
+      });
+      document.getElementById('calc-days').addEventListener('input', function () {
+        var v = parseInt(this.value, 10) || 100;
+        document.getElementById('calc-days-slider').value = Math.max(100, Math.min(10000, v));
+        updateCalculator();
+      });
+      document.getElementById('calc-retail').addEventListener('input', updateCalculator);
+      document.getElementById('calc-clients').addEventListener('input', updateCalculator);
+
+      document.getElementById('custom-vol-btn').addEventListener('click', function () {
+        switchView('support');
+        var inp = document.getElementById('chat-input');
+        inp.value = 'Hi, I want to discuss a negotiated rate for custom high-volume day packs.';
+        inp.focus();
+      });
+
+      document.querySelectorAll('.coin-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectedCoin = card.getAttribute('data-coin');
+          document.querySelectorAll('.coin-card').forEach(function (c) {
+            c.classList.toggle('active', c === card);
+            c.querySelector('.coin-top span').textContent = c === card ? 'Selected' : 'Available';
           });
           document.getElementById('deposit-addr').classList.remove('show');
         });
       });
       document.getElementById('gen-addr-btn').addEventListener('click', function () {
-        document.getElementById('addr-label').textContent = (selCoin === 'btc' ? 'Bitcoin (BTC)' : 'Tether (USDT TRC20)') + ' address for ' + selTier;
-        document.getElementById('addr-val').textContent = selCoin === 'btc' ? 'bc1q9x7k4m2p8v5n3w6r0t2y4u8c5f9h2j6k8m3p9q' : 'TY8x4m2p9v5n3w6r0t2y4u8c5f9h2j6k8m';
+        var total = document.getElementById('pay-total-usdt').textContent;
+        document.getElementById('addr-label').textContent = (selectedCoin === 'btc' ? 'Bitcoin (BTC)' : 'Tether (USDT TRC20)') + ' address for ' + total;
+        document.getElementById('addr-val').textContent = selectedCoin === 'btc' ? 'bc1q9x7k4m2p8v5n3w6r0t2y4u8c5f9h2j6k8m3p9q' : 'TY8x4m2p9v5n3w6r0t2y4u8c5f9h2j6k8m';
         document.getElementById('deposit-addr').classList.add('show');
       });
       document.getElementById('copy-addr-btn').addEventListener('click', function () {
-        if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById('addr-val').textContent).catch(function(){});
-        showToast('Deposit address copied');
+        copyText(document.getElementById('addr-val').textContent, 'Deposit address copied');
       });
 
-      // Profile, Email Template & Guides Library
-      document.getElementById('tpl-autosend').addEventListener('click', function () {
-        this.classList.toggle('on');
-        this.setAttribute('aria-pressed', this.classList.contains('on') ? 'true' : 'false');
+      // REMOVE DAYS MODAL
+      function updateDeductMath() {
+        var line = lines.find(function (x) { return x.id === deductTargetId; });
+        if (!line) return;
+        var amt = Math.max(0, Math.min(line.days, parseInt(document.getElementById('ded-amount').value, 10) || 0));
+        
+        document.getElementById('ded-after-client').textContent = Math.max(0, line.days - amt) + ' days';
+        document.getElementById('ded-after-bank').textContent = (resellerDaysBalance + amt).toLocaleString() + ' days';
+      }
+      function openDeductModal(id) {
+        var line = lines.find(function (x) { return x.id === id; });
+        if (!line) return;
+        deductTargetId = id;
+        document.getElementById('ded-line-label').textContent = 'Deduct days from ' + line.id + ' (' + line.name + '). Returned days go back to your reseller balance.';
+        var def = Math.min(line.days, 7);
+        document.getElementById('ded-amount').value = def;
+        document.getElementById('ded-note').value = '';
+        document.querySelectorAll('.day-chip').forEach(function (c) { c.classList.toggle('active', Number(c.getAttribute('data-days')) === def); });
+        updateDeductMath();
+        document.getElementById('deduct-modal').classList.add('open');
+      }
+      document.querySelectorAll('.day-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.getElementById('ded-amount').value = chip.getAttribute('data-days');
+          document.querySelectorAll('.day-chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+          updateDeductMath();
+        });
       });
-      document.getElementById('tpl-form').addEventListener('submit', function (e) {
+      document.getElementById('ded-amount').addEventListener('input', updateDeductMath);
+      document.querySelector('#deduct-modal .modal-close').addEventListener('click', function () { document.getElementById('deduct-modal').classList.remove('open'); });
+      document.getElementById('deduct-form').addEventListener('submit', function (e) {
         e.preventDefault();
-        document.getElementById('side-brand-label').textContent = document.getElementById('prof-brand').value.trim() || 'Your Brand TV';
-        showToast('Email template and brand saved');
-      });
-      document.getElementById('save-guides-btn').addEventListener('click', function () {
-        showToast('Attached guides updated: ' + getSelectedGuides());
+        var line = lines.find(function (x) { return x.id === deductTargetId; });
+        if (!line) return;
+        var amt = Math.max(0, Math.min(line.days, parseInt(document.getElementById('ded-amount').value, 10) || 0));
+        if (amt <= 0) { showToast('No days available to remove on ' + line.id); return; }
+        var note = document.getElementById('ded-note').value.trim();
+        line.days -= amt;
+        resellerDaysBalance += amt;
+        line.history.unshift('Dec 29: Removed -' + amt + ' days' + (note ? ' (' + note + ')' : ''));
+        document.getElementById('deduct-modal').classList.remove('open');
+        renderLines();
+        showToast('Removed ' + amt + ' days from ' + line.id + ' (returned to balance)');
       });
 
-      // Support chat
+      // CLIENT DETAILS CRM DRAWER
+      function openCrmDrawer(id) {
+        var line = lines.find(function (x) { return x.id === id; });
+        if (!line) return;
+        drawerTargetId = id;
+        document.getElementById('crm-title').textContent = 'Client ' + line.id;
+        document.getElementById('crm-device').textContent = line.device;
+        document.getElementById('crm-days').textContent = line.days + ' days';
+        document.getElementById('crm-created').textContent = line.created;
+        document.getElementById('crm-expiry').textContent = addDaysIso(line.days);
+        var arBtn = document.getElementById('crm-ar-toggle');
+        arBtn.classList.toggle('on', line.autoRefill);
+        arBtn.setAttribute('aria-pressed', line.autoRefill ? 'true' : 'false');
+        document.getElementById('crm-name').value = line.name;
+        document.getElementById('crm-email').value = line.email;
+        document.getElementById('crm-phone').value = line.phone;
+        document.getElementById('crm-notes').value = line.notes;
+        document.getElementById('crm-history').innerHTML = line.history.map(function (h) {
+          var parts = h.split(': ');
+          return '<li>' + (parts[1] || h) + '<span>' + (parts[0] || '') + '</span></li>';
+        }).join('');
+        document.getElementById('crm-drawer').classList.add('open');
+      }
+      document.getElementById('close-crm').addEventListener('click', function () { document.getElementById('crm-drawer').classList.remove('open'); });
+      document.getElementById('crm-ar-toggle').addEventListener('click', function () {
+        var line = lines.find(function (x) { return x.id === drawerTargetId; });
+        if (!line) return;
+        line.autoRefill = !line.autoRefill;
+        this.classList.toggle('on', line.autoRefill);
+        this.setAttribute('aria-pressed', line.autoRefill ? 'true' : 'false');
+        line.history.unshift('Dec 29: Auto-refill turned ' + (line.autoRefill ? 'ON' : 'OFF'));
+        renderLines();
+        openCrmDrawer(line.id);
+      });
+      document.getElementById('crm-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var line = lines.find(function (x) { return x.id === drawerTargetId; });
+        if (!line) return;
+        line.name = document.getElementById('crm-name').value.trim() || line.name;
+        line.email = document.getElementById('crm-email').value.trim();
+        line.phone = document.getElementById('crm-phone').value.trim();
+        line.notes = document.getElementById('crm-notes').value.trim();
+        line.history.unshift('Dec 29: Updated client CRM details');
+        renderLines();
+        openCrmDrawer(line.id);
+        showToast('Saved details for ' + line.id);
+      });
+
+      // ADD CLIENT MODAL
+      var addModal = document.getElementById('add-modal');
+      function updateAddPreview() {
+        var dev = document.getElementById('ac-device').value;
+        var days = document.getElementById('ac-days').value;
+        var num = 4822 + lines.length;
+        document.getElementById('ep-sender').textContent = brandName;
+        document.getElementById('ep-m3u').textContent = 'https://live.cordless.show/m3u/' + num;
+        document.getElementById('ep-login').textContent = 'line_' + num + ' / TV' + num + 'x9';
+        document.getElementById('ep-subj').textContent = dev + ', ' + days + ' days active';
+        document.getElementById('ep-guides').textContent = GUIDES[deviceToGuideKey(dev)].name + ' PDF guide ready';
+      }
+      document.getElementById('open-add-modal').addEventListener('click', function () { updateAddPreview(); addModal.classList.add('open'); });
+      document.querySelector('#add-modal .modal-close').addEventListener('click', function () { addModal.classList.remove('open'); });
+      document.getElementById('ac-device').addEventListener('change', updateAddPreview);
+      document.getElementById('ac-days').addEventListener('change', updateAddPreview);
+      document.getElementById('add-client-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var num = 4822 + lines.length;
+        var days = parseInt(document.getElementById('ac-days').value, 10);
+        var dev = document.getElementById('ac-device').value;
+        var name = document.getElementById('ac-name').value.trim() || ('Client #' + num);
+        var email = document.getElementById('ac-email').value.trim();
+        var newId = '#' + num;
+        lines.unshift({ id: newId, name: name, email: email, phone: '', notes: '', device: dev, days: days, created: '2026-12-29', autoRefill: false, history: ['Dec 29: Line created (' + days + ' days)'] });
+        resellerDaysBalance = Math.max(0, resellerDaysBalance - days);
+        addModal.classList.remove('open');
+        document.getElementById('ac-name').value = '';
+        document.getElementById('ac-email').value = '';
+        renderLines();
+        selectAccessClient(newId, true);
+        switchView('access');
+        showToast('Line ' + newId + ' created. Copy access below.');
+      });
+
+      // SUPPORT CHAT
       document.getElementById('chat-form').addEventListener('submit', function (e) {
         e.preventDefault();
         var inp = document.getElementById('chat-input');
@@ -1427,6 +2345,479 @@ Setup guides are attached below.</textarea>
       });
 
       renderLines();
+      renderGuidesLibrary();
+      selectAccessClient('#4821', true);
+      updateCalculator();
+    })();
+  </script>
+</body>
+</html>
+ : '
+      }
+
+      function updateCalculator() {
+        var days = Math.max(100, parseInt(document.getElementById('calc-days').value, 10) || 100);
+        var retail = Math.max(0.5, parseFloat(document.getElementById('calc-retail').value) || 13.35);
+        var clients = Math.max(1, parseInt(document.getElementById('calc-clients').value, 10) || 1);
+
+        var t = tierForDays(days);
+        var cost = days * t.rate;
+        var clientMonths = days / 30;
+        var revenue = clientMonths * retail;
+        var profit = revenue - cost;
+        var margin = revenue > 0 ? (profit / revenue) * 100 : 0;
+        var costPerClient30 = t.rate * 30;
+        var runwayMonths = days / (clients * 30);
+
+        document.getElementById('calc-days-hint').textContent = days.toLocaleString() + ' days';
+        document.getElementById('calc-tier-pill').textContent =
+          t.name + ' tier ($' + t.rate.toFixed(2) + '/day' + (t.savePct > 0 ? ', save ' + t.savePct + '% vs Starter' : '') + ')';
+
+        document.getElementById('out-cost').textContent = fmtMoney(cost);
+        document.getElementById('out-cost-sub').textContent = fmtMoney(costPerClient30) + ' per 30d client';
+        document.getElementById('out-rev').textContent = fmtMoney(revenue);
+        document.getElementById('out-rev-sub').textContent = clientMonths.toFixed(1) + ' client-months at ' + fmtMoney(retail);
+        document.getElementById('out-profit').textContent = fmtMoney(profit);
+        document.getElementById('out-profit-sub').textContent = profit >= 0 ? 'Estimated net profit' : 'Below cost at this retail price';
+        document.getElementById('out-margin').textContent = margin.toFixed(1) + '%';
+        document.getElementById('out-runway').textContent = 'Covers ' + runwayMonths.toFixed(1) + ' months for ' + clients + ' clients';
+
+        document.getElementById('pay-total-usdt').textContent = fmtMoney(cost) + ' USDT';
+        document.getElementById('tier-sel-label').textContent = t.name + ' pack (' + days.toLocaleString() + ' days at $' + t.rate.toFixed(2) + '/day)';
+
+        document.querySelectorAll('#tier-grid .tier-card[data-tier-key]').forEach(function (card) {
+          card.classList.toggle('active', card.getAttribute('data-tier-key') === t.key);
+        });
+      }
+
+      document.querySelectorAll('#tier-grid .tier-card[data-tier-key]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var d = parseInt(card.getAttribute('data-days'), 10);
+          document.getElementById('calc-days').value = d;
+          document.getElementById('calc-days-slider').value = Math.min(10000, d);
+          updateCalculator();
+        });
+      });
+      document.getElementById('calc-days-slider').addEventListener('input', function () {
+        document.getElementById('calc-days').value = this.value;
+        updateCalculator();
+      });
+      document.getElementById('calc-days').addEventListener('input', function () {
+        var v = parseInt(this.value, 10) || 100;
+        document.getElementById('calc-days-slider').value = Math.max(100, Math.min(10000, v));
+        updateCalculator();
+      });
+      document.getElementById('calc-retail').addEventListener('input', updateCalculator);
+      document.getElementById('calc-clients').addEventListener('input', updateCalculator);
+
+      document.getElementById('custom-vol-btn').addEventListener('click', function () {
+        switchView('support');
+        var inp = document.getElementById('chat-input');
+        inp.value = 'Hi, I want to discuss a negotiated rate for custom high-volume day packs.';
+        inp.focus();
+      });
+
+      document.querySelectorAll('.coin-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectedCoin = card.getAttribute('data-coin');
+          document.querySelectorAll('.coin-card').forEach(function (c) {
+            c.classList.toggle('active', c === card);
+            c.querySelector('.coin-top span').textContent = c === card ? 'Selected' : 'Available';
+          });
+          document.getElementById('deposit-addr').classList.remove('show');
+        });
+      });
+      document.getElementById('gen-addr-btn').addEventListener('click', function () {
+        var total = document.getElementById('pay-total-usdt').textContent;
+        document.getElementById('addr-label').textContent = (selectedCoin === 'btc' ? 'Bitcoin (BTC)' : 'Tether (USDT TRC20)') + ' address for ' + total;
+        document.getElementById('addr-val').textContent = selectedCoin === 'btc' ? 'bc1q9x7k4m2p8v5n3w6r0t2y4u8c5f9h2j6k8m3p9q' : 'TY8x4m2p9v5n3w6r0t2y4u8c5f9h2j6k8m';
+        document.getElementById('deposit-addr').classList.add('show');
+      });
+      document.getElementById('copy-addr-btn').addEventListener('click', function () {
+        copyText(document.getElementById('addr-val').textContent, 'Deposit address copied');
+      });
+
+      // REMOVE DAYS MODAL
+      function updateDeductMath() {
+        var line = lines.find(function (x) { return x.id === deductTargetId; });
+        if (!line) return;
+        var amt = Math.max(0, Math.min(line.days, parseInt(document.getElementById('ded-amount').value, 10) || 0));
+        
+        document.getElementById('ded-after-client').textContent = Math.max(0, line.days - amt) + ' days';
+        document.getElementById('ded-after-bank').textContent = (resellerDaysBalance + amt).toLocaleString() + ' days';
+      }
+      function openDeductModal(id) {
+        var line = lines.find(function (x) { return x.id === id; });
+        if (!line) return;
+        deductTargetId = id;
+        document.getElementById('ded-line-label').textContent = 'Deduct days from ' + line.id + ' (' + line.name + '). Returned days go back to your reseller balance.';
+        var def = Math.min(line.days, 7);
+        document.getElementById('ded-amount').value = def;
+        document.getElementById('ded-note').value = '';
+        document.querySelectorAll('.day-chip').forEach(function (c) { c.classList.toggle('active', Number(c.getAttribute('data-days')) === def); });
+        updateDeductMath();
+        document.getElementById('deduct-modal').classList.add('open');
+      }
+      document.querySelectorAll('.day-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.getElementById('ded-amount').value = chip.getAttribute('data-days');
+          document.querySelectorAll('.day-chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+          updateDeductMath();
+        });
+      });
+      document.getElementById('ded-amount').addEventListener('input', updateDeductMath);
+      document.querySelector('#deduct-modal .modal-close').addEventListener('click', function () { document.getElementById('deduct-modal').classList.remove('open'); });
+      document.getElementById('deduct-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var line = lines.find(function (x) { return x.id === deductTargetId; });
+        if (!line) return;
+        var amt = Math.max(0, Math.min(line.days, parseInt(document.getElementById('ded-amount').value, 10) || 0));
+        if (amt <= 0) { showToast('No days available to remove on ' + line.id); return; }
+        var note = document.getElementById('ded-note').value.trim();
+        line.days -= amt;
+        resellerDaysBalance += amt;
+        line.history.unshift('Dec 29: Removed -' + amt + ' days' + (note ? ' (' + note + ')' : ''));
+        document.getElementById('deduct-modal').classList.remove('open');
+        renderLines();
+        showToast('Removed ' + amt + ' days from ' + line.id + ' (returned to balance)');
+      });
+
+      // CLIENT DETAILS CRM DRAWER
+      function openCrmDrawer(id) {
+        var line = lines.find(function (x) { return x.id === id; });
+        if (!line) return;
+        drawerTargetId = id;
+        document.getElementById('crm-title').textContent = 'Client ' + line.id;
+        document.getElementById('crm-device').textContent = line.device;
+        document.getElementById('crm-days').textContent = line.days + ' days';
+        document.getElementById('crm-created').textContent = line.created;
+        document.getElementById('crm-expiry').textContent = addDaysIso(line.days);
+        var arBtn = document.getElementById('crm-ar-toggle');
+        arBtn.classList.toggle('on', line.autoRefill);
+        arBtn.setAttribute('aria-pressed', line.autoRefill ? 'true' : 'false');
+        document.getElementById('crm-name').value = line.name;
+        document.getElementById('crm-email').value = line.email;
+        document.getElementById('crm-phone').value = line.phone;
+        document.getElementById('crm-notes').value = line.notes;
+        document.getElementById('crm-history').innerHTML = line.history.map(function (h) {
+          var parts = h.split(': ');
+          return '<li>' + (parts[1] || h) + '<span>' + (parts[0] || '') + '</span></li>';
+        }).join('');
+        document.getElementById('crm-drawer').classList.add('open');
+      }
+      document.getElementById('close-crm').addEventListener('click', function () { document.getElementById('crm-drawer').classList.remove('open'); });
+      document.getElementById('crm-ar-toggle').addEventListener('click', function () {
+        var line = lines.find(function (x) { return x.id === drawerTargetId; });
+        if (!line) return;
+        line.autoRefill = !line.autoRefill;
+        this.classList.toggle('on', line.autoRefill);
+        this.setAttribute('aria-pressed', line.autoRefill ? 'true' : 'false');
+        line.history.unshift('Dec 29: Auto-refill turned ' + (line.autoRefill ? 'ON' : 'OFF'));
+        renderLines();
+        openCrmDrawer(line.id);
+      });
+      document.getElementById('crm-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var line = lines.find(function (x) { return x.id === drawerTargetId; });
+        if (!line) return;
+        line.name = document.getElementById('crm-name').value.trim() || line.name;
+        line.email = document.getElementById('crm-email').value.trim();
+        line.phone = document.getElementById('crm-phone').value.trim();
+        line.notes = document.getElementById('crm-notes').value.trim();
+        line.history.unshift('Dec 29: Updated client CRM details');
+        renderLines();
+        openCrmDrawer(line.id);
+        showToast('Saved details for ' + line.id);
+      });
+
+      // ADD CLIENT MODAL
+      var addModal = document.getElementById('add-modal');
+      function updateAddPreview() {
+        var dev = document.getElementById('ac-device').value;
+        var days = document.getElementById('ac-days').value;
+        var num = 4822 + lines.length;
+        document.getElementById('ep-sender').textContent = brandName;
+        document.getElementById('ep-m3u').textContent = 'https://live.cordless.show/m3u/' + num;
+        document.getElementById('ep-login').textContent = 'line_' + num + ' / TV' + num + 'x9';
+        document.getElementById('ep-subj').textContent = dev + ', ' + days + ' days active';
+        document.getElementById('ep-guides').textContent = GUIDES[deviceToGuideKey(dev)].name + ' PDF guide ready';
+      }
+      document.getElementById('open-add-modal').addEventListener('click', function () { updateAddPreview(); addModal.classList.add('open'); });
+      document.querySelector('#add-modal .modal-close').addEventListener('click', function () { addModal.classList.remove('open'); });
+      document.getElementById('ac-device').addEventListener('change', updateAddPreview);
+      document.getElementById('ac-days').addEventListener('change', updateAddPreview);
+      document.getElementById('add-client-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var num = 4822 + lines.length;
+        var days = parseInt(document.getElementById('ac-days').value, 10);
+        var dev = document.getElementById('ac-device').value;
+        var name = document.getElementById('ac-name').value.trim() || ('Client #' + num);
+        var email = document.getElementById('ac-email').value.trim();
+        var newId = '#' + num;
+        lines.unshift({ id: newId, name: name, email: email, phone: '', notes: '', device: dev, days: days, created: '2026-12-29', autoRefill: false, history: ['Dec 29: Line created (' + days + ' days)'] });
+        resellerDaysBalance = Math.max(0, resellerDaysBalance - days);
+        addModal.classList.remove('open');
+        document.getElementById('ac-name').value = '';
+        document.getElementById('ac-email').value = '';
+        renderLines();
+        selectAccessClient(newId, true);
+        switchView('access');
+        showToast('Line ' + newId + ' created. Copy access below.');
+      });
+
+      // SUPPORT CHAT
+      document.getElementById('chat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = document.getElementById('chat-input');
+        var v = inp.value.trim();
+        if (!v) return;
+        var feed = document.getElementById('chat-feed');
+        var m = document.createElement('div');
+        m.className = 'msg you';
+        m.textContent = v;
+        feed.appendChild(m);
+        inp.value = '';
+      });
+
+      renderLines();
+      renderGuidesLibrary();
+      selectAccessClient('#4821', true);
+      updateCalculator();
+    })();
+  </script>
+</body>
+</html>
+) + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function updateCalculator() {
+        var days = Math.max(100, parseInt(document.getElementById('calc-days').value, 10) || 100);
+        var retail = Math.max(0.5, parseFloat(document.getElementById('calc-retail').value) || 13.35);
+        var clients = Math.max(1, parseInt(document.getElementById('calc-clients').value, 10) || 1);
+
+        var t = tierForDays(days);
+        var cost = days * t.rate;
+        var clientMonths = days / 30;
+        var revenue = clientMonths * retail;
+        var profit = revenue - cost;
+        var margin = revenue > 0 ? (profit / revenue) * 100 : 0;
+        var costPerClient30 = t.rate * 30;
+        var runwayMonths = days / (clients * 30);
+
+        document.getElementById('calc-days-hint').textContent = days.toLocaleString() + ' days';
+        document.getElementById('calc-tier-pill').textContent =
+          t.name + ' tier ($' + t.rate.toFixed(2) + '/day' + (t.savePct > 0 ? ', save ' + t.savePct + '% vs Starter' : '') + ')';
+
+        document.getElementById('out-cost').textContent = fmtMoney(cost);
+        document.getElementById('out-cost-sub').textContent = fmtMoney(costPerClient30) + ' per 30d client';
+        document.getElementById('out-rev').textContent = fmtMoney(revenue);
+        document.getElementById('out-rev-sub').textContent = clientMonths.toFixed(1) + ' client-months at ' + fmtMoney(retail);
+        document.getElementById('out-profit').textContent = fmtMoney(profit);
+        document.getElementById('out-profit-sub').textContent = profit >= 0 ? 'Estimated net profit' : 'Below cost at this retail price';
+        document.getElementById('out-margin').textContent = margin.toFixed(1) + '%';
+        document.getElementById('out-runway').textContent = 'Covers ' + runwayMonths.toFixed(1) + ' months for ' + clients + ' clients';
+
+        document.getElementById('pay-total-usdt').textContent = fmtMoney(cost) + ' USDT';
+        document.getElementById('tier-sel-label').textContent = t.name + ' pack (' + days.toLocaleString() + ' days at $' + t.rate.toFixed(2) + '/day)';
+
+        document.querySelectorAll('#tier-grid .tier-card[data-tier-key]').forEach(function (card) {
+          card.classList.toggle('active', card.getAttribute('data-tier-key') === t.key);
+        });
+      }
+
+      document.querySelectorAll('#tier-grid .tier-card[data-tier-key]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var d = parseInt(card.getAttribute('data-days'), 10);
+          document.getElementById('calc-days').value = d;
+          document.getElementById('calc-days-slider').value = Math.min(10000, d);
+          updateCalculator();
+        });
+      });
+      document.getElementById('calc-days-slider').addEventListener('input', function () {
+        document.getElementById('calc-days').value = this.value;
+        updateCalculator();
+      });
+      document.getElementById('calc-days').addEventListener('input', function () {
+        var v = parseInt(this.value, 10) || 100;
+        document.getElementById('calc-days-slider').value = Math.max(100, Math.min(10000, v));
+        updateCalculator();
+      });
+      document.getElementById('calc-retail').addEventListener('input', updateCalculator);
+      document.getElementById('calc-clients').addEventListener('input', updateCalculator);
+
+      document.getElementById('custom-vol-btn').addEventListener('click', function () {
+        switchView('support');
+        var inp = document.getElementById('chat-input');
+        inp.value = 'Hi, I want to discuss a negotiated rate for custom high-volume day packs.';
+        inp.focus();
+      });
+
+      document.querySelectorAll('.coin-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectedCoin = card.getAttribute('data-coin');
+          document.querySelectorAll('.coin-card').forEach(function (c) {
+            c.classList.toggle('active', c === card);
+            c.querySelector('.coin-top span').textContent = c === card ? 'Selected' : 'Available';
+          });
+          document.getElementById('deposit-addr').classList.remove('show');
+        });
+      });
+      document.getElementById('gen-addr-btn').addEventListener('click', function () {
+        var total = document.getElementById('pay-total-usdt').textContent;
+        document.getElementById('addr-label').textContent = (selectedCoin === 'btc' ? 'Bitcoin (BTC)' : 'Tether (USDT TRC20)') + ' address for ' + total;
+        document.getElementById('addr-val').textContent = selectedCoin === 'btc' ? 'bc1q9x7k4m2p8v5n3w6r0t2y4u8c5f9h2j6k8m3p9q' : 'TY8x4m2p9v5n3w6r0t2y4u8c5f9h2j6k8m';
+        document.getElementById('deposit-addr').classList.add('show');
+      });
+      document.getElementById('copy-addr-btn').addEventListener('click', function () {
+        copyText(document.getElementById('addr-val').textContent, 'Deposit address copied');
+      });
+
+      // REMOVE DAYS MODAL
+      function updateDeductMath() {
+        var line = lines.find(function (x) { return x.id === deductTargetId; });
+        if (!line) return;
+        var amt = Math.max(0, Math.min(line.days, parseInt(document.getElementById('ded-amount').value, 10) || 0));
+        
+        document.getElementById('ded-after-client').textContent = Math.max(0, line.days - amt) + ' days';
+        document.getElementById('ded-after-bank').textContent = (resellerDaysBalance + amt).toLocaleString() + ' days';
+      }
+      function openDeductModal(id) {
+        var line = lines.find(function (x) { return x.id === id; });
+        if (!line) return;
+        deductTargetId = id;
+        document.getElementById('ded-line-label').textContent = 'Deduct days from ' + line.id + ' (' + line.name + '). Returned days go back to your reseller balance.';
+        var def = Math.min(line.days, 7);
+        document.getElementById('ded-amount').value = def;
+        document.getElementById('ded-note').value = '';
+        document.querySelectorAll('.day-chip').forEach(function (c) { c.classList.toggle('active', Number(c.getAttribute('data-days')) === def); });
+        updateDeductMath();
+        document.getElementById('deduct-modal').classList.add('open');
+      }
+      document.querySelectorAll('.day-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.getElementById('ded-amount').value = chip.getAttribute('data-days');
+          document.querySelectorAll('.day-chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+          updateDeductMath();
+        });
+      });
+      document.getElementById('ded-amount').addEventListener('input', updateDeductMath);
+      document.querySelector('#deduct-modal .modal-close').addEventListener('click', function () { document.getElementById('deduct-modal').classList.remove('open'); });
+      document.getElementById('deduct-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var line = lines.find(function (x) { return x.id === deductTargetId; });
+        if (!line) return;
+        var amt = Math.max(0, Math.min(line.days, parseInt(document.getElementById('ded-amount').value, 10) || 0));
+        if (amt <= 0) { showToast('No days available to remove on ' + line.id); return; }
+        var note = document.getElementById('ded-note').value.trim();
+        line.days -= amt;
+        resellerDaysBalance += amt;
+        line.history.unshift('Dec 29: Removed -' + amt + ' days' + (note ? ' (' + note + ')' : ''));
+        document.getElementById('deduct-modal').classList.remove('open');
+        renderLines();
+        showToast('Removed ' + amt + ' days from ' + line.id + ' (returned to balance)');
+      });
+
+      // CLIENT DETAILS CRM DRAWER
+      function openCrmDrawer(id) {
+        var line = lines.find(function (x) { return x.id === id; });
+        if (!line) return;
+        drawerTargetId = id;
+        document.getElementById('crm-title').textContent = 'Client ' + line.id;
+        document.getElementById('crm-device').textContent = line.device;
+        document.getElementById('crm-days').textContent = line.days + ' days';
+        document.getElementById('crm-created').textContent = line.created;
+        document.getElementById('crm-expiry').textContent = addDaysIso(line.days);
+        var arBtn = document.getElementById('crm-ar-toggle');
+        arBtn.classList.toggle('on', line.autoRefill);
+        arBtn.setAttribute('aria-pressed', line.autoRefill ? 'true' : 'false');
+        document.getElementById('crm-name').value = line.name;
+        document.getElementById('crm-email').value = line.email;
+        document.getElementById('crm-phone').value = line.phone;
+        document.getElementById('crm-notes').value = line.notes;
+        document.getElementById('crm-history').innerHTML = line.history.map(function (h) {
+          var parts = h.split(': ');
+          return '<li>' + (parts[1] || h) + '<span>' + (parts[0] || '') + '</span></li>';
+        }).join('');
+        document.getElementById('crm-drawer').classList.add('open');
+      }
+      document.getElementById('close-crm').addEventListener('click', function () { document.getElementById('crm-drawer').classList.remove('open'); });
+      document.getElementById('crm-ar-toggle').addEventListener('click', function () {
+        var line = lines.find(function (x) { return x.id === drawerTargetId; });
+        if (!line) return;
+        line.autoRefill = !line.autoRefill;
+        this.classList.toggle('on', line.autoRefill);
+        this.setAttribute('aria-pressed', line.autoRefill ? 'true' : 'false');
+        line.history.unshift('Dec 29: Auto-refill turned ' + (line.autoRefill ? 'ON' : 'OFF'));
+        renderLines();
+        openCrmDrawer(line.id);
+      });
+      document.getElementById('crm-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var line = lines.find(function (x) { return x.id === drawerTargetId; });
+        if (!line) return;
+        line.name = document.getElementById('crm-name').value.trim() || line.name;
+        line.email = document.getElementById('crm-email').value.trim();
+        line.phone = document.getElementById('crm-phone').value.trim();
+        line.notes = document.getElementById('crm-notes').value.trim();
+        line.history.unshift('Dec 29: Updated client CRM details');
+        renderLines();
+        openCrmDrawer(line.id);
+        showToast('Saved details for ' + line.id);
+      });
+
+      // ADD CLIENT MODAL
+      var addModal = document.getElementById('add-modal');
+      function updateAddPreview() {
+        var dev = document.getElementById('ac-device').value;
+        var days = document.getElementById('ac-days').value;
+        var num = 4822 + lines.length;
+        document.getElementById('ep-sender').textContent = brandName;
+        document.getElementById('ep-m3u').textContent = 'https://live.cordless.show/m3u/' + num;
+        document.getElementById('ep-login').textContent = 'line_' + num + ' / TV' + num + 'x9';
+        document.getElementById('ep-subj').textContent = dev + ', ' + days + ' days active';
+        document.getElementById('ep-guides').textContent = GUIDES[deviceToGuideKey(dev)].name + ' PDF guide ready';
+      }
+      document.getElementById('open-add-modal').addEventListener('click', function () { updateAddPreview(); addModal.classList.add('open'); });
+      document.querySelector('#add-modal .modal-close').addEventListener('click', function () { addModal.classList.remove('open'); });
+      document.getElementById('ac-device').addEventListener('change', updateAddPreview);
+      document.getElementById('ac-days').addEventListener('change', updateAddPreview);
+      document.getElementById('add-client-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var num = 4822 + lines.length;
+        var days = parseInt(document.getElementById('ac-days').value, 10);
+        var dev = document.getElementById('ac-device').value;
+        var name = document.getElementById('ac-name').value.trim() || ('Client #' + num);
+        var email = document.getElementById('ac-email').value.trim();
+        var newId = '#' + num;
+        lines.unshift({ id: newId, name: name, email: email, phone: '', notes: '', device: dev, days: days, created: '2026-12-29', autoRefill: false, history: ['Dec 29: Line created (' + days + ' days)'] });
+        resellerDaysBalance = Math.max(0, resellerDaysBalance - days);
+        addModal.classList.remove('open');
+        document.getElementById('ac-name').value = '';
+        document.getElementById('ac-email').value = '';
+        renderLines();
+        selectAccessClient(newId, true);
+        switchView('access');
+        showToast('Line ' + newId + ' created. Copy access below.');
+      });
+
+      // SUPPORT CHAT
+      document.getElementById('chat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = document.getElementById('chat-input');
+        var v = inp.value.trim();
+        if (!v) return;
+        var feed = document.getElementById('chat-feed');
+        var m = document.createElement('div');
+        m.className = 'msg you';
+        m.textContent = v;
+        feed.appendChild(m);
+        inp.value = '';
+      });
+
+      renderLines();
+      renderGuidesLibrary();
+      selectAccessClient('#4821', true);
+      updateCalculator();
     })();
   </script>
 </body>
