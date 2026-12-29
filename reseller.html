@@ -3,1043 +3,963 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reseller Portal | Cordless Show</title>
-  <link rel="icon" href="assets/icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <title>Cordless | Reseller Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0A0E14;
+      color: #EEF2F7;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .mono-inv { filter: brightness(0) invert(1); }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #0E151F;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .side-brand {
+      display: block;
+      padding: 4px 8px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 16px;
+    }
+    .side-brand .brand-svg { height: 26px; width: auto; }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nav-btn {
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #9AA7B8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.04); color: #FFFFFF; }
+    .nav-btn.active {
+      background: rgba(25, 230, 193, 0.13);
+      color: #19E6C1;
+    }
+    .nav-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #D9E2EC;
+    }
+    .nav-btn.active .nav-pill {
+      background: rgba(25, 230, 193, 0.22);
+      color: #19E6C1;
+    }
+
+    .side-foot {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .partner-badge {
+      background: #121B28;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .partner-badge strong {
+      display: block;
+      font-size: 13px;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+    }
+    .partner-badge span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #19E6C1;
+      font-weight: 600;
+    }
+    .partner-badge span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #19E6C1;
+    }
+    .signout-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #8E9CB0;
+      padding: 6px 8px;
+    }
+    .signout-link:hover { color: #FFFFFF; }
+
+    /* Mobile top bar */
+    .mob-top {
+      display: none;
+      background: #0E151F;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 16px;
+    }
+    .mob-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .mob-top-row .brand-svg { height: 22px; width: auto; }
+    .mob-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .mob-tab {
+      appearance: none;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #9AA7B8;
+      border-radius: 8px;
+      padding: 9px 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mob-tab.active {
+      background: #19E6C1;
+      border-color: #19E6C1;
+      color: #070B10;
+      font-weight: 700;
+    }
+
+    /* Main Main */
+    .panel-main {
+      padding: 36px 40px 56px;
+      max-width: 1180px;
+      width: 100%;
+    }
+    .view-pane { display: none; }
+    .view-pane.active { display: block; }
+
+    .ws-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .ws-head h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin: 0 0 4px;
+    }
+    .ws-head p {
+      font-size: 14.5px;
+      color: #8E9CB0;
+      margin: 0;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      background: #19E6C1;
+      color: #070B10;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-outline {
+      appearance: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E5EDF6;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-outline:hover { border-color: rgba(255, 255, 255, 0.35); }
+    .btn-teal-outline {
+      appearance: none;
+      background: rgba(25, 230, 193, 0.08);
+      border: 1px solid rgba(25, 230, 193, 0.5);
+      color: #19E6C1;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-teal-outline:hover { background: rgba(25, 230, 193, 0.16); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .kpi-card span {
+      display: block;
+      font-size: 13px;
+      color: #8E9CB0;
+      margin-bottom: 6px;
+    }
+    .kpi-card strong {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      color: #FFFFFF;
+    }
+    .kpi-card strong.warn { color: #FFB020; }
+    .kpi-card strong.ok { color: #19E6C1; }
+
+    /* Toolbar & Table */
+    .panel-card {
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .table-bar {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      padding: 9px 13px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      width: 260px;
+      max-width: 100%;
+      outline: none;
+    }
+    .search-input:focus { border-color: #19E6C1; }
+    .filter-pills { display: flex; gap: 6px; }
+    .f-pill {
+      appearance: none;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #9AA7B8;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .f-pill.active { background: rgba(25, 230, 193, 0.14); border-color: rgba(25, 230, 193, 0.45); color: #19E6C1; }
+
+    .lines-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .lines-table th {
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #7D8B9F;
+      padding: 13px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .lines-table td {
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #D9E2EC;
+      vertical-align: middle;
+    }
+    .lines-table tr:last-child td { border-bottom: 0; }
+    .line-code { font-weight: 700; color: #FFFFFF; }
+    .st-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .st-pill.ok { background: rgba(25, 230, 193, 0.12); color: #19E6C1; }
+    .st-pill.warn { background: rgba(255, 176, 32, 0.14); color: #FFB020; }
+    .row-actions { display: flex; gap: 8px; align-items: center; }
+
+    /* Crypto View */
+    .crypto-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .coin-card {
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 22px;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      font-family: inherit;
+    }
+    .coin-card.active { border-color: #19E6C1; background: #111B28; }
+    .coin-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .coin-top img { width: 26px; height: 26px; }
+    .coin-top span { font-size: 12.5px; font-weight: 700; color: #19E6C1; }
+    .coin-card strong { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; color: #FFFFFF; margin-bottom: 4px; }
+    .coin-card p { font-size: 13.5px; color: #8E9CB0; margin: 0; }
+
+    .deposit-box {
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .deposit-addr {
+      display: none;
+      margin-top: 18px;
+      background: #0A0E14;
+      border: 1px solid rgba(25, 230, 193, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .deposit-addr.show { display: block; }
+    .addr-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .addr-line code {
+      font-size: 13.5px;
+      color: #19E6C1;
+      word-break: break-all;
+    }
+
+    /* Support View */
+    .chat-box {
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .chat-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .chat-status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FFB020;
+    }
+    .chat-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .msg {
+      max-width: 520px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.48;
+    }
+    .msg.desk { background: #141E2C; color: #E5EDF6; align-self: flex-start; }
+    .msg.you { background: rgba(25, 230, 193, 0.14); border: 1px solid rgba(25, 230, 193, 0.35); color: #FFFFFF; align-self: flex-end; }
+    .chat-form { display: flex; gap: 10px; }
+    .chat-form input {
+      flex: 1;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+    .chat-form input:focus { border-color: #19E6C1; }
+
+    /* Modal (Add Client + Send Access Email Preview) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 8, 13, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 820px;
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: #FFFFFF;
+      margin: 0;
+    }
+    .modal-close {
+      appearance: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 24px;
+      padding: 24px;
+    }
+    .m-field { margin-bottom: 16px; }
+    .m-field label { display: block; font-size: 13px; font-weight: 600; color: #C4CFD9; margin-bottom: 6px; }
+    .m-field select, .m-field input {
+      width: 100%;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 11px 12px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .email-preview {
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .ep-top { padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .ep-top span { display: block; font-size: 11.5px; color: #8E9CB0; margin-bottom: 3px; }
+    .ep-top strong { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; color: #FFFFFF; }
+    .ep-row { background: #121A26; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; padding: 10px 12px; }
+    .ep-row span { display: block; font-size: 11px; color: #8E9CB0; margin-bottom: 3px; }
+    .ep-row strong { font-size: 12.5px; color: #19E6C1; word-break: break-all; }
+    .ep-row strong.white { color: #FFFFFF; }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      background: #19E6C1;
+      color: #070B10;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 960px) {
+      .app-shell { grid-template-columns: minmax(0, 1fr); }
+      .sidebar { display: none; }
+      .mob-top { display: block; }
+      .panel-main { padding: 22px 16px 44px; }
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .kpi-card { padding: 14px 12px; }
+      .kpi-card strong { font-size: 22px; }
+      .lines-table th:nth-child(2), .lines-table td:nth-child(2) { display: none; }
+      .lines-table th, .lines-table td { padding: 12px 10px; font-size: 13px; }
+      .row-actions { flex-direction: column; align-items: stretch; gap: 5px; }
+      .crypto-grid { grid-template-columns: minmax(0, 1fr); }
+      .modal-grid { grid-template-columns: minmax(0, 1fr); padding: 18px; max-height: 78vh; overflow-y: auto; }
+      .chat-form { flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
-  <div class="portal-shell">
-    <!-- Sidebar -->
-    <aside class="portal-sidebar">
+  <div class="mob-top">
+    <div class="mob-top-row">
+      <a href="index.html" aria-label="Cordless Home"><svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg></a>
+      <a class="signout-link" href="auth.html">Sign out</a>
+    </div>
+    <div class="mob-tabs">
+      <button class="mob-tab active" type="button" data-view="lines">Client lines</button>
+      <button class="mob-tab" type="button" data-view="crypto">Buy days</button>
+      <button class="mob-tab" type="button" data-view="support">Support</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
       <div>
-        <div class="sidebar-brand">
-          <a href="index.html"><img src="assets/cordless-logo.svg" alt="Cordless Show" /></a>
-          <span class="badge badge-mint">Reseller</span>
-        </div>
-        <nav class="sidebar-nav" aria-label="Reseller navigation">
-          <button type="button" class="sidebar-link active" data-section="overview">
-            <span>Clients &amp; Overview</span>
-            <span class="badge badge-neutral" id="nav-client-count">8</span>
-          </button>
-          <button type="button" class="sidebar-link" data-section="buy">
-            <span>Buy Days (Crypto)</span>
-            <span class="badge badge-mint">Wholesale</span>
-          </button>
-          <button type="button" class="sidebar-link" data-section="autofill">
-            <span>Auto-Refill Rules</span>
-            <span class="badge badge-blue" id="nav-autofill-count">4 ON</span>
-          </button>
-          <button type="button" class="sidebar-link" data-section="ledger">
-            <span>Day Ledger &amp; Orders</span>
-          </button>
-          <button type="button" class="sidebar-link" data-section="brand">
-            <span>Support &amp; Brand</span>
-          </button>
-          <button type="button" class="sidebar-link" data-section="profile">
-            <span>Profile &amp; Security</span>
-          </button>
+        <a class="side-brand" href="index.html" aria-label="Cordless Home"><svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg></a>
+        <nav class="side-nav" aria-label="Reseller panel navigation">
+          <button class="nav-btn active" type="button" data-view="lines">Client lines <span class="nav-pill" id="nav-count">6</span></button>
+          <button class="nav-btn" type="button" data-view="crypto">Buy days (Crypto)</button>
+          <button class="nav-btn" type="button" data-view="support">24/7 Support</button>
         </nav>
       </div>
-
-      <div class="sidebar-card">
-        <strong>Support Split Active</strong>
-        <p style="margin:0 0 10px;line-height:1.45;">
-          No chat inbox here. Cordless 24/7 Tech Chat handles streaming and setup. Your billing email handles renewals.
-        </p>
-        <div class="mono" style="font-size:11.5px;color:var(--signal-mint);word-break:break-all;" id="sidebar-billing-email">billing@northstarstream.tv</div>
+      <div class="side-foot">
+        <div class="partner-badge">
+          <strong>Partner code active</strong>
+          <span>Feeds live</span>
+        </div>
+        <a class="signout-link" href="auth.html">Sign out</a>
       </div>
     </aside>
 
-    <!-- Main Area -->
-    <div class="portal-main">
-      <header class="portal-topbar">
-        <div>
-          <h1 style="font-size:22px;" id="topbar-brand-name">Northstar Stream</h1>
-          <div style="font-size:13px;color:var(--ink-muted);">Reseller wholesale control room</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <div class="badge badge-mint" style="padding:8px 14px;font-size:13.5px;">
-            <span>Days Bank:</span>
-            <strong class="mono" id="topbar-days-bank">4,280</strong>
+    <main class="panel-main">
+      <!-- VIEW 1: CLIENT LINES -->
+      <section class="view-pane active" id="view-lines">
+        <div class="ws-head">
+          <div>
+            <h1>Client lines</h1>
+            <p>Create lines, extend days and email setup credentials.</p>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-open-register">+ Register Client</button>
-          <button type="button" class="btn btn-primary btn-sm" id="btn-goto-buy">Buy Days (Crypto)</button>
+          <button class="btn-primary" type="button" id="open-add-modal">Add client</button>
         </div>
-      </header>
 
-      <main class="portal-content">
-        <!-- SECTION 1: CLIENTS & OVERVIEW -->
-        <section id="sec-overview">
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="kpi-label">Days Bank Balance</div>
-              <div class="kpi-value mono" style="color:var(--signal-mint);" id="kpi-bank">4,280</div>
-              <div class="kpi-sub" id="kpi-runway">Est. runway: ~31 days</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Active Clients</div>
-              <div class="kpi-value" id="kpi-active">5</div>
-              <div class="kpi-sub" id="kpi-total">8 total assigned</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Expiring (&lt;= 7d)</div>
-              <div class="kpi-value" style="color:var(--amber-live);" id="kpi-expiring">2</div>
-              <div class="kpi-sub">Needs days soon</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Expired / Initial</div>
-              <div class="kpi-value" style="color:var(--danger-red);" id="kpi-expired">2</div>
-              <div class="kpi-sub">0 days remaining</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Auto-Refill Active</div>
-              <div class="kpi-value" style="color:var(--blue-info);" id="kpi-autofill">4</div>
-              <div class="kpi-sub">Automated rules ON</div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>Active lines</span>
+            <strong class="ok" id="kpi-active">5</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Expiring soon</span>
+            <strong class="warn" id="kpi-expiring">1</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Partner feeds</span>
+            <strong>Live</strong>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-bar">
+            <input class="search-input" id="line-search" type="search" placeholder="Search line code or device..." />
+            <div class="filter-pills">
+              <button class="f-pill active" type="button" data-filter="all">All</button>
+              <button class="f-pill" type="button" data-filter="active">Active</button>
+              <button class="f-pill" type="button" data-filter="expiring">Expiring</button>
             </div>
           </div>
 
-          <!-- Private Invite Link Bar -->
-          <div class="invite-bar">
+          <table class="lines-table">
+            <thead>
+              <tr>
+                <th>Line</th>
+                <th>Device</th>
+                <th>Days left</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="lines-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 2: CRYPTO TOP-UP -->
+      <section class="view-pane" id="view-crypto">
+        <div class="ws-head">
+          <div>
+            <h1>Buy days in crypto</h1>
+            <p>Fund your reseller package directly in Bitcoin or USDT.</p>
+          </div>
+        </div>
+
+        <div class="crypto-grid">
+          <button class="coin-card active" type="button" data-coin="btc">
+            <div class="coin-top">
+              <img class="mono-inv" src="assets/logos/bitcoin.svg" alt="Bitcoin" />
+              <span>Selected</span>
+            </div>
+            <strong>Bitcoin (BTC)</strong>
+            <p>Direct on-chain wallet settlement.</p>
+          </button>
+          <button class="coin-card" type="button" data-coin="usdt">
+            <div class="coin-top">
+              <img class="mono-inv" src="assets/logos/tether.svg" alt="USDT" />
+              <span>Available</span>
+            </div>
+            <strong>Tether (USDT)</strong>
+            <p>Fast TRC20 or ERC20 stablecoin top-up.</p>
+          </button>
+        </div>
+
+        <div class="deposit-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
             <div>
-              <div style="font-size:12.5px;color:var(--signal-mint);font-weight:700;margin-bottom:4px;">Private Client Invite Link &amp; Reseller Code</div>
-              <div class="mono" style="font-size:13.5px;color:var(--ink-primary);" id="invite-url-text">https://myportal.cordless.show/?partner=NORTH-4821</div>
+              <strong style="display:block;font-size:17px;margin-bottom:4px;">Generate partner deposit address</strong>
+              <span style="font-size:14px;color:#8E9CB0;">Days credit directly to your reseller balance after confirmation.</span>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="badge badge-neutral mono" id="invite-code-pill">Partner: NORTH-4821</span>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-link">Copy Portal Subdomain</button>
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-code">Copy ID</button>
-            </div>
+            <button class="btn-primary" type="button" id="gen-addr-btn">Generate address</button>
           </div>
 
-          <!-- Clients Panel -->
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h2 style="font-size:19px;">Assigned Clients</h2>
-                <div style="font-size:13px;color:var(--ink-muted);">Add or deduct days, configure auto-refill thresholds, and filter by status or expiry date.</div>
-              </div>
-              
-            </div>
-
-            <div class="pill-tabs" id="status-pills">
-              <button type="button" class="pill-tab active" data-filter="All">All</button>
-              <button type="button" class="pill-tab" data-filter="Active">Active</button>
-              <button type="button" class="pill-tab" data-filter="Expiring">Expiring (&lt;= 7d)</button>
-              <button type="button" class="pill-tab" data-filter="Expired">Expired</button>
-              <button type="button" class="pill-tab" data-filter="Initial">Initial</button>
-              <button type="button" class="pill-tab" data-filter="AutoFill">Auto-fill ON</button>
-            </div>
-
-            <div class="filter-bar">
-              <input id="filter-search" class="input input-sm" style="max-width:250px;" type="search" placeholder="Search username, name, email..." />
-              <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-muted);">
-                <span>Expires from</span>
-                <input id="filter-from" class="input input-sm" style="width:146px;" type="date" />
-              </div>
-              <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-muted);">
-                <span>to</span>
-                <input id="filter-to" class="input input-sm" style="width:146px;" type="date" />
-              </div>
-              <select id="filter-sort" class="select input-sm" style="width:185px;">
-                <option value="days_asc">Days left (low to high)</option>
-                <option value="days_desc">Days left (high to low)</option>
-                <option value="newest">Newest registered</option>
-              </select>
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-filters">Clear filters</button>
-            </div>
-
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Username</th>
-                    <th>Client</th>
-                    <th>Registered</th>
-                    <th>Days Left</th>
-                    <th>Status</th>
-                    <th>Expires</th>
-                    <th>Auto-Fill</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="clients-tbody"></tbody>
-              </table>
+          <div class="deposit-addr" id="deposit-addr">
+            <span style="font-size:12px;color:#8E9CB0;" id="addr-label">Bitcoin (BTC) deposit address</span>
+            <div class="addr-line">
+              <code id="addr-val">bc1q9x7k4m2p8v5n3w6r0t2y4u8c5f9h2j6k8m3p9q</code>
+              <button class="btn-teal-outline" type="button" id="copy-addr-btn">Copy address</button>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- SECTION 2: BUY DAYS (CRYPTO) -->
-        <section id="sec-buy" hidden>
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h2 style="font-size:22px;">Buy Wholesale Streaming Days</h2>
-                <div style="font-size:13.5px;color:var(--ink-secondary);margin-top:4px;">
-                  Volume discounts lower your cost per day automatically. Payments settle privately via crypto checkout.
-                </div>
-              </div>
-              <span class="badge badge-amber">Sample wholesale rates (pending final sign-off)</span>
-            </div>
-
-            <div class="tier-grid" id="tier-grid"></div>
-
-            <div style="background:var(--bg-cinema);border:1px solid var(--border-strong);border-radius:14px;padding:22px;display:grid;grid-template-columns:1.2fr 0.8fr;gap:24px;align-items:center;">
-              <div>
-                <label for="custom-days-input" style="display:block;font-size:13.5px;font-weight:600;margin-bottom:8px;">Custom Day Quantity (minimum 500 days)</label>
-                <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">
-                  <input id="custom-days-input" class="input mono" type="number" min="500" max="50000" step="100" value="3000" style="max-width:200px;font-size:18px;" />
-                  <span class="badge badge-mint" id="calc-tier-badge">Pro Partner: $0.32/day</span>
-                </div>
-                <input id="custom-days-range" type="range" min="500" max="15000" step="100" value="3000" style="width:100%;accent-color:var(--signal-mint);" />
-                <div style="font-size:12.5px;color:var(--ink-muted);margin-top:8px;" id="calc-savings-note">
-                  Saving $390.00 compared to Starter base rate ($0.45/day).
-                </div>
-              </div>
-
-              <div style="background:var(--bg-stage);border:1px solid var(--border-mint);border-radius:14px;padding:18px;">
-                <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-muted);margin-bottom:6px;">
-                  <span>Days to Credit</span>
-                  <strong class="mono" style="color:var(--ink-primary);" id="sum-days">3,000 days</strong>
-                </div>
-                <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-muted);margin-bottom:6px;">
-                  <span>Per-Day Wholesale Rate</span>
-                  <strong class="mono" style="color:var(--signal-mint);" id="sum-rate">$0.32 / day</strong>
-                </div>
-                <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;padding-top:10px;margin-top:10px;border-top:1px solid var(--border-subtle);margin-bottom:16px;">
-                  <span>Total Due (Crypto)</span>
-                  <strong class="mono" id="sum-total">$960.00</strong>
-                </div>
-                <button type="button" class="btn btn-primary" style="width:100%;" id="btn-open-crypto">Proceed to Crypto Checkout</button>
-              </div>
-            </div>
+      <!-- VIEW 3: 24/7 SUPPORT -->
+      <section class="view-pane" id="view-support">
+        <div class="ws-head">
+          <div>
+            <h1>24/7 partner support</h1>
+            <p>Reach the partner desk whenever a feed, line or device setup needs help.</p>
           </div>
-        </section>
+        </div>
 
-        <!-- SECTION 3: AUTO-REFILL RULES -->
-        <section id="sec-autofill" hidden>
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h2 style="font-size:21px;">Automated Client Refill Rules</h2>
-                <div style="font-size:13.5px;color:var(--ink-secondary);margin-top:4px;">
-                  Automatically top up trusted clients from your day bank when their balance drops to or below your threshold.
-                </div>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Username</th>
-                    <th>Client</th>
-                    <th>Current Days</th>
-                    <th>Rule Trigger</th>
-                    <th>Auto-Add Amount</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="autofill-tbody"></tbody>
-              </table>
-            </div>
+        <div class="chat-box">
+          <div class="chat-status">Partner desk online 24/7</div>
+          <div class="chat-feed" id="chat-feed">
+            <div class="msg desk">Welcome back. Share a line code or device issue and our partner desk will check it right away.</div>
+            <div class="msg desk">Line #4821 FireStick setup verified and active.</div>
           </div>
-        </section>
+          <form class="chat-form" id="chat-form">
+            <input id="chat-input" type="text" placeholder="Message partner desk (e.g. Check EPG on line #4822)..." />
+            <button class="btn-primary" type="submit">Send message</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
 
-        <!-- SECTION 4: DAY LEDGER & ORDERS -->
-        <section id="sec-ledger" hidden>
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h2 style="font-size:21px;">History &amp; Transaction Ledger</h2>
-                <div style="font-size:13.5px;color:var(--ink-secondary);margin-top:4px;">
-                  Complete audit trail of every day allocation, deduction, auto-refill, and crypto purchase.
-                </div>
-              </div>
-              <div class="pill-tabs" style="margin:0;">
-                <button type="button" class="pill-tab active" data-ledger-tab="days">Days Activity</button>
-                <button type="button" class="pill-tab" data-ledger-tab="orders">Crypto Purchases</button>
-              </div>
-            </div>
-
-            <div id="ledger-days-wrap" class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Timestamp</th>
-                    <th>Client / Source</th>
-                    <th>Action</th>
-                    <th>Bank Delta</th>
-                    <th>Balance After</th>
-                    <th>Note</th>
-                  </tr>
-                </thead>
-                <tbody id="ledger-days-tbody"></tbody>
-              </table>
-            </div>
-
-            <div id="ledger-orders-wrap" class="table-wrap" hidden>
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Order ID</th>
-                    <th>Timestamp</th>
-                    <th>Days Pack</th>
-                    <th>Rate</th>
-                    <th>Amount</th>
-                    <th>Network</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="ledger-orders-tbody"></tbody>
-              </table>
-            </div>
+  <!-- ADD CLIENT + SEND ACCESS EMAIL PREVIEW MODAL -->
+  <div class="modal-backdrop" id="add-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Add client line</h2>
+        <button class="modal-close" type="button" id="close-add-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-grid">
+        <form id="add-client-form">
+          <div class="m-field">
+            <label for="ac-device">Client device</label>
+            <select id="ac-device">
+              <option value="FireStick">Fire TV / FireStick</option>
+              <option value="Android TV">Android TV</option>
+              <option value="Apple TV">Apple (Apple TV / iOS / Mac)</option>
+              <option value="Windows">Windows</option>
+              <option value="Kodi">Kodi</option>
+            </select>
           </div>
-        </section>
-
-        <!-- SECTION 5: SUPPORT & BRAND SETTINGS -->
-        <section id="sec-brand" hidden>
-          <div class="tracks-grid">
-            <div class="panel" style="margin:0;">
-              <h2 style="font-size:20px;margin-bottom:8px;">Reseller Brand &amp; Billing Contact</h2>
-              <p style="margin:0 0 18px;font-size:14px;color:var(--ink-secondary);">
-                These details are shown inside every assigned client's Subscription and Support pages so they know who to email for renewals.
-              </p>
-              <form id="form-brand" style="display:flex;flex-direction:column;gap:14px;">
-                <div class="field">
-                  <label for="brand-name-input">Reseller Display Name</label>
-                  <input id="brand-name-input" class="input" type="text" required />
-                </div>
-                <div class="field">
-                  <label for="brand-billing-input">Billing Support Email (visible to clients)</label>
-                  <input id="brand-billing-input" class="input" type="email" required />
-                </div>
-                <button type="submit" class="btn btn-primary">Save Brand Settings</button>
-              </form>
-            </div>
-
-            <div class="panel" style="margin:0;border-color:var(--border-mint);">
-              <span class="badge badge-mint" style="margin-bottom:12px;">Support Split Policy</span>
-              <h3 style="font-size:19px;margin-bottom:10px;">How customer support is divided</h3>
-              <ul class="track-steps">
-                <li><span class="step-num">1</span><span><strong>Cordless 24/7 Tech Chat &amp; Setup Bot:</strong> Handles app installs, FireStick/TV pairing, buffering, EPG, and playback questions directly in the Client Portal.</span></li>
-                <li><span class="step-num">2</span><span><strong>Your Billing Support Email:</strong> Handles subscription renewals, day top-ups, and payment questions. No reseller chat inbox is needed.</span></li>
-              </ul>
-            </div>
+          <div class="m-field">
+            <label for="ac-days">Days to assign</label>
+            <select id="ac-days">
+              <option value="30">30 days</option>
+              <option value="90">90 days</option>
+              <option value="180">180 days</option>
+              <option value="365">365 days</option>
+            </select>
           </div>
-        </section>
-
-        <!-- SECTION 6: PROFILE & SECURITY -->
-        <section id="sec-profile" hidden>
-          <div class="panel" style="max-width:620px;">
-            <h2 style="font-size:20px;margin-bottom:16px;">Reseller Account Profile</h2>
-            <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:22px;">
-              <div class="form-grid-2">
-                <div class="field"><label>Account Owner</label><input class="input" id="prof-owner" readonly /></div>
-                <div class="field"><label>Account Email</label><input class="input" id="prof-email" readonly /></div>
-              </div>
-              <div class="form-grid-2">
-                <div class="field"><label>Telegram / WhatsApp</label><input class="input" id="prof-tg" /></div>
-                <div class="field"><label>Reseller Code</label><input class="input mono" id="prof-code" readonly /></div>
-              </div>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" id="btn-save-profile">Save Contact</button>
-              <button type="button" class="btn btn-secondary" id="btn-open-pw">Change Password</button>
-            </div>
+          <div class="m-field">
+            <label for="ac-email">Buyer email</label>
+            <input id="ac-email" type="email" placeholder="buyer@email.com" value="client@domain.com" />
           </div>
-        </section>
-      </main>
+          <button class="btn-primary" type="submit" style="width:100%;">Create line and send access</button>
+        </form>
+
+        <div class="email-preview">
+          <div class="ep-top">
+            <span>Buyer email preview (sent under your brand)</span>
+            <strong>Your streaming access is ready</strong>
+          </div>
+          <div class="ep-row">
+            <span>M3U entry link</span>
+            <strong id="ep-m3u">https://stream.../line-4827.m3u</strong>
+          </div>
+          <div class="ep-row">
+            <span>FireStick Downloader code &amp; guide</span>
+            <strong class="white" id="ep-guide">Code 482190 (FireStick install guide attached)</strong>
+          </div>
+          <div class="ep-row">
+            <span>Private client portal login</span>
+            <strong class="white" id="ep-login">User: line4827 &nbsp;|&nbsp; Pass: 84K2-91M4</strong>
+          </div>
+          <div class="ep-row">
+            <span>Assigned duration</span>
+            <strong class="white" id="ep-days">30 days active</strong>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- DRAWER: ADD / DEDUCT DAYS -->
-  <div class="drawer-backdrop" id="days-drawer">
-    <div class="drawer-panel">
-      <div class="panel-head">
-        <div>
-          <h3 id="drawer-title" style="font-size:20px;">Add Days</h3>
-          <div class="mono" style="font-size:13px;color:var(--signal-mint);" id="drawer-client-user">marcus_tv</div>
-        </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-drawer">Close</button>
-      </div>
+  <div class="toast" id="toast" role="status"></div>
 
-      <div id="drawer-quick-chips" class="chip-row" style="margin-bottom:16px;">
-        <button type="button" class="chip-btn" data-chip="7">+7d</button>
-        <button type="button" class="chip-btn active" data-chip="30">+30d</button>
-        <button type="button" class="chip-btn" data-chip="90">+90d</button>
-        <button type="button" class="chip-btn" data-chip="180">+180d</button>
-        <button type="button" class="chip-btn" data-chip="365">+365d</button>
-      </div>
-
-      <div class="field" style="margin-bottom:16px;">
-        <label for="drawer-days-input" id="drawer-input-label">Days to add</label>
-        <input id="drawer-days-input" class="input mono" type="number" min="1" value="30" />
-        <span style="font-size:12px;color:var(--ink-muted);" id="drawer-max-hint"></span>
-      </div>
-
-      <div class="field" style="margin-bottom:18px;">
-        <label for="drawer-note">Internal Note (optional)</label>
-        <input id="drawer-note" class="input" type="text" placeholder="e.g. Monthly renewal via bank transfer" />
-      </div>
-
-      <div style="background:var(--bg-cinema);border:1px solid var(--border-strong);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:13.5px;margin-bottom:22px;">
-        <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-muted);">Your Days Bank</span><strong class="mono" id="math-bank">4,280 -> 4,250</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-muted);">Client Days Left</span><strong class="mono" id="math-client">28d -> 58d</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-muted);">New Expiry Date</span><strong class="mono" id="math-expiry">2027-02-23</strong></div>
-      </div>
-
-      <button type="button" class="btn btn-primary btn-lg" style="width:100%;" id="btn-confirm-days">Confirm Day Allocation</button>
-    </div>
-  </div>
-
-  <!-- MODAL: AUTO-REFILL RULE -->
-  <div class="modal-backdrop" id="autofill-modal">
-    <div class="modal-card">
-      <div class="panel-head">
-        <div>
-          <h3>Auto-Refill Rule</h3>
-          <div class="mono" style="font-size:13px;color:var(--signal-mint);" id="af-client-label">marcus_tv</div>
-        </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-af">Close</button>
-      </div>
-      <form id="form-autofill" style="display:flex;flex-direction:column;gap:15px;">
-        <label style="display:flex;align-items:center;gap:10px;background:var(--bg-cinema);padding:12px 14px;border-radius:10px;border:1px solid var(--border-subtle);cursor:pointer;">
-          <input id="af-active" type="checkbox" />
-          <span style="font-weight:600;">Enable automatic day refill for this client</span>
-        </label>
-        <div class="form-grid-2">
-          <div class="field">
-            <label for="af-threshold">When days left &lt;=</label>
-            <input id="af-threshold" class="input mono" type="number" min="1" max="30" value="5" required />
-          </div>
-          <div class="field">
-            <label for="af-amount">Automatically add (days)</label>
-            <input id="af-amount" class="input mono" type="number" min="7" max="365" value="30" required />
-          </div>
-        </div>
-        <button type="submit" class="btn btn-primary">Save Auto-Refill Rule</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: REGISTER CLIENT -->
-  <div class="modal-backdrop" id="register-modal">
-    <div class="modal-card">
-      <div class="panel-head">
-        <h3>Register New Client</h3>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-reg">Close</button>
-      </div>
-      <form id="form-reseller-reg" style="display:flex;flex-direction:column;gap:13px;">
-        <div class="form-grid-2">
-          <div class="field"><label>First Name</label><input id="rc-first" class="input" required placeholder="Liam" /></div>
-          <div class="field"><label>Last Name</label><input id="rc-last" class="input" required placeholder="Carter" /></div>
-        </div>
-        <div class="form-grid-2">
-          <div class="field"><label>Username</label><input id="rc-user" class="input mono" required placeholder="liam_4k" /></div>
-          <div class="field"><label>Phone</label><input id="rc-phone" class="input" required placeholder="+1 512-555-0183" /></div>
-        </div>
-        <div class="field"><label>Email</label><input id="rc-email" class="input" type="email" required placeholder="liam.carter@gmail.com" /></div>
-        <div class="field">
-          <label>Optional: Assign Initial Days Now (deducts from your bank)</label>
-          <input id="rc-days" class="input mono" type="number" min="0" value="30" />
-        </div>
-        <button type="submit" class="btn btn-primary">Create Client Account</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: CRYPTO CHECKOUT -->
-  <div class="modal-backdrop" id="crypto-modal">
-    <div class="modal-card" style="max-width:560px;">
-      <div class="panel-head">
-        <div>
-          <h3>Crypto Wholesale Checkout</h3>
-          <div style="font-size:13px;color:var(--ink-secondary);" id="crypto-pack-sub">3,000 Days ($960.00 USD)</div>
-        </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-crypto">Close</button>
-      </div>
-
-      <div class="pill-tabs" id="crypto-networks">
-        <button type="button" class="pill-tab active" data-net="USDT (TRC-20)">USDT TRC-20</button>
-        <button type="button" class="pill-tab" data-net="USDT (ERC-20)">USDT ERC-20</button>
-        <button type="button" class="pill-tab" data-net="BTC">Bitcoin (BTC)</button>
-        <button type="button" class="pill-tab" data-net="LTC">Litecoin (LTC)</button>
-      </div>
-
-      <div style="display:grid;grid-template-columns:136px 1fr;gap:18px;align-items:center;background:var(--bg-cinema);border:1px solid var(--border-strong);border-radius:14px;padding:16px;margin-bottom:16px;">
-        <!-- Clean geometric QR SVG -->
-        <svg viewBox="0 0 100 100" width="124" height="124" style="background:#FFFFFF;border-radius:10px;padding:8px;">
-          <rect x="6" y="6" width="26" height="26" fill="#06090F"/><rect x="11" y="11" width="16" height="16" fill="#FFF"/><rect x="15" y="15" width="8" height="8" fill="#06090F"/>
-          <rect x="68" y="6" width="26" height="26" fill="#06090F"/><rect x="73" y="11" width="16" height="16" fill="#FFF"/><rect x="77" y="15" width="8" height="8" fill="#06090F"/>
-          <rect x="6" y="68" width="26" height="26" fill="#06090F"/><rect x="11" y="73" width="16" height="16" fill="#FFF"/><rect x="15" y="77" width="8" height="8" fill="#06090F"/>
-          <rect x="40" y="10" width="8" height="8" fill="#06090F"/><rect x="52" y="18" width="8" height="8" fill="#06090F"/><rect x="40" y="34" width="12" height="12" fill="#06090F"/>
-          <rect x="10" y="42" width="10" height="10" fill="#06090F"/><rect x="26" y="48" width="8" height="8" fill="#06090F"/><rect x="58" y="44" width="10" height="10" fill="#06090F"/>
-          <rect x="76" y="44" width="14" height="10" fill="#06090F"/><rect x="42" y="62" width="10" height="10" fill="#06090F"/><rect x="60" y="68" width="12" height="12" fill="#06090F"/>
-          <rect x="78" y="74" width="14" height="14" fill="#06090F"/><rect x="44" y="80" width="10" height="12" fill="#06090F"/>
-        </svg>
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="badge badge-amber" id="crypto-status-pill">Awaiting Deposit</span>
-            <span class="mono" style="font-size:13px;color:var(--ink-secondary);" id="crypto-timer">14:59</span>
-          </div>
-          <div style="font-size:12px;color:var(--ink-muted);">Send exact amount</div>
-          <div class="mono" style="font-size:18px;font-weight:700;color:var(--signal-mint);margin-bottom:10px;" id="crypto-amount-text">960.00 USDT</div>
-          <div style="font-size:12px;color:var(--ink-muted);margin-bottom:4px;">Deposit Address</div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <code class="mono" style="font-size:11.5px;background:var(--bg-panel);padding:6px 8px;border-radius:6px;word-break:break-all;flex:1;" id="crypto-addr-text">TX9kP4mN2vR8qL1wZ6cB3fH7jD5sA9uE2y</code>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-addr">Copy</button>
-          </div>
-        </div>
-      </div>
-
-      <button type="button" class="btn btn-primary btn-lg" style="width:100%;" id="btn-sim-pay">Simulate Payment Confirmation</button>
-    </div>
-  </div>
-
-  <!-- MODAL: CHANGE PASSWORD -->
-  <div class="modal-backdrop" id="pw-modal">
-    <div class="modal-card">
-      <div class="panel-head">
-        <h3>Change Password</h3>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-pw">Close</button>
-      </div>
-      <form id="form-pw" style="display:flex;flex-direction:column;gap:13px;">
-        <div class="field"><label>Current Password</label><input class="input" type="password" required /></div>
-        <div class="field"><label>New Password</label><input class="input" type="password" required minlength="8" /></div>
-        <button type="submit" class="btn btn-primary">Update Password</button>
-      </form>
-    </div>
-  </div>
-
-  <script src="store.js"></script>
   <script>
-    const S = window.CordlessStore;
-    let state = S.loadState();
-    let statusFilter = "All";
-    let activeDrawer = { mode: "add", clientId: null };
-    let activeAfClientId = null;
-    let selectedCryptoNet = "USDT (TRC-20)";
-    let cryptoTimerInt = null;
+    (function () {
+      var lines = [
+        { code: 'line #4821', device: 'FireStick', days: 12 },
+        { code: 'line #4822', device: 'Android TV', days: 84 },
+        { code: 'line #4823', device: 'Apple TV', days: 165 },
+        { code: 'line #4824', device: 'Kodi', days: 31 },
+        { code: 'line #4825', device: 'Windows', days: 58 },
+        { code: 'line #4826', device: 'FireStick', days: 112 }
+      ];
+      var nextNum = 4827;
+      var activeFilter = 'all';
 
-    const NET_CONFIG = {
-      "USDT (TRC-20)": { addr: "TX9kP4mN2vR8qL1wZ6cB3fH7jD5sA9uE2y", mult: 1, sym: "USDT" },
-      "USDT (ERC-20)": { addr: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e", mult: 1, sym: "USDT" },
-      "BTC": { addr: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh", mult: 1 / 94500, sym: "BTC" },
-      "LTC": { addr: "ltc1q2w3e4r5t6y7u8i9o0p1a2s3d4f5g6h7j8k9l0m", mult: 1 / 108, sym: "LTC" },
-    };
-
-    function statusBadge(st) {
-      if (st === "Active") return '<span class="badge badge-mint">Active</span>';
-      if (st === "Expiring") return '<span class="badge badge-amber">Expiring</span>';
-      if (st === "Initial") return '<span class="badge badge-blue">Initial</span>';
-      return '<span class="badge badge-red">Expired</span>';
-    }
-
-    function orderBadge(st) {
-      if (st === "Confirmed") return '<span class="badge badge-mint">Confirmed</span>';
-      if (st === "Confirming") return '<span class="badge badge-blue">Confirming</span>';
-      if (st === "Pending") return '<span class="badge badge-amber">Pending</span>';
-      return '<span class="badge badge-red">' + st + '</span>';
-    }
-
-    function renderAll() {
-      const r = state.reseller;
-      document.getElementById("topbar-brand-name").textContent = r.name;
-      document.getElementById("topbar-days-bank").textContent = r.daysBank.toLocaleString();
-      document.getElementById("sidebar-billing-email").textContent = r.billingEmail;
-      document.getElementById("invite-url-text").textContent = "https://myportal.cordless.show/?partner=" + r.code;
-      document.getElementById("invite-code-pill").textContent = "Code: " + r.code;
-
-      const activeClients = state.clients.filter(c => S.getClientStatus(c) === "Active" || S.getClientStatus(c) === "Expiring");
-      const expiring = state.clients.filter(c => S.getClientStatus(c) === "Expiring");
-      const expired = state.clients.filter(c => S.getClientStatus(c) === "Expired" || S.getClientStatus(c) === "Initial");
-      const afOn = state.clients.filter(c => c.autoFill.active);
-
-      const dailyBurn = Math.max(1, activeClients.length);
-      const runway = Math.floor(r.daysBank / (dailyBurn * 18 + 1));
-
-      document.getElementById("kpi-bank").textContent = r.daysBank.toLocaleString();
-      document.getElementById("kpi-runway").textContent = "Est. runway: ~" + Math.max(1, runway) + " days";
-      document.getElementById("kpi-active").textContent = activeClients.length;
-      document.getElementById("kpi-total").textContent = state.clients.length + " total assigned";
-      document.getElementById("kpi-expiring").textContent = expiring.length;
-      document.getElementById("kpi-expired").textContent = expired.length;
-      document.getElementById("kpi-autofill").textContent = afOn.length;
-      document.getElementById("nav-client-count").textContent = state.clients.length;
-      document.getElementById("nav-autofill-count").textContent = afOn.length + " ON";
-
-      // Brand & Profile fields
-      document.getElementById("brand-name-input").value = r.name;
-      document.getElementById("brand-billing-input").value = r.billingEmail;
-      document.getElementById("prof-owner").value = r.ownerName;
-      document.getElementById("prof-email").value = r.email;
-      document.getElementById("prof-tg").value = r.telegram;
-      document.getElementById("prof-code").value = r.code;
-
-      renderClientsTable();
-      renderAutoFillTable();
-      renderLedgerTables();
-      renderTiers();
-    }
-
-    function renderClientsTable() {
-      const q = document.getElementById("filter-search").value.trim().toLowerCase();
-      const from = document.getElementById("filter-from").value;
-      const to = document.getElementById("filter-to").value;
-      const sort = document.getElementById("filter-sort").value;
-
-      let rows = state.clients.slice().filter(c => {
-        const st = S.getClientStatus(c);
-        if (statusFilter === "AutoFill" && !c.autoFill.active) return false;
-        if (statusFilter !== "All" && statusFilter !== "AutoFill" && st !== statusFilter) return false;
-        if (q && !(c.username.toLowerCase().includes(q) || (c.firstName + " " + c.lastName).toLowerCase().includes(q) || c.email.toLowerCase().includes(q))) return false;
-        const exp = S.getExpiryDate(c.daysLeft);
-        if (from && (exp === "Expired" || exp < from)) return false;
-        if (to && (exp === "Expired" || exp > to)) return false;
-        return true;
-      });
-
-      if (sort === "days_asc") rows.sort((a, b) => a.daysLeft - b.daysLeft);
-      else if (sort === "days_desc") rows.sort((a, b) => b.daysLeft - a.daysLeft);
-      else if (sort === "newest") rows.sort((a, b) => b.registered.localeCompare(a.registered));
-
-      const tbody = document.getElementById("clients-tbody");
-      if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--ink-muted);">No clients match the current filters.</td></tr>';
-        return;
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function () { t.classList.remove('show'); }, 2600);
       }
 
-      tbody.innerHTML = rows.map(c => {
-        const st = S.getClientStatus(c);
-        const exp = S.getExpiryDate(c.daysLeft);
-        const daysColor = c.daysLeft === 0 ? "var(--danger-red)" : (c.daysLeft <= 7 ? "var(--amber-live)" : "var(--ink-primary)");
-        const afPill = c.autoFill.active
-          ? '<span class="badge badge-blue">ON (+' + c.autoFill.addDays + 'd)</span>'
-          : '<span class="badge badge-neutral">OFF</span>';
-        return `
-          <tr>
-            <td class="mono" style="font-weight:600;">${c.username}</td>
-            <td>
-              <div style="font-weight:600;">${c.firstName} ${c.lastName}</div>
-              <div style="font-size:12px;color:var(--ink-muted);">${c.email}</div>
-            </td>
-            <td class="mono" style="font-size:12.5px;color:var(--ink-secondary);">${c.registered}</td>
-            <td class="mono" style="font-weight:700;color:${daysColor};">${c.daysLeft}d</td>
-            <td>${statusBadge(st)}</td>
-            <td class="mono" style="font-size:12.5px;color:var(--ink-secondary);">${exp}</td>
-            <td>${afPill}</td>
-            <td>
-              <div class="row-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-act="add" data-id="${c.id}">+Days</button>
-                <button type="button" class="btn btn-danger btn-sm" data-act="deduct" data-id="${c.id}" ${c.daysLeft === 0 ? 'disabled' : ''}>-Days</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-act="autofill" data-id="${c.id}">Auto-fill</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
+      function renderLines() {
+        var q = (document.getElementById('line-search').value || '').toLowerCase();
+        var tbody = document.getElementById('lines-tbody');
+        var activeCount = 0;
+        var expCount = 0;
+        lines.forEach(function (l) { if (l.days <= 14) expCount++; else activeCount++; });
+        document.getElementById('kpi-active').textContent = String(activeCount);
+        document.getElementById('kpi-expiring').textContent = String(expCount);
+        document.getElementById('nav-count').textContent = String(lines.length);
 
-    function renderAutoFillTable() {
-      const tbody = document.getElementById("autofill-tbody");
-      tbody.innerHTML = state.clients.map(c => `
-        <tr>
-          <td class="mono" style="font-weight:600;">${c.username}</td>
-          <td>${c.firstName} ${c.lastName}</td>
-          <td class="mono">${c.daysLeft}d</td>
-          <td class="mono">When &lt;= ${c.autoFill.threshold}d left</td>
-          <td class="mono">+${c.autoFill.addDays}d</td>
-          <td>${c.autoFill.active ? '<span class="badge badge-mint">Active</span>' : '<span class="badge badge-neutral">Paused</span>'}</td>
-          <td>
-            <div class="row-actions">
-              <button type="button" class="btn btn-secondary btn-sm" data-act="toggle-af" data-id="${c.id}">${c.autoFill.active ? 'Pause' : 'Turn ON'}</button>
-              <button type="button" class="btn btn-ghost btn-sm" data-act="autofill" data-id="${c.id}">Edit Rule</button>
-            </div>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    function renderLedgerTables() {
-      document.getElementById("ledger-days-tbody").innerHTML = state.ledger.map(l => `
-        <tr>
-          <td class="mono" style="font-size:12.5px;color:var(--ink-secondary);">${l.date}</td>
-          <td class="mono">${l.client}</td>
-          <td>${l.action}</td>
-          <td class="mono" style="font-weight:700;color:${l.delta >= 0 ? 'var(--signal-mint)' : 'var(--amber-live)'};">${l.delta >= 0 ? '+' : ''}${l.delta.toLocaleString()}d</td>
-          <td class="mono">${l.balanceAfter.toLocaleString()}d</td>
-          <td style="color:var(--ink-secondary);">${l.note}</td>
-        </tr>
-      `).join("");
-
-      document.getElementById("ledger-orders-tbody").innerHTML = state.purchases.map(p => `
-        <tr>
-          <td class="mono" style="font-weight:600;">${p.id}</td>
-          <td class="mono" style="font-size:12.5px;color:var(--ink-secondary);">${p.date}</td>
-          <td class="mono">${p.days.toLocaleString()} days</td>
-          <td class="mono">${p.rate}</td>
-          <td class="mono" style="font-weight:700;">${p.usd}</td>
-          <td>${p.network}</td>
-          <td>${orderBadge(p.status)}</td>
-        </tr>
-      `).join("");
-    }
-
-    function renderTiers() {
-      const currentDays = Math.max(500, Number(document.getElementById("custom-days-input").value) || 3000);
-      const activeTier = S.getTierForDays(currentDays);
-      document.getElementById("tier-grid").innerHTML = S.WHOLESALE_TIERS.map(t => `
-        <div class="tier-card ${t.id === activeTier.id ? 'selected' : ''}" data-tier-days="${t.days}">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:12.5px;color:var(--ink-muted);font-weight:600;">${t.label}</span>
-            <span class="badge ${t.id === activeTier.id ? 'badge-mint' : 'badge-neutral'}" style="font-size:11px;">${t.savings}</span>
-          </div>
-          <div class="tier-days mono">${t.days.toLocaleString()}d</div>
-          <div class="tier-rate">$${t.rate.toFixed(2)} / day</div>
-          <div class="tier-total">Total: $${(t.days * t.rate).toLocaleString(undefined, { minimumFractionDigits: 2 })}</div>
-        </div>
-      `).join("");
-
-      const total = currentDays * activeTier.rate;
-      const baseTotal = currentDays * 0.45;
-      const saved = Math.max(0, baseTotal - total);
-      document.getElementById("calc-tier-badge").textContent = activeTier.label + ": $" + activeTier.rate.toFixed(2) + "/day";
-      document.getElementById("calc-savings-note").textContent = saved > 0
-        ? "Saving $" + saved.toFixed(2) + " compared to Starter base rate ($0.45/day)."
-        : "Increase to 1,500+ days to unlock $0.38/day Growth pricing.";
-      document.getElementById("sum-days").textContent = currentDays.toLocaleString() + " days";
-      document.getElementById("sum-rate").textContent = "$" + activeTier.rate.toFixed(2) + " / day";
-      document.getElementById("sum-total").textContent = "$" + total.toLocaleString(undefined, { minimumFractionDigits: 2 });
-    }
-
-    // Navigation
-    function showSection(name) {
-      ["overview", "buy", "autofill", "ledger", "brand", "profile"].forEach(s => {
-        document.getElementById("sec-" + s).hidden = s !== name;
-      });
-      document.querySelectorAll(".sidebar-link").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.section === name);
-      });
-    }
-    document.querySelectorAll(".sidebar-link").forEach(btn => btn.addEventListener("click", () => showSection(btn.dataset.section)));
-    document.getElementById("btn-goto-buy").addEventListener("click", () => showSection("buy"));
-
-    // Filters
-    document.querySelectorAll("#status-pills .pill-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        statusFilter = btn.dataset.filter;
-        document.querySelectorAll("#status-pills .pill-tab").forEach(b => b.classList.toggle("active", b === btn));
-        renderClientsTable();
-      });
-    });
-    ["filter-search", "filter-from", "filter-to", "filter-sort"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderClientsTable);
-    });
-    document.getElementById("btn-clear-filters").addEventListener("click", () => {
-      statusFilter = "All";
-      document.querySelectorAll("#status-pills .pill-tab").forEach(b => b.classList.toggle("active", b.dataset.filter === "All"));
-      document.getElementById("filter-search").value = "";
-      document.getElementById("filter-from").value = "";
-      document.getElementById("filter-to").value = "";
-      document.getElementById("filter-sort").value = "days_asc";
-      renderClientsTable();
-    });
-
-    // Copy Portal Subdomain / code
-    document.getElementById("btn-copy-link").addEventListener("click", () => S.copyText("https://myportal.cordless.show/?partner=" + state.reseller.code, "Invite link"));
-    document.getElementById("btn-copy-code").addEventListener("click", () => S.copyText(state.reseller.code, "Reseller code"));
-
-    // Add / Deduct Days Drawer
-    const daysDrawer = document.getElementById("days-drawer");
-    function updateDrawerMath() {
-      const client = state.clients.find(c => c.id === activeDrawer.clientId);
-      if (!client) return;
-      let qty = Math.max(1, Number(document.getElementById("drawer-days-input").value) || 0);
-      const isAdd = activeDrawer.mode === "add";
-      if (!isAdd && qty > client.daysLeft) qty = client.daysLeft;
-      const newBank = isAdd ? state.reseller.daysBank - qty : state.reseller.daysBank + qty;
-      const newClientDays = isAdd ? client.daysLeft + qty : Math.max(0, client.daysLeft - qty);
-
-      document.getElementById("math-bank").textContent = state.reseller.daysBank.toLocaleString() + " -> " + newBank.toLocaleString();
-      document.getElementById("math-client").textContent = client.daysLeft + "d -> " + newClientDays + "d";
-      document.getElementById("math-expiry").textContent = S.getExpiryDate(newClientDays);
-      document.getElementById("btn-confirm-days").disabled = isAdd ? (qty > state.reseller.daysBank || qty < 1) : (qty > client.daysLeft || qty < 1);
-    }
-
-    function openDaysDrawer(mode, clientId) {
-      const client = state.clients.find(c => c.id === clientId);
-      if (!client) return;
-      activeDrawer = { mode, clientId };
-      const isAdd = mode === "add";
-      document.getElementById("drawer-title").textContent = isAdd ? "Add Days to Client" : "Deduct Days (Return to Bank)";
-      document.getElementById("drawer-client-user").textContent = client.username + " (" + client.firstName + " " + client.lastName + ")";
-      document.getElementById("drawer-input-label").textContent = isAdd ? "Days to add" : "Days to deduct (max " + client.daysLeft + "d)";
-      document.getElementById("drawer-quick-chips").style.display = isAdd ? "flex" : "none";
-      const inp = document.getElementById("drawer-days-input");
-      inp.max = isAdd ? state.reseller.daysBank : client.daysLeft;
-      inp.value = isAdd ? 30 : Math.min(15, client.daysLeft);
-      document.getElementById("drawer-max-hint").textContent = isAdd
-        ? "Available in your reseller bank: " + state.reseller.daysBank.toLocaleString() + " days"
-        : "Deducted days return immediately to your reseller bank.";
-      document.getElementById("drawer-note").value = "";
-      document.getElementById("btn-confirm-days").textContent = isAdd ? "Confirm Add Days" : "Confirm Deduct & Return to Bank";
-      document.getElementById("btn-confirm-days").className = isAdd ? "btn btn-primary btn-lg" : "btn btn-danger btn-lg";
-      updateDrawerMath();
-      daysDrawer.classList.add("open");
-    }
-
-    document.getElementById("drawer-days-input").addEventListener("input", updateDrawerMath);
-    document.querySelectorAll("#drawer-quick-chips .chip-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.getElementById("drawer-days-input").value = btn.dataset.chip;
-        document.querySelectorAll("#drawer-quick-chips .chip-btn").forEach(b => b.classList.toggle("active", b === btn));
-        updateDrawerMath();
-      });
-    });
-    document.getElementById("btn-close-drawer").addEventListener("click", () => daysDrawer.classList.remove("open"));
-    document.getElementById("btn-confirm-days").addEventListener("click", () => {
-      const client = state.clients.find(c => c.id === activeDrawer.clientId);
-      const qty = Math.max(1, Number(document.getElementById("drawer-days-input").value) || 0);
-      const note = document.getElementById("drawer-note").value.trim();
-      if (activeDrawer.mode === "add") {
-        if (qty > state.reseller.daysBank) return;
-        state.reseller.daysBank -= qty;
-        client.daysLeft += qty;
-        client.initial = false;
-        state.ledger.unshift({ id: "l_" + Date.now(), date: S.nowStamp(), client: client.username, action: "Add days", delta: -qty, clientDelta: "+" + qty + "d", balanceAfter: state.reseller.daysBank, note: note || "Manual day allocation" });
-        if (client.id === state.activeClientId) {
-          state.clientSubHistory.unshift({ date: "2026-12-27", action: "Added by " + state.reseller.name, days: "+" + qty + " days", status: "Completed" });
-        }
-        S.showToast("Added " + qty + " days to " + client.username);
-      } else {
-        const dec = Math.min(qty, client.daysLeft);
-        state.reseller.daysBank += dec;
-        client.daysLeft -= dec;
-        state.ledger.unshift({ id: "l_" + Date.now(), date: S.nowStamp(), client: client.username, action: "Deduct days", delta: dec, clientDelta: "-" + dec + "d", balanceAfter: state.reseller.daysBank, note: note || "Returned to reseller bank" });
-        if (client.id === state.activeClientId) {
-          state.clientSubHistory.unshift({ date: "2026-12-27", action: "Adjusted by " + state.reseller.name, days: "-" + dec + " days", status: "Completed" });
-        }
-        S.showToast("Returned " + dec + " days from " + client.username + " to bank");
-      }
-      S.saveState(state);
-      daysDrawer.classList.remove("open");
-      renderAll();
-    });
-
-    // Delegate table actions
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-act]");
-      if (!btn) return;
-      const act = btn.dataset.act;
-      const id = btn.dataset.id;
-      if (act === "add" || act === "deduct") openDaysDrawer(act, id);
-      if (act === "autofill") {
-        const c = state.clients.find(x => x.id === id);
-        if (!c) return;
-        activeAfClientId = id;
-        document.getElementById("af-client-label").textContent = c.username + " (" + c.firstName + " " + c.lastName + ")";
-        document.getElementById("af-active").checked = c.autoFill.active;
-        document.getElementById("af-threshold").value = c.autoFill.threshold;
-        document.getElementById("af-amount").value = c.autoFill.addDays;
-        document.getElementById("autofill-modal").classList.add("open");
-      }
-      if (act === "toggle-af") {
-        const c = state.clients.find(x => x.id === id);
-        if (!c) return;
-        c.autoFill.active = !c.autoFill.active;
-        S.saveState(state);
-        renderAll();
-        S.showToast("Auto-refill " + (c.autoFill.active ? "enabled" : "paused") + " for " + c.username);
-      }
-    });
-
-    // Auto-fill modal save
-    document.getElementById("btn-close-af").addEventListener("click", () => document.getElementById("autofill-modal").classList.remove("open"));
-    document.getElementById("form-autofill").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const c = state.clients.find(x => x.id === activeAfClientId);
-      if (c) {
-        c.autoFill.active = document.getElementById("af-active").checked;
-        c.autoFill.threshold = Math.max(1, Number(document.getElementById("af-threshold").value) || 5);
-        c.autoFill.addDays = Math.max(7, Number(document.getElementById("af-amount").value) || 30);
-        S.saveState(state);
-        renderAll();
-        S.showToast("Auto-refill rule saved for " + c.username);
-      }
-      document.getElementById("autofill-modal").classList.remove("open");
-    });
-
-    // Register client modal
-    const regModal = document.getElementById("register-modal");
-    document.getElementById("btn-open-register").addEventListener("click", () => regModal.classList.add("open"));
-    document.getElementById("btn-close-reg").addEventListener("click", () => regModal.classList.remove("open"));
-    document.getElementById("form-reseller-reg").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const initDays = Math.max(0, Number(document.getElementById("rc-days").value) || 0);
-      if (initDays > state.reseller.daysBank) {
-        S.showToast("Not enough days in bank for initial allocation");
-        return;
-      }
-      const user = document.getElementById("rc-user").value.trim();
-      const nc = {
-        id: "c_" + Date.now(),
-        username: user,
-        firstName: document.getElementById("rc-first").value.trim(),
-        lastName: document.getElementById("rc-last").value.trim(),
-        email: document.getElementById("rc-email").value.trim(),
-        phone: document.getElementById("rc-phone").value.trim(),
-        registered: "2026-12-27",
-        daysLeft: initDays,
-        initial: initDays === 0,
-        autoFill: { active: false, threshold: 5, addDays: 30 },
-      };
-      state.clients.unshift(nc);
-      if (initDays > 0) {
-        state.reseller.daysBank -= initDays;
-        state.ledger.unshift({ id: "l_" + Date.now(), date: S.nowStamp(), client: user, action: "New client allocation", delta: -initDays, clientDelta: "+" + initDays + "d", balanceAfter: state.reseller.daysBank, note: "Initial days on registration" });
-      }
-      S.saveState(state);
-      regModal.classList.remove("open");
-      e.target.reset();
-      renderAll();
-      S.showToast("Client " + user + " registered");
-    });
-
-    // Wholesale tiers & custom slider
-    document.getElementById("tier-grid").addEventListener("click", (e) => {
-      const card = e.target.closest("[data-tier-days]");
-      if (!card) return;
-      document.getElementById("custom-days-input").value = card.dataset.tierDays;
-      document.getElementById("custom-days-range").value = Math.min(15000, Number(card.dataset.tierDays));
-      renderTiers();
-    });
-    document.getElementById("custom-days-input").addEventListener("input", () => {
-      document.getElementById("custom-days-range").value = Math.min(15000, Math.max(500, Number(document.getElementById("custom-days-input").value) || 500));
-      renderTiers();
-    });
-    document.getElementById("custom-days-range").addEventListener("input", (e) => {
-      document.getElementById("custom-days-input").value = e.target.value;
-      renderTiers();
-    });
-
-    // Crypto checkout modal
-    const cryptoModal = document.getElementById("crypto-modal");
-    function refreshCryptoModal() {
-      const days = Math.max(500, Number(document.getElementById("custom-days-input").value) || 3000);
-      const tier = S.getTierForDays(days);
-      const usd = days * tier.rate;
-      const cfg = NET_CONFIG[selectedCryptoNet];
-      const coinVal = cfg.sym === "USDT" ? usd.toFixed(2) : (usd * cfg.mult).toFixed(5);
-      document.getElementById("crypto-pack-sub").textContent = days.toLocaleString() + " Days ($" + usd.toFixed(2) + " USD at $" + tier.rate.toFixed(2) + "/day)";
-      document.getElementById("crypto-amount-text").textContent = coinVal + " " + cfg.sym;
-      document.getElementById("crypto-addr-text").textContent = cfg.addr;
-    }
-
-    document.getElementById("btn-open-crypto").addEventListener("click", () => {
-      refreshCryptoModal();
-      document.getElementById("crypto-status-pill").className = "badge badge-amber";
-      document.getElementById("crypto-status-pill").textContent = "Awaiting Deposit";
-      document.getElementById("btn-sim-pay").disabled = false;
-      document.getElementById("btn-sim-pay").textContent = "Simulate Payment Confirmation";
-      cryptoModal.classList.add("open");
-      clearInterval(cryptoTimerInt);
-      let secs = 899;
-      cryptoTimerInt = setInterval(() => {
-        secs = Math.max(0, secs - 1);
-        document.getElementById("crypto-timer").textContent = String(Math.floor(secs / 60)).padStart(2, "0") + ":" + String(secs % 60).padStart(2, "0");
-      }, 1000);
-    });
-    document.getElementById("btn-close-crypto").addEventListener("click", () => {
-      cryptoModal.classList.remove("open");
-      clearInterval(cryptoTimerInt);
-    });
-    document.querySelectorAll("#crypto-networks .pill-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        selectedCryptoNet = btn.dataset.net;
-        document.querySelectorAll("#crypto-networks .pill-tab").forEach(b => b.classList.toggle("active", b === btn));
-        refreshCryptoModal();
-      });
-    });
-    document.getElementById("btn-copy-addr").addEventListener("click", () => S.copyText(document.getElementById("crypto-addr-text").textContent, "Wallet address"));
-
-    document.getElementById("btn-sim-pay").addEventListener("click", function () {
-      const days = Math.max(500, Number(document.getElementById("custom-days-input").value) || 3000);
-      const tier = S.getTierForDays(days);
-      const usd = days * tier.rate;
-      const pill = document.getElementById("crypto-status-pill");
-      this.disabled = true;
-      pill.className = "badge badge-blue";
-      pill.textContent = "Confirming (2/3)";
-      this.textContent = "Confirming on network...";
-      setTimeout(() => {
-        const orderId = "ORD-" + Math.floor(9410 + Math.random() * 580);
-        state.reseller.daysBank += days;
-        state.purchases.unshift({
-          id: orderId,
-          date: S.nowStamp(),
-          days,
-          rate: "$" + tier.rate.toFixed(2) + "/d",
-          usd: "$" + usd.toFixed(2),
-          network: selectedCryptoNet,
-          status: "Confirmed",
+        var filtered = lines.filter(function (l) {
+          var isExp = l.days <= 14;
+          if (activeFilter === 'active' && isExp) return false;
+          if (activeFilter === 'expiring' && !isExp) return false;
+          if (q && l.code.toLowerCase().indexOf(q) === -1 && l.device.toLowerCase().indexOf(q) === -1) return false;
+          return true;
         });
-        state.ledger.unshift({
-          id: "l_" + Date.now(),
-          date: S.nowStamp(),
-          client: "Reseller Bank",
-          action: "Crypto Top-Up",
-          delta: days,
-          clientDelta: "+" + days.toLocaleString() + "d",
-          balanceAfter: state.reseller.daysBank,
-          note: "Order " + orderId + " (" + selectedCryptoNet + ")",
+
+        tbody.innerHTML = filtered.map(function (l) {
+          var isExp = l.days <= 14;
+          return '<tr>' +
+            '<td class="line-code">' + l.code + '</td>' +
+            '<td>' + l.device + '</td>' +
+            '<td>' + l.days + ' days</td>' +
+            '<td><span class="st-pill ' + (isExp ? 'warn' : 'ok') + '">' + (isExp ? 'Expiring' : 'Active') + '</span></td>' +
+            '<td><div class="row-actions">' +
+              '<button class="btn-teal-outline" type="button" data-topup="' + l.code + '">+30d</button>' +
+              '<button class="btn-outline" type="button" data-send="' + l.code + '">Send access</button>' +
+            '</div></td>' +
+          '</tr>';
+        }).join('');
+
+        tbody.querySelectorAll('[data-topup]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var code = btn.getAttribute('data-topup');
+            var item = lines.find(function (x) { return x.code === code; });
+            if (item) {
+              item.days += 30;
+              renderLines();
+              showToast('Added 30 days to ' + code);
+            }
+          });
         });
-        S.saveState(state);
-        renderAll();
-        pill.className = "badge badge-mint";
-        pill.textContent = "Confirmed";
-        this.textContent = "Credited +" + days.toLocaleString() + " Days to Bank";
-        S.showToast("Crypto payment confirmed: +" + days.toLocaleString() + " days added");
-      }, 950);
-    });
 
-    // Ledger sub-tabs
-    document.querySelectorAll("[data-ledger-tab]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const isDays = btn.dataset.ledgerTab === "days";
-        document.getElementById("ledger-days-wrap").hidden = !isDays;
-        document.getElementById("ledger-orders-wrap").hidden = isDays;
-        document.querySelectorAll("[data-ledger-tab]").forEach(b => b.classList.toggle("active", b === btn));
+        tbody.querySelectorAll('[data-send]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var code = btn.getAttribute('data-send');
+            var item = lines.find(function (x) { return x.code === code; });
+            if (item) {
+              updatePreview(item.code.replace('line #', ''), item.device, item.days);
+              openModal();
+            }
+          });
+        });
+      }
+
+      function switchView(v) {
+        document.querySelectorAll('.view-pane').forEach(function (p) { p.classList.toggle('active', p.id === 'view-' + v); });
+        document.querySelectorAll('.nav-btn, .mob-tab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-view') === v); });
+      }
+      document.querySelectorAll('.nav-btn, .mob-tab').forEach(function (b) {
+        b.addEventListener('click', function () { switchView(b.getAttribute('data-view')); });
       });
-    });
 
-    // Brand settings save (updates Client Portal live!)
-    document.getElementById("form-brand").addEventListener("submit", (e) => {
-      e.preventDefault();
-      state.reseller.name = document.getElementById("brand-name-input").value.trim();
-      state.reseller.billingEmail = document.getElementById("brand-billing-input").value.trim();
-      S.saveState(state);
-      renderAll();
-      S.showToast("Brand & billing support email updated across all client portals");
-    });
+      document.getElementById('line-search').addEventListener('input', renderLines);
+      document.querySelectorAll('.f-pill').forEach(function (p) {
+        p.addEventListener('click', function () {
+          activeFilter = p.getAttribute('data-filter');
+          document.querySelectorAll('.f-pill').forEach(function (x) { x.classList.toggle('active', x === p); });
+          renderLines();
+        });
+      });
 
-    // Profile & Password
-    document.getElementById("btn-save-profile").addEventListener("click", () => {
-      state.reseller.telegram = document.getElementById("prof-tg").value.trim();
-      S.saveState(state);
-      S.showToast("Reseller contact updated");
-    });
-    const pwModal = document.getElementById("pw-modal");
-    document.getElementById("btn-open-pw").addEventListener("click", () => pwModal.classList.add("open"));
-    document.getElementById("btn-close-pw").addEventListener("click", () => pwModal.classList.remove("open"));
-    document.getElementById("form-pw").addEventListener("submit", (e) => {
-      e.preventDefault();
-      pwModal.classList.remove("open");
-      e.target.reset();
-      S.showToast("Password updated");
-    });
+      // Modal
+      var modal = document.getElementById('add-modal');
+      function updatePreview(num, dev, days) {
+        document.getElementById('ep-m3u').textContent = 'https://stream.../line-' + num + '.m3u';
+        document.getElementById('ep-guide').textContent = 'Code 482190 (' + dev + ' install guide attached)';
+        document.getElementById('ep-login').textContent = 'User: line' + num + '  |  Pass: 84K2-91M4';
+        document.getElementById('ep-days').textContent = days + ' days active';
+      }
+      function openModal() {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+      document.getElementById('open-add-modal').addEventListener('click', function () {
+        updatePreview(nextNum, document.getElementById('ac-device').value, document.getElementById('ac-days').value);
+        openModal();
+      });
+      document.getElementById('close-add-modal').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.getElementById('ac-device').addEventListener('change', function () {
+        updatePreview(nextNum, this.value, document.getElementById('ac-days').value);
+      });
+      document.getElementById('ac-days').addEventListener('change', function () {
+        updatePreview(nextNum, document.getElementById('ac-device').value, this.value);
+      });
+      document.getElementById('add-client-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var dev = document.getElementById('ac-device').value;
+        var days = parseInt(document.getElementById('ac-days').value, 10) || 30;
+        var code = 'line #' + nextNum++;
+        lines.unshift({ code: code, device: dev, days: days });
+        renderLines();
+        closeModal();
+        showToast(code + ' created and access email queued');
+      });
 
-    renderAll();
-    S.mountViewSwitcher("reseller");
+      // Crypto view
+      var selCoin = 'btc';
+      document.querySelectorAll('.coin-card').forEach(function (c) {
+        c.addEventListener('click', function () {
+          selCoin = c.getAttribute('data-coin');
+          document.querySelectorAll('.coin-card').forEach(function (x) {
+            var active = x === c;
+            x.classList.toggle('active', active);
+            x.querySelector('.coin-top span').textContent = active ? 'Selected' : 'Available';
+          });
+          document.getElementById('deposit-addr').classList.remove('show');
+        });
+      });
+      document.getElementById('gen-addr-btn').addEventListener('click', function () {
+        var box = document.getElementById('deposit-addr');
+        document.getElementById('addr-label').textContent = selCoin === 'btc' ? 'Bitcoin (BTC) deposit address' : 'Tether (USDT TRC20) deposit address';
+        document.getElementById('addr-val').textContent = selCoin === 'btc' ? 'bc1q9x7k4m2p8v5n3w6r0t2y4u8c5f9h2j6k8m3p9q' : 'TY8x4m2p9v5n3w6r0t2y4u8c5f9h2j6k8m';
+        box.classList.add('show');
+      });
+      document.getElementById('copy-addr-btn').addEventListener('click', function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById('addr-val').textContent).catch(function(){});
+        showToast('Deposit address copied');
+      });
+
+      // Support chat
+      document.getElementById('chat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = document.getElementById('chat-input');
+        var val = inp.value.trim();
+        if (!val) return;
+        var feed = document.getElementById('chat-feed');
+        var m = document.createElement('div');
+        m.className = 'msg you';
+        m.textContent = val;
+        feed.appendChild(m);
+        inp.value = '';
+        feed.scrollTop = feed.scrollHeight;
+      });
+
+      renderLines();
+    })();
   </script>
 </body>
 </html>

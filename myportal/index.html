@@ -3,341 +3,391 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Portal | Access Link, Days Left and Install Guides</title>
-  <link rel="icon" href="../assets/icon.png" />
+  <title>Cordless | Client Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-    :root {
-      --ink: #0A0E14;
-      --surface: #111722;
-      --paper: #F6F8FB;
-      --white: #FFFFFF;
-      --teal: #19E6C1;
-      --teal-hover: #2FF2CF;
-      --amber: #FFB020;
-      --muted: #4A5568;
-      --rule: #DCE3EC;
-      --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 15.5px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3 {
-      font-family: var(--font-display);
-      font-weight: 800;
-      margin: 0;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
-    }
-    p { margin: 0; }
-    button { font: inherit; cursor: pointer; }
-    .brand-svg { height: 28px; width: auto; display: block; }
-
-    .top-bar {
-      background: var(--ink);
+      background: #0A0E14;
       color: #EEF2F7;
-      padding: 18px 24px;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
-    .top-bar-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .line-tag {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #9BA7B8;
-    }
+    img { max-width: 100%; display: block; }
+    .mono-inv { filter: brightness(0) invert(1); }
 
     .portal-wrap {
-      max-width: 820px;
+      width: 100%;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 36px 24px 72px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+      padding: 36px 20px 64px;
     }
-
-    /* 1. Days Left */
-    .days-band {
-      background: var(--ink);
-      color: #EEF2F7;
-      border-radius: 14px;
-      padding: 28px 32px;
+    .portal-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
+      margin-bottom: 36px;
     }
-    .days-num {
-      font-family: var(--font-display);
-      font-size: 56px;
+    .portal-top .brand-svg { height: 26px; width: auto; }
+    .logout-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #C4CFD9;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+    }
+    .logout-btn.show { display: inline-block; }
+
+    /* Login Card */
+    .login-card {
+      max-width: 420px;
+      margin: 48px auto 0;
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 32px 28px;
+    }
+    .login-card h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-weight: 800;
-      line-height: 0.95;
-      color: var(--teal);
+      font-size: 28px;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin: 0 0 8px;
     }
-    .days-meta h1 { font-size: 24px; color: #FFFFFF; }
-    .days-meta p { margin-top: 6px; font-size: 14.5px; color: #9BA7B8; }
+    .login-card p {
+      font-size: 14.5px;
+      color: #9AA7B8;
+      margin: 0 0 24px;
+    }
+    .p-field { margin-bottom: 16px; }
+    .p-field label { display: block; font-size: 13px; font-weight: 600; color: #D9E2EC; margin-bottom: 6px; }
+    .p-field input {
+      width: 100%;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 13px 14px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+    .p-field input:focus { border-color: #19E6C1; }
+    .p-err {
+      display: none;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FCA5A5;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin-bottom: 16px;
+    }
+    .p-err.show { display: block; }
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      background: #19E6C1;
+      color: #070B10;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-primary.full { width: 100%; }
 
-    /* 2. Entry Link */
-    .card {
-      background: var(--white);
-      border: 1px solid var(--rule);
-      border-radius: 14px;
-      padding: 28px 32px;
-    }
-    .card h2 { font-size: 24px; }
-    .card-sub { margin-top: 6px; font-size: 14.5px; color: var(--muted); }
+    /* Client Dashboard: ONLY 3 blocks (Days left, Entry link, Download guides) */
+    .dash-view { display: none; flex-direction: column; gap: 20px; }
+    .dash-view.show { display: flex; }
 
-    .cred-list {
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .p-card {
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 28px;
     }
-    .cred-row {
+    .days-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      border-left: 4px solid #19E6C1;
+    }
+    .days-card span {
+      display: block;
+      font-size: 14px;
+      color: #9AA7B8;
+      margin-bottom: 4px;
+    }
+    .days-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(42px, 6vw, 56px);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #19E6C1;
+    }
+    .days-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(25, 230, 193, 0.12);
+      color: #19E6C1;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .days-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #19E6C1;
+    }
+
+    .p-card h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 21px;
+      color: #FFFFFF;
+      margin: 0 0 14px;
+    }
+    .link-box {
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
       padding: 14px 16px;
-      border-radius: 10px;
-      background: var(--paper);
-      border: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .cred-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      display: block;
-    }
-    .cred-val {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
+    .link-box code {
+      font-size: 14px;
+      color: #19E6C1;
       word-break: break-all;
     }
-    .copy-btn {
-      padding: 9px 16px;
-      border-radius: 8px;
+    .btn-copy {
+      appearance: none;
+      background: #19E6C1;
+      color: #070B10;
       border: 0;
-      background: var(--ink);
-      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .code-sub {
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: #9AA7B8;
+    }
+    .code-sub strong { color: #FFFFFF; }
+
+    /* Download Guides */
+    .guide-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .g-tab {
+      appearance: none;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #C4CFD9;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
       font-size: 13.5px;
       font-weight: 600;
-      flex-shrink: 0;
-    }
-    .copy-btn:hover { background: #1E293B; }
-    .copy-btn.copied { background: var(--teal); color: var(--ink); }
-
-    /* 3. Download Guides */
-    .guide-tabs {
-      margin-top: 20px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .guide-tab {
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--rule);
-      background: var(--paper);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
     }
-    .guide-tab img { height: 16px; width: auto; }
-    .guide-tab.active {
-      background: var(--ink);
+    .g-tab img { height: 15px; width: auto; }
+    .g-tab.active {
+      border-color: #19E6C1;
+      background: rgba(25, 230, 193, 0.12);
       color: #FFFFFF;
-      border-color: var(--ink);
     }
-    .guide-tab.active img.inv-on-active { filter: brightness(0) invert(1); }
-    .guide-tab img.dark-on-light { filter: brightness(0); }
-    .guide-tab.active img.dark-on-light { filter: brightness(0) invert(1); }
-
-    .guide-body {
-      margin-top: 18px;
-      padding: 20px;
-      border-radius: 10px;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-    }
-    .guide-body h3 { font-size: 18px; margin-bottom: 10px; }
-    .guide-body ol {
+    .guide-steps {
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 18px 20px;
       margin: 0;
-      padding-left: 20px;
+      list-style: decimal inside;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      color: var(--muted);
+      gap: 10px;
       font-size: 14.5px;
+      line-height: 1.5;
+      color: #D9E2EC;
     }
-    .guide-body strong { color: var(--ink); }
 
-    @media (max-width: 600px) {
-      .portal-wrap { padding: 24px 16px 56px; }
-      .days-band, .card { padding: 22px 20px; }
-      .days-num { font-size: 46px; }
+    @media (max-width: 640px) {
+      .portal-wrap { padding: 24px 16px 48px; }
+      .p-card { padding: 20px 18px; }
+      .days-card { flex-direction: column; align-items: flex-start; }
+      .link-box { flex-direction: column; align-items: stretch; }
+      .btn-copy { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg>
-      <span class="line-tag">Line #4821</span>
-    </div>
-  </header>
+  <div class="portal-wrap">
+    <header class="portal-top">
+      <div><svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg></div>
+      <button class="logout-btn" type="button" id="logout-btn">Sign out</button>
+    </header>
 
-  <main class="portal-wrap">
-    <section class="days-band" aria-label="Days remaining">
-      <div class="days-meta">
-        <h1>Days left on your line</h1>
-        <p>Active access. Contact your provider when you want to extend your balance.</p>
-      </div>
-      <div class="days-num">28 days</div>
-    </section>
-
-    <section class="card" aria-label="Entry link">
-      <h2>Your entry link</h2>
-      <p class="card-sub">Use your M3U link or FireStick Downloader code to load your stream.</p>
-      <div class="cred-list">
-        <div class="cred-row">
-          <div>
-            <span class="cred-label">M3U playlist link</span>
-            <span class="cred-val" id="m3u-val">https://stream.cordless.show/m3u/line-4821/playlist.m3u</span>
-          </div>
-          <button class="copy-btn" type="button" data-copy="m3u-val">Copy link</button>
+    <!-- LOGIN VIEW -->
+    <section class="login-card" id="login-view">
+      <h1>Client sign in</h1>
+      <p>Enter the username and password from your access email.</p>
+      <div class="p-err" id="p-err" role="alert"></div>
+      <form id="portal-login-form" novalidate>
+        <div class="p-field">
+          <label for="p-user">Username</label>
+          <input id="p-user" type="text" placeholder="line4821" autocomplete="username" />
         </div>
-        <div class="cred-row">
-          <div>
-            <span class="cred-label">FireStick Downloader code</span>
-            <span class="cred-val" id="fs-val">482190</span>
-          </div>
-          <button class="copy-btn" type="button" data-copy="fs-val">Copy code</button>
+        <div class="p-field">
+          <label for="p-pass">Password</label>
+          <input id="p-pass" type="password" placeholder="Enter your password" autocomplete="current-password" />
         </div>
-      </div>
+        <button class="btn-primary full" type="submit">Open my portal</button>
+      </form>
     </section>
 
-    <section class="card" aria-label="Download guides">
-      <h2>Download and install guides</h2>
-      <p class="card-sub">Select your device for step-by-step setup instructions.</p>
+    <!-- DASHBOARD VIEW (ONLY 3 THINGS: DAYS LEFT, ENTRY LINK, DOWNLOAD GUIDES) -->
+    <main class="dash-view" id="dash-view">
+      <section class="p-card days-card">
+        <div>
+          <span>Days left</span>
+          <div class="days-num">28 days</div>
+        </div>
+        <span class="days-badge">Line active</span>
+      </section>
 
-      <div class="guide-tabs" role="tablist">
-        <button class="guide-tab active" type="button" data-guide="firetv">
-          <img class="dark-on-light" src="../assets/logos/firetv.png" alt="" /> FireStick / Fire TV
-        </button>
-        <button class="guide-tab" type="button" data-guide="android">
-          <img class="inv-on-active" src="../assets/logos/android.svg" alt="" /> Android TV
-        </button>
-        <button class="guide-tab" type="button" data-guide="apple">
-          <img class="inv-on-active" src="../assets/logos/apple.svg" alt="" /> iOS &amp; Mac
-        </button>
-        <button class="guide-tab" type="button" data-guide="windows">
-          <img src="../assets/logos/windows.svg" alt="" /> Windows
-        </button>
-        <button class="guide-tab" type="button" data-guide="kodi">
-          <img class="inv-on-active" src="../assets/logos/kodi.svg" alt="" /> Kodi
-        </button>
-      </div>
+      <section class="p-card">
+        <h2>Entry link</h2>
+        <div class="link-box">
+          <code id="entry-link-val">https://stream.cordless.show/live/line-4821.m3u</code>
+          <button class="btn-copy" type="button" id="copy-link-btn">Copy link</button>
+        </div>
+        <div class="code-sub">FireStick Downloader code: <strong>482190</strong></div>
+      </section>
 
-      <div class="guide-body" id="guide-output"></div>
-    </section>
-  </main>
+      <section class="p-card">
+        <h2>Download guides</h2>
+        <div class="guide-tabs" role="tablist">
+          <button class="g-tab active" type="button" data-guide="firetv"><img src="../assets/logos/firetv.png" alt="Fire TV" /> Fire TV</button>
+          <button class="g-tab" type="button" data-guide="android"><img class="mono-inv" src="../assets/logos/androidtv.svg" alt="Android TV" /></button>
+          <button class="g-tab" type="button" data-guide="apple"><img class="mono-inv" src="../assets/logos/apple.svg" alt="Apple" /> Apple</button>
+          <button class="g-tab" type="button" data-guide="windows"><img src="../assets/logos/windows.svg" alt="Windows" /> Windows</button>
+          <button class="g-tab" type="button" data-guide="kodi"><img class="mono-inv" src="../assets/logos/kodi.svg" alt="Kodi" /> Kodi</button>
+        </div>
+        <ol class="guide-steps" id="guide-steps"></ol>
+      </section>
+    </main>
+  </div>
 
   <script>
-    var guides = {
-      firetv: {
-        title: 'FireStick / Fire TV setup',
-        steps: [
-          'Open the Amazon Appstore on your Fire TV Stick and install <strong>Downloader</strong>.',
-          'Go to Settings, then My Fire TV, then Developer Options, and allow apps from Downloader.',
-          'Open Downloader, type code <strong>482190</strong>, and press Go to install the player.',
-          'Open the app and sign in with the username and password sent by your provider.'
+    (function () {
+      var guides = {
+        firetv: [
+          'Install the Downloader app from the Amazon Appstore on your Fire TV.',
+          'Open Downloader, enter code 482190 and install the player app.',
+          'Open the app, paste your entry link and start watching.'
+        ],
+        android: [
+          'Open Google Play or your Android TV browser and install an M3U player.',
+          'Choose Add Playlist and paste your entry link above.',
+          'Refresh channels to load live TV, sports and movies.'
+        ],
+        apple: [
+          'Install an M3U player from the App Store on Apple TV, iPhone or Mac.',
+          'Tap Add Playlist via URL and paste your entry link.',
+          'Save the playlist to load your channels.'
+        ],
+        windows: [
+          'Install VLC or your preferred M3U desktop player on Windows.',
+          'Open Network Stream and paste your entry link.',
+          'Press Play to browse live channels and on-demand titles.'
+        ],
+        kodi: [
+          'Open Kodi and enable the PVR IPTV Simple Client add-on.',
+          'Open Configure, select M3U Playlist URL and paste your entry link.',
+          'Restart Kodi to load live channels and guide data.'
         ]
-      },
-      android: {
-        title: 'Android Mobile and Android TV setup',
-        steps: [
-          'Install an M3U-compatible player or the Android APK using your Downloader code.',
-          'Choose Add Playlist and paste your M3U link from above.',
-          'Save the playlist and wait a few seconds for live channels and VOD to load.'
-        ]
-      },
-      apple: {
-        title: 'Apple TV, iPhone, iPad and Mac setup',
-        steps: [
-          'Install an M3U player from the App Store on your Apple device.',
-          'Select Add M3U Playlist and paste your entry link from above.',
-          'Refresh channels to start watching in HD.'
-        ]
-      },
-      windows: {
-        title: 'Windows PC setup',
-        steps: [
-          'Install VLC or a Windows M3U player on your PC.',
-          'Open Media, choose Open Network Stream, and paste your M3U link.',
-          'Press Play and open the playlist drawer to browse live channels.'
-        ]
-      },
-      kodi: {
-        title: 'Kodi setup',
-        steps: [
-          'Open Kodi and install the PVR IPTV Simple Client add-on from the official repository.',
-          'Open Configure, set Location to Remote Path, and paste your M3U link.',
-          'Restart Kodi to load your live channel guide.'
-        ]
+      };
+
+      function showGuide(key) {
+        document.querySelectorAll('.g-tab').forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-guide') === key);
+        });
+        document.getElementById('guide-steps').innerHTML = guides[key].map(function (s) {
+          return '<li>' + s + '</li>';
+        }).join('');
       }
-    };
-
-    function renderGuide(key) {
-      var g = guides[key];
-      document.getElementById('guide-output').innerHTML =
-        '<h3>' + g.title + '</h3><ol>' +
-        g.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') +
-        '</ol>';
-    }
-    renderGuide('firetv');
-
-    document.querySelectorAll('.guide-tab').forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        document.querySelectorAll('.guide-tab').forEach(function (t) { t.classList.remove('active'); });
-        tab.classList.add('active');
-        renderGuide(tab.getAttribute('data-guide'));
+      document.querySelectorAll('.g-tab').forEach(function (t) {
+        t.addEventListener('click', function () { showGuide(t.getAttribute('data-guide')); });
       });
-    });
+      showGuide('firetv');
 
-    document.querySelectorAll('.copy-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var text = document.getElementById(btn.getAttribute('data-copy')).textContent;
-        if (navigator.clipboard) navigator.clipboard.writeText(text);
-        var orig = btn.textContent;
+      function setSignedIn(yes) {
+        document.getElementById('login-view').style.display = yes ? 'none' : 'block';
+        document.getElementById('dash-view').classList.toggle('show', yes);
+        document.getElementById('logout-btn').classList.toggle('show', yes);
+      }
+
+      document.getElementById('portal-login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var u = document.getElementById('p-user').value.trim();
+        var p = document.getElementById('p-pass').value.trim();
+        var err = document.getElementById('p-err');
+        if (!u || !p) {
+          err.textContent = 'Enter both your username and password.';
+          err.classList.add('show');
+          return;
+        }
+        err.classList.remove('show');
+        setSignedIn(true);
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', function () {
+        setSignedIn(false);
+      });
+
+      document.getElementById('copy-link-btn').addEventListener('click', function () {
+        var btn = this;
+        if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById('entry-link-val').textContent).catch(function(){});
         btn.textContent = 'Copied';
-        btn.classList.add('copied');
-        setTimeout(function () {
-          btn.textContent = orig;
-          btn.classList.remove('copied');
-        }, 1600);
+        setTimeout(function () { btn.textContent = 'Copy link'; }, 1800);
       });
-    });
+    })();
   </script>
 </body>
 </html>

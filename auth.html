@@ -3,270 +3,536 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reseller Sign In | Cordless Show</title>
-  <link rel="icon" href="assets/icon.png" />
+  <title>Cordless | Reseller Sign In &amp; Partner Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-    :root {
-      --ink: #0A0E14;
-      --surface: #111722;
-      --paper: #F6F8FB;
-      --white: #FFFFFF;
-      --teal: #19E6C1;
-      --teal-hover: #2FF2CF;
-      --amber: #FFB020;
-      --muted-dark: #9BA7B8;
-      --muted-light: #4A5568;
-      --rule-light: #DCE3EC;
-      --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-body);
-      display: grid;
-      grid-template-columns: 5fr 7fr;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2 {
-      font-family: var(--font-display);
-      font-weight: 800;
-      margin: 0;
-      letter-spacing: -0.035em;
-      line-height: 1.05;
-    }
-    p { margin: 0; }
-    a { color: inherit; text-decoration: none; }
-    .brand-svg { height: 32px; width: auto; display: block; }
-
-    .left-col {
-      background: var(--ink);
+      background: #0A0E14;
       color: #EEF2F7;
-      padding: 44px 48px;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .mono-inv { filter: brightness(0) invert(1); }
+
+    .auth-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    /* Left Visual Brand Side */
+    .auth-visual {
+      position: relative;
+      overflow: hidden;
+      background: #080C12;
+      padding: 40px 48px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      overflow: hidden;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .left-poster-bg {
+    .auth-wall {
       position: absolute;
-      inset: 0;
-      background: url('assets/posters/sports-football.jpg') center/cover no-repeat;
-      opacity: 0.16;
+      inset: -40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      transform: rotate(-7deg) scale(1.08);
+      opacity: 0.28;
       pointer-events: none;
     }
-    .left-col > * { position: relative; z-index: 2; }
-    .left-copy { max-width: 400px; }
-    .left-copy h1 { font-size: 38px; color: #FFFFFF; }
-    .left-copy p {
-      margin-top: 16px;
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--muted-dark);
+    .auth-wall img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
     }
-    .left-facts {
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(238, 242, 247, 0.14);
+    .auth-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 14, 20, 0.86) 0%, rgba(10, 14, 20, 0.65) 45%, rgba(10, 14, 20, 0.96) 100%);
+      pointer-events: none;
+    }
+    .auth-vis-top, .auth-vis-mid, .auth-vis-foot {
+      position: relative;
+      z-index: 2;
+    }
+    .auth-vis-top {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 14.5px;
-      color: rgba(238, 242, 247, 0.86);
+      align-items: center;
+      justify-content: space-between;
     }
-    .left-foot { font-size: 13.5px; color: var(--muted-dark); }
-    .left-foot a { color: var(--teal); font-weight: 600; }
+    .auth-vis-top .brand-svg { height: 28px; width: auto; }
+    .back-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: #B8C4D4;
+    }
+    .back-link:hover { color: #FFFFFF; }
 
-    .right-col {
-      padding: 48px 56px;
+    .auth-vis-mid {
+      max-width: 520px;
+      margin: 40px 0;
+    }
+    .auth-vis-mid h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(34px, 3.6vw, 48px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      margin: 0 0 14px;
+    }
+    .auth-vis-mid p {
+      font-size: 16.5px;
+      line-height: 1.5;
+      color: #A9B6C6;
+      margin: 0 0 28px;
+    }
+
+    .auth-tv {
+      background: #141B25;
+      border: 8px solid #222C3A;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+    }
+    .auth-tv-screen {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    .auth-tv-screen img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .auth-tv-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 14, 20, 0.65) 0%, rgba(10, 14, 20, 0.12) 45%, rgba(10, 14, 20, 0.88) 100%);
+    }
+    .auth-tv-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+    }
+    .auth-tv-bar .brand-svg { height: 20px; width: auto; }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(10, 14, 20, 0.86);
+      border: 1px solid rgba(255, 176, 32, 0.72);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .live-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFB020;
+    }
+    .auth-tv-foot {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      z-index: 2;
+    }
+    .auth-tv-foot strong {
+      display: block;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 18px;
+      color: #FFFFFF;
+    }
+    .auth-tv-foot span { font-size: 12.5px; color: #C4CFD9; }
+
+    .auth-vis-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .auth-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .auth-stat strong {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      color: #FFFFFF;
+    }
+    .auth-stat span {
+      font-size: 14px;
+      color: #19E6C1;
+      font-weight: 600;
+    }
+    .auth-coins {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: #9AA7B8;
+    }
+    .auth-coins span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .auth-coins img { width: 16px; height: 16px; }
+
+    /* Right Form Side */
+    .auth-form-col {
+      background: #0D131C;
+      padding: 48px 40px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .auth-box {
+    .auth-card {
       width: 100%;
       max-width: 440px;
-      background: var(--white);
-      border: 1px solid var(--rule-light);
-      border-radius: 14px;
-      padding: 36px;
     }
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--rule-light);
+    .auth-mob-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 28px;
     }
-    .tab-btn {
-      padding: 0 0 14px;
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--muted-light);
-      background: none;
+    .auth-mob-bar .brand-svg { height: 24px; width: auto; }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 28px;
+    }
+    .auth-tab {
+      appearance: none;
+      background: transparent;
       border: 0;
-      border-bottom: 2px solid transparent;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
-    }
-    .auth-box h2 { font-size: 28px; }
-    .auth-sub {
-      margin-top: 8px;
+      color: #9AA7B8;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
       font-size: 14.5px;
-      color: var(--muted-light);
-      margin-bottom: 24px;
+      padding: 11px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
     }
-    .field { margin-bottom: 16px; }
+    .auth-tab.active {
+      background: #19E6C1;
+      color: #070B10;
+    }
+
+    .auth-pane { display: none; }
+    .auth-pane.active { display: block; }
+    .auth-pane h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin: 0 0 8px;
+    }
+    .auth-pane .pane-sub {
+      font-size: 15px;
+      color: #9AA7B8;
+      margin: 0 0 26px;
+      line-height: 1.45;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
     .field label {
       display: block;
       font-size: 13.5px;
       font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--ink);
+      color: #D9E2EC;
+      margin-bottom: 7px;
     }
     .field input {
       width: 100%;
-      height: 46px;
-      padding: 0 14px;
-      border-radius: 8px;
-      border: 1px solid var(--rule-light);
-      font-family: var(--font-body);
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 13px 14px;
+      color: #FFFFFF;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 15px;
-      color: var(--ink);
-      background: var(--paper);
+      outline: none;
+      transition: border-color 0.18s ease;
     }
     .field input:focus {
-      outline: 2px solid var(--teal);
-      border-color: var(--ink);
-      background: var(--white);
+      border-color: #19E6C1;
     }
-    .submit-btn {
-      width: 100%;
-      height: 50px;
-      margin-top: 8px;
+    .field input::placeholder { color: #5C6B7F; }
+
+    .form-error {
+      display: none;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FCA5A5;
+      font-size: 13.5px;
+      padding: 11px 14px;
       border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .form-error.show { display: block; }
+
+    .btn-submit {
+      appearance: none;
+      width: 100%;
+      background: #19E6C1;
+      color: #070B10;
       border: 0;
-      background: var(--teal);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 16px;
+      border-radius: 11px;
+      padding: 15px 20px;
+      font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
+      font-size: 15.5px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .btn-submit:hover { opacity: 0.92; }
+
+    .auth-foot-note {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13.5px;
+      color: #8E9CB0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .auth-foot-note button {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: #19E6C1;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .submit-btn:hover { background: var(--teal-hover); }
-    .notice {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: #E9FBF7;
-      border: 1px solid #A4EBD9;
-      color: #064E3B;
-      font-size: 14px;
-      display: none;
-    }
-    .notice.show { display: block; }
-    .panel { display: none; }
-    .panel.active { display: block; }
 
-    @media (max-width: 860px) {
-      body { grid-template-columns: 1fr; }
-      .left-col { padding: 32px 24px; gap: 28px; }
-      .right-col { padding: 32px 20px; }
-      .auth-box { padding: 26px 22px; }
+    @media (max-width: 960px) {
+      .auth-shell { grid-template-columns: minmax(0, 1fr); }
+      .auth-visual { display: none; }
+      .auth-form-col { padding: 28px 20px 44px; align-items: flex-start; }
+      .auth-mob-bar { display: flex; }
     }
   </style>
 </head>
 <body>
-  <aside class="left-col">
-    <div class="left-poster-bg" aria-hidden="true"></div>
-    <a href="index.html"><svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg></a>
-    <div class="left-copy">
-      <h1>Reseller access only.</h1>
-      <p>Sign in with your partner credentials or register using a Cordless reseller code to manage client lines, day balances and crypto top-ups.</p>
-      <div class="left-facts">
-        <span>10,000+ viewers streaming on Cordless feeds</span>
-        <span>24/7 technical backup for active resellers</span>
-        <span>Bitcoin and USDT settlement</span>
+  <div class="auth-shell">
+    <aside class="auth-visual">
+      <div class="auth-wall" aria-hidden="true">
+        <img src="assets/posters/sports-football.jpg" alt="" />
+        <img src="assets/posters/sports-basketball.jpg" alt="" />
+        <img src="assets/posters/cinema-epic.jpg" alt="" />
+        <img src="assets/posters/series-thriller.jpg" alt="" />
+        <img src="assets/posters/livetv-news.jpg" alt="" />
+        <img src="assets/posters/docs-aurora.jpg" alt="" />
+        <img src="assets/posters/cinema-scifi.jpg" alt="" />
+        <img src="assets/posters/sports-football.jpg" alt="" />
+        <img src="assets/posters/sports-basketball.jpg" alt="" />
       </div>
-    </div>
-    <div class="left-foot">Back to <a href="index.html">Cordless Show homepage</a></div>
-  </aside>
+      <div class="auth-scrim" aria-hidden="true"></div>
 
-  <main class="right-col">
-    <div class="auth-box">
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="signin">Reseller sign in</button>
-        <button class="tab-btn" type="button" data-tab="apply">Open reseller account</button>
+      <div class="auth-vis-top">
+        <a href="index.html" aria-label="Cordless Home"><svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg></a>
+        <a class="back-link" href="index.html">Back to homepage</a>
       </div>
 
-      <section class="panel active" id="panel-signin">
-        <h2>Sign in to your panel</h2>
-        <p class="auth-sub">Enter your reseller email and password to open the partner dashboard.</p>
-        <form id="signin-form">
-          <div class="field">
-            <label for="si-email">Partner email</label>
-            <input id="si-email" type="email" required placeholder="partner@yourdomain.com" value="partner@cordless-reseller.tv" />
-          </div>
-          <div class="field">
-            <label for="si-pass">Password</label>
-            <input id="si-pass" type="password" required value="••••••••••••" />
-          </div>
-          <button class="submit-btn" type="submit">Sign in to reseller panel</button>
-        </form>
-      </section>
+      <div class="auth-vis-mid">
+        <h1>Reseller partner access.</h1>
+        <p>Manage client lines, fund packages in crypto and send access emails under your own brand.</p>
 
-      <section class="panel" id="panel-apply">
-        <h2>Register with a reseller code</h2>
-        <p class="auth-sub">Account activation requires a Cordless reseller code. Submit your details below to open your partner account.</p>
-        <form id="apply-form">
-          <div class="field">
-            <label for="ap-code">Reseller code</label>
-            <input id="ap-code" type="text" required placeholder="Enter your reseller code" />
+        <div class="auth-tv">
+          <div class="auth-tv-screen">
+            <img src="assets/posters/sports-football.jpg" alt="Live sports stream on Cordless" />
+            <div class="auth-tv-scrim"></div>
+            <div class="auth-tv-bar">
+              <svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg>
+              <span class="live-pill">LIVE HD</span>
+            </div>
+            <div class="auth-tv-foot">
+              <strong>Match Night Global Feed</strong>
+              <span>Fire TV, Android TV, Apple, Windows and Kodi</span>
+            </div>
           </div>
-          <div class="field">
-            <label for="ap-email">Partner email</label>
-            <input id="ap-email" type="email" required placeholder="partner@yourdomain.com" />
+        </div>
+      </div>
+
+      <div class="auth-vis-foot">
+        <div class="auth-stat">
+          <strong>500+</strong>
+          <span>active resellers</span>
+        </div>
+        <div class="auth-coins">
+          <span><img class="mono-inv" src="assets/logos/bitcoin.svg" alt="Bitcoin" />BTC</span>
+          <span><img class="mono-inv" src="assets/logos/tether.svg" alt="USDT" />USDT</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="auth-form-col">
+      <div class="auth-card">
+        <div class="auth-mob-bar">
+          <a href="index.html" aria-label="Cordless Home"><svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg></a>
+          <a class="back-link" href="index.html">Homepage</a>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Reseller account mode">
+          <button class="auth-tab active" type="button" data-mode="signin" role="tab" aria-selected="true">Sign in</button>
+          <button class="auth-tab" type="button" data-mode="signup" role="tab" aria-selected="false">Open account</button>
+        </div>
+
+        <!-- Sign in pane -->
+        <div class="auth-pane active" id="pane-signin">
+          <h2>Reseller sign in</h2>
+          <p class="pane-sub">Enter your partner credentials to open your reseller panel.</p>
+
+          <div class="form-error" id="signin-err" role="alert"></div>
+
+          <form id="signin-form" novalidate>
+            <div class="field">
+              <label for="si-email">Partner email or username</label>
+              <input id="si-email" type="text" placeholder="partner@yourbrand.com" autocomplete="username" />
+            </div>
+            <div class="field">
+              <label for="si-pass">Password</label>
+              <input id="si-pass" type="password" placeholder="Enter your password" autocomplete="current-password" />
+            </div>
+            <button class="btn-submit" type="submit">Sign in to panel</button>
+          </form>
+
+          <div class="auth-foot-note">
+            <span>New partner?</span>
+            <button type="button" data-switch="signup">Open reseller account</button>
           </div>
-          <div class="field">
-            <label for="ap-contact">Telegram or WhatsApp handle</label>
-            <input id="ap-contact" type="text" required placeholder="@yourhandle" />
+        </div>
+
+        <!-- Open account pane -->
+        <div class="auth-pane" id="pane-signup">
+          <h2>Open reseller account</h2>
+          <p class="pane-sub">Register with your reseller code to activate your partner panel.</p>
+
+          <div class="form-error" id="signup-err" role="alert"></div>
+
+          <form id="signup-form" novalidate>
+            <div class="field">
+              <label for="su-code">Reseller code</label>
+              <input id="su-code" type="text" placeholder="CORD-PARTNER-2026" />
+            </div>
+            <div class="field">
+              <label for="su-brand">Your brand name</label>
+              <input id="su-brand" type="text" placeholder="Your streaming brand" />
+            </div>
+            <div class="field">
+              <label for="su-email">Partner email</label>
+              <input id="su-email" type="email" placeholder="you@yourbrand.com" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="su-pass">Password</label>
+              <input id="su-pass" type="password" placeholder="Create a password" autocomplete="new-password" />
+            </div>
+            <button class="btn-submit" type="submit">Create reseller account</button>
+          </form>
+
+          <div class="auth-foot-note">
+            <span>Already have an account?</span>
+            <button type="button" data-switch="signin">Reseller sign in</button>
           </div>
-          <button class="submit-btn" type="submit">Submit reseller application</button>
-          <div class="notice" id="apply-notice">Application recorded. Your partner credentials and reseller panel link will be sent by email once your code is verified.</div>
-        </form>
-      </section>
-    </div>
-  </main>
+        </div>
+      </div>
+    </main>
+  </div>
 
   <script>
-    function setTab(name) {
-      document.querySelectorAll('.tab-btn').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-tab') === name);
+    (function () {
+      function setMode(mode) {
+        var isSignup = mode === 'signup';
+        document.querySelectorAll('.auth-tab').forEach(function (t) {
+          var active = t.getAttribute('data-mode') === (isSignup ? 'signup' : 'signin');
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.getElementById('pane-signin').classList.toggle('active', !isSignup);
+        document.getElementById('pane-signup').classList.toggle('active', isSignup);
+      }
+
+      if (window.location.hash === '#apply' || window.location.search.indexOf('mode=signup') !== -1) {
+        setMode('signup');
+      }
+
+      document.querySelectorAll('.auth-tab').forEach(function (t) {
+        t.addEventListener('click', function () { setMode(t.getAttribute('data-mode')); });
       });
-      document.querySelectorAll('.panel').forEach(function (p) {
-        p.classList.toggle('active', p.id === 'panel-' + name);
+      document.querySelectorAll('[data-switch]').forEach(function (b) {
+        b.addEventListener('click', function () { setMode(b.getAttribute('data-switch')); });
       });
-    }
-    document.querySelectorAll('.tab-btn').forEach(function (b) {
-      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
-    });
-    if (window.location.hash === '#apply') setTab('apply');
-    document.getElementById('signin-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      window.location.href = 'reseller.html';
-    });
-    document.getElementById('apply-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      document.getElementById('apply-notice').classList.add('show');
-    });
+
+      document.getElementById('signin-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('si-email').value.trim();
+        var pass = document.getElementById('si-pass').value.trim();
+        var err = document.getElementById('signin-err');
+        if (!email || !pass) {
+          err.textContent = 'Enter both your partner email and password to sign in.';
+          err.classList.add('show');
+          return;
+        }
+        err.classList.remove('show');
+        window.location.href = 'reseller.html';
+      });
+
+      document.getElementById('signup-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var code = document.getElementById('su-code').value.trim();
+        var brand = document.getElementById('su-brand').value.trim();
+        var email = document.getElementById('su-email').value.trim();
+        var pass = document.getElementById('su-pass').value.trim();
+        var err = document.getElementById('signup-err');
+        if (!code || !brand || !email || !pass) {
+          err.textContent = 'Complete your reseller code, brand name, email and password to continue.';
+          err.classList.add('show');
+          return;
+        }
+        err.classList.remove('show');
+        window.location.href = 'reseller.html';
+      });
+    })();
   </script>
 </body>
 </html>

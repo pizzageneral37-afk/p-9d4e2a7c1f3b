@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cordless Show | Reseller Streaming Platform</title>
   <link rel="icon" href="assets/icon.png" />
-  <link rel="stylesheet" href="home-v25.css" />
+  <link rel="stylesheet" href="home-v26.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I become a reseller?","acceptedAnswer":{"@type":"Answer","text":"Open a partner account using your reseller code or submit your details on the sign-up page. Once active, you sign straight into your reseller panel."}},{"@type":"Question","name":"How do reseller payments work?","acceptedAnswer":{"@type":"Answer","text":"Reseller packages are funded in Bitcoin (BTC) or Tether (USDT). Days credit directly to your reseller balance after confirmation."}},{"@type":"Question","name":"How do my clients get access?","acceptedAnswer":{"@type":"Answer","text":"Create a line in your panel and email your buyer their M3U entry link, FireStick setup code, install guides and private portal login."}},{"@type":"Question","name":"Which devices are supported?","acceptedAnswer":{"@type":"Answer","text":"Lines run on Fire TV, Android TV, Apple (Apple TV, iPhone and Mac), Windows and Kodi."}},{"@type":"Question","name":"Do my clients ever contact Cordless?","acceptedAnswer":{"@type":"Answer","text":"No. You sell under your own brand, own the buyer relationship and remain their sole point of contact."}},{"@type":"Question","name":"Who sets the retail price?","acceptedAnswer":{"@type":"Answer","text":"You set your own retail packages, collect payment directly from your buyers and keep the margin."}},{"@type":"Question","name":"How do renewals and top-ups work?","acceptedAnswer":{"@type":"Answer","text":"Renew or add days to any client line directly inside your reseller panel whenever a buyer extends."}},{"@type":"Question","name":"What support is included for resellers?","acceptedAnswer":{"@type":"Answer","text":"Partners have access to 24/7 partner support whenever a feed, line or device setup needs help."}}]}</script>
 </head>
 <body>
 
@@ -704,6 +705,86 @@
       </div>
     </section>
 
+    <section class="sec-faq" id="faq">
+      <div class="wrap faq-wrap">
+        <h2 class="faq-heading">Frequently asked questions.</h2>
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q" type="button" aria-expanded="true">
+              <span>How do I become a reseller?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner"><p>Open a partner account using your reseller code or submit your details on the sign-up page. Once active, you sign straight into your reseller panel.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>How do reseller payments work?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner"><p>Reseller packages are funded in Bitcoin (BTC) or Tether (USDT). Days credit directly to your reseller balance after confirmation.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>How do my clients get access?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner"><p>Create a line in your panel and email your buyer their M3U entry link, FireStick setup code, install guides and private portal login.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Which devices are supported?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner"><p>Lines run on Fire TV, Android TV, Apple (Apple TV, iPhone and Mac), Windows and Kodi.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Do my clients ever contact Cordless?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner"><p>No. You sell under your own brand, own the buyer relationship and remain their sole point of contact.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Who sets the retail price?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner"><p>You set your own retail packages, collect payment directly from your buyers and keep the margin.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>How do renewals and top-ups work?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner"><p>Renew or add days to any client line directly inside your reseller panel whenever a buyer extends.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>What support is included for resellers?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner"><p>Partners have access to 24/7 partner support whenever a feed, line or device setup needs help.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="sec-close">
       <div class="wrap close-inner">
         <div class="close-copy">
@@ -855,6 +936,24 @@
         if (!paused) showStep(current + 1);
       }, 5000);
     })();
+  
+    // v26 FAQ Accordion (smooth open/close, one open by default)
+    document.querySelectorAll('.faq-q').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function (el) {
+          el.classList.remove('open');
+          var q = el.querySelector('.faq-q');
+          if (q) q.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
   </script>
 </body>
 </html>
