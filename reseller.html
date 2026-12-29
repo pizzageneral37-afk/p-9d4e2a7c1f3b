@@ -25,7 +25,7 @@
     .app-shell {
       min-height: 100vh;
       display: grid;
-      grid-template-columns: 248px minmax(0, 1fr);
+      grid-template-columns: 252px minmax(0, 1fr);
     }
 
     /* Sidebar */
@@ -45,11 +45,17 @@
       margin-bottom: 16px;
     }
     .side-brand .brand-svg { height: 26px; width: auto; }
-    .side-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .side-bank {
+      background: #121B28;
+      border: 1px solid rgba(25, 230, 193, 0.25);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
     }
+    .side-bank span { display: block; font-size: 11.5px; color: #8E9CB0; margin-bottom: 3px; }
+    .side-bank strong { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; color: #19E6C1; }
+
+    .side-nav { display: flex; flex-direction: column; gap: 6px; }
     .nav-btn {
       appearance: none;
       width: 100%;
@@ -58,7 +64,7 @@
       border-radius: 10px;
       padding: 12px 14px;
       text-align: left;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: inherit;
       font-size: 14.5px;
       font-weight: 600;
       color: #9AA7B8;
@@ -66,13 +72,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: background 0.16s ease, color 0.16s ease;
     }
     .nav-btn:hover { background: rgba(255, 255, 255, 0.04); color: #FFFFFF; }
-    .nav-btn.active {
-      background: rgba(25, 230, 193, 0.13);
-      color: #19E6C1;
-    }
+    .nav-btn.active { background: rgba(25, 230, 193, 0.13); color: #19E6C1; }
     .nav-pill {
       font-size: 11.5px;
       font-weight: 700;
@@ -81,51 +83,14 @@
       background: rgba(255, 255, 255, 0.08);
       color: #D9E2EC;
     }
-    .nav-btn.active .nav-pill {
-      background: rgba(25, 230, 193, 0.22);
-      color: #19E6C1;
-    }
+    .nav-btn.active .nav-pill { background: rgba(25, 230, 193, 0.22); color: #19E6C1; }
 
-    .side-foot {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .partner-badge {
-      background: #121B28;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 12px;
-    }
-    .partner-badge strong {
-      display: block;
-      font-size: 13px;
-      color: #FFFFFF;
-      margin-bottom: 3px;
-    }
-    .partner-badge span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: #19E6C1;
-      font-weight: 600;
-    }
-    .partner-badge span::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #19E6C1;
-    }
-    .signout-link {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #8E9CB0;
-      padding: 6px 8px;
-    }
+    .side-foot { border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .partner-badge { background: #121B28; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px; }
+    .partner-badge strong { display: block; font-size: 13px; color: #FFFFFF; margin-bottom: 3px; }
+    .partner-badge span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #19E6C1; font-weight: 600; }
+    .partner-badge span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #19E6C1; }
+    .signout-link { font-size: 13.5px; font-weight: 600; color: #8E9CB0; padding: 4px 8px; }
     .signout-link:hover { color: #FFFFFF; }
 
     /* Mobile top bar */
@@ -135,41 +100,28 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       padding: 14px 16px;
     }
-    .mob-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .mob-top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .mob-top-row .brand-svg { height: 22px; width: auto; }
-    .mob-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
+    .mob-bank-chip { font-size: 12.5px; font-weight: 700; color: #19E6C1; background: rgba(25, 230, 193, 0.12); padding: 4px 10px; border-radius: 999px; }
+    .mob-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .mob-tab {
       appearance: none;
       background: #0A0E14;
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #9AA7B8;
       border-radius: 8px;
-      padding: 9px 6px;
+      padding: 8px 4px;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
     }
-    .mob-tab.active {
-      background: #19E6C1;
-      border-color: #19E6C1;
-      color: #070B10;
-      font-weight: 700;
-    }
+    .mob-tab.active { background: #19E6C1; border-color: #19E6C1; color: #070B10; font-weight: 700; }
 
-    /* Main Main */
+    /* Main Panel Area */
     .panel-main {
-      padding: 36px 40px 56px;
-      max-width: 1180px;
+      padding: 34px 38px 56px;
+      max-width: 1220px;
       width: 100%;
     }
     .view-pane { display: none; }
@@ -180,104 +132,106 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       flex-wrap: wrap;
     }
     .ws-head h1 {
       font-family: 'Bricolage Grotesque', sans-serif;
       font-weight: 800;
-      font-size: 32px;
+      font-size: 30px;
       letter-spacing: -0.025em;
       color: #FFFFFF;
       margin: 0 0 4px;
     }
-    .ws-head p {
-      font-size: 14.5px;
-      color: #8E9CB0;
-      margin: 0;
-    }
+    .ws-head p { font-size: 14.5px; color: #8E9CB0; margin: 0; }
 
     .btn-primary {
       appearance: none;
       border: 0;
       background: #19E6C1;
       color: #070B10;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: inherit;
       font-weight: 700;
-      font-size: 14.5px;
-      padding: 12px 20px;
+      font-size: 14px;
+      padding: 11px 18px;
       border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn-primary:hover { opacity: 0.92; }
     .btn-outline {
       appearance: none;
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #E5EDF6;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: inherit;
       font-weight: 600;
-      font-size: 13px;
-      padding: 7px 12px;
-      border-radius: 8px;
+      font-size: 12.5px;
+      padding: 6px 10px;
+      border-radius: 7px;
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn-outline:hover { border-color: rgba(255, 255, 255, 0.35); }
     .btn-teal-outline {
       appearance: none;
       background: rgba(25, 230, 193, 0.08);
       border: 1px solid rgba(25, 230, 193, 0.5);
       color: #19E6C1;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: inherit;
       font-weight: 700;
       font-size: 12.5px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 7px;
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn-teal-outline:hover { background: rgba(25, 230, 193, 0.16); }
+    .btn-danger-outline {
+      appearance: none;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
     /* KPI Strip */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
     }
     .kpi-card {
       background: #0E151F;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
-      padding: 20px 22px;
+      padding: 18px 20px;
     }
-    .kpi-card span {
-      display: block;
-      font-size: 13px;
-      color: #8E9CB0;
-      margin-bottom: 6px;
-    }
-    .kpi-card strong {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: 30px;
-      color: #FFFFFF;
-    }
-    .kpi-card strong.warn { color: #FFB020; }
+    .kpi-card span { display: block; font-size: 12.5px; color: #8E9CB0; margin-bottom: 5px; }
+    .kpi-card strong { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; color: #FFFFFF; }
     .kpi-card strong.ok { color: #19E6C1; }
+    .kpi-card strong.warn { color: #FFB020; }
+    .kpi-card strong.bad { color: #FCA5A5; }
 
-    /* Toolbar & Table */
+    /* Filters Card */
     .panel-card {
       background: #0E151F;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       overflow: hidden;
     }
-    .table-bar {
-      padding: 16px 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    .filter-top {
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row-1 {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -286,175 +240,239 @@
     }
     .search-input {
       background: #0A0E14;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 9px;
       padding: 9px 13px;
       color: #FFFFFF;
       font-family: inherit;
-      font-size: 14px;
-      width: 260px;
+      font-size: 13.5px;
+      width: 300px;
       max-width: 100%;
       outline: none;
     }
     .search-input:focus { border-color: #19E6C1; }
-    .filter-pills { display: flex; gap: 6px; }
+
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .f-pill {
       appearance: none;
       background: #0A0E14;
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #9AA7B8;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
       cursor: pointer;
     }
     .f-pill.active { background: rgba(25, 230, 193, 0.14); border-color: rgba(25, 230, 193, 0.45); color: #19E6C1; }
-
-    .lines-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
+    .saved-chip {
+      appearance: none;
+      background: #131D2B;
+      border: 1px dashed rgba(25, 230, 193, 0.4);
+      color: #C8D4E3;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
     }
+    .saved-chip.active { background: #19E6C1; border-style: solid; border-color: #19E6C1; color: #070B10; font-weight: 700; }
+
+    .filter-row-2 {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+    }
+    .f-ctrl label { display: block; font-size: 11px; color: #7D8B9F; margin-bottom: 4px; font-weight: 600; }
+    .f-ctrl select, .f-ctrl input[type="date"] {
+      width: 100%;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 7px 9px;
+      color: #E5EDF6;
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    .lines-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     .lines-table th {
       text-align: left;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: #7D8B9F;
-      padding: 13px 20px;
+      padding: 12px 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
     }
     .lines-table td {
-      padding: 15px 20px;
+      padding: 14px 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       color: #D9E2EC;
       vertical-align: middle;
     }
     .lines-table tr:last-child td { border-bottom: 0; }
-    .line-code { font-weight: 700; color: #FFFFFF; }
-    .st-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .st-pill.ok { background: rgba(25, 230, 193, 0.12); color: #19E6C1; }
-    .st-pill.warn { background: rgba(255, 176, 32, 0.14); color: #FFB020; }
-    .row-actions { display: flex; gap: 8px; align-items: center; }
-
-    /* Crypto View */
-    .crypto-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .coin-card {
-      background: #0E151F;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 22px;
-      cursor: pointer;
+    .line-btn {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
       text-align: left;
+      cursor: pointer;
       color: inherit;
       font-family: inherit;
     }
-    .coin-card.active { border-color: #19E6C1; background: #111B28; }
-    .coin-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .coin-top img { width: 26px; height: 26px; }
-    .coin-top span { font-size: 12.5px; font-weight: 700; color: #19E6C1; }
-    .coin-card strong { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; color: #FFFFFF; margin-bottom: 4px; }
-    .coin-card p { font-size: 13.5px; color: #8E9CB0; margin: 0; }
+    .line-btn strong { display: block; color: #FFFFFF; font-size: 14px; }
+    .line-btn span { display: block; font-size: 12px; color: #8E9CB0; }
+    .line-btn:hover strong { color: #19E6C1; }
 
-    .deposit-box {
+    .st-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .st-pill.ok { background: rgba(25, 230, 193, 0.12); color: #19E6C1; }
+    .st-pill.warn { background: rgba(255, 176, 32, 0.14); color: #FFB020; }
+    .st-pill.bad { background: rgba(239, 68, 68, 0.14); color: #FCA5A5; }
+
+    /* Auto-refill Toggle Switch */
+    .ar-toggle {
+      appearance: none;
+      position: relative;
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: #1B2534;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: background 0.18s ease;
+      vertical-align: middle;
+    }
+    .ar-toggle::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #9AA7B8;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .ar-toggle.on { background: rgba(25, 230, 193, 0.25); border-color: #19E6C1; }
+    .ar-toggle.on::after { transform: translateX(18px); background: #19E6C1; }
+
+    .row-actions { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
+
+    /* Crypto + Volume Tiers (Labels Only, No Invented Prices) */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tier-card {
+      background: #0E151F;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: left;
+      color: inherit;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .tier-card.active { border-color: #19E6C1; background: #111B28; }
+    .tier-badge { display: inline-block; font-size: 11px; font-weight: 700; color: #19E6C1; background: rgba(25, 230, 193, 0.12); padding: 3px 8px; border-radius: 999px; margin-bottom: 10px; }
+    .tier-card strong { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; color: #FFFFFF; margin-bottom: 4px; }
+    .tier-card span { font-size: 12.5px; color: #8E9CB0; line-height: 1.4; display: block; }
+
+    .crypto-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .coin-card { background: #0E151F; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 20px; cursor: pointer; text-align: left; color: inherit; font-family: inherit; }
+    .coin-card.active { border-color: #19E6C1; background: #111B28; }
+    .coin-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .coin-top img { width: 24px; height: 24px; }
+    .coin-top span { font-size: 12px; font-weight: 700; color: #19E6C1; }
+    .coin-card strong { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; color: #FFFFFF; margin-bottom: 3px; }
+    .coin-card p { font-size: 13px; color: #8E9CB0; margin: 0; }
+    .deposit-box { background: #0E151F; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 22px; }
+    .deposit-addr { display: none; margin-top: 16px; background: #0A0E14; border: 1px solid rgba(25, 230, 193, 0.35); border-radius: 12px; padding: 14px 16px; }
+    .deposit-addr.show { display: block; }
+    .addr-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+    .addr-line code { font-size: 13px; color: #19E6C1; word-break: break-all; }
+
+    /* Profile, Auto-Emails & Guides Library */
+    .prof-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 20px;
+    }
+    .prof-card {
       background: #0E151F;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 24px;
     }
-    .deposit-addr {
-      display: none;
-      margin-top: 18px;
-      background: #0A0E14;
-      border: 1px solid rgba(25, 230, 193, 0.35);
-      border-radius: 12px;
-      padding: 16px;
+    .prof-card h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: #FFFFFF;
+      margin: 0 0 16px;
     }
-    .deposit-addr.show { display: block; }
-    .addr-line {
+    .m-field { margin-bottom: 14px; }
+    .m-field label { display: block; font-size: 12.5px; font-weight: 600; color: #C4CFD9; margin-bottom: 6px; }
+    .m-field input, .m-field select, .m-field textarea {
+      width: 100%;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .m-field textarea { min-height: 112px; resize: vertical; line-height: 1.5; }
+    .m-field input:focus, .m-field select:focus, .m-field textarea:focus { border-color: #19E6C1; }
+
+    .guide-check-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .guide-check {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 8px;
-      flex-wrap: wrap;
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
     }
-    .addr-line code {
-      font-size: 13.5px;
-      color: #19E6C1;
-      word-break: break-all;
-    }
+    .guide-check-left { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+    .guide-check-left img { height: 15px; width: auto; }
+    .guide-check input { width: 17px; height: 17px; accent-color: #19E6C1; }
 
-    /* Support View */
-    .chat-box {
-      background: #0E151F;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .chat-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #FFFFFF;
-    }
-    .chat-status::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #FFB020;
-    }
-    .chat-feed {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 300px;
-      overflow-y: auto;
-    }
-    .msg {
-      max-width: 520px;
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 14px;
-      line-height: 1.48;
-    }
+    /* Support Chat */
+    .chat-box { background: #0E151F; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .chat-status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #FFFFFF; }
+    .chat-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #FFB020; }
+    .chat-feed { display: flex; flex-direction: column; gap: 12px; max-height: 300px; overflow-y: auto; }
+    .msg { max-width: 520px; padding: 13px 16px; border-radius: 12px; font-size: 14px; line-height: 1.48; }
     .msg.desk { background: #141E2C; color: #E5EDF6; align-self: flex-start; }
     .msg.you { background: rgba(25, 230, 193, 0.14); border: 1px solid rgba(25, 230, 193, 0.35); color: #FFFFFF; align-self: flex-end; }
     .chat-form { display: flex; gap: 10px; }
-    .chat-form input {
-      flex: 1;
-      background: #0A0E14;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 12px 14px;
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 14.5px;
-      outline: none;
-    }
-    .chat-form input:focus { border-color: #19E6C1; }
+    .chat-form input { flex: 1; background: #0A0E14; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 12px 14px; color: #FFFFFF; font-family: inherit; font-size: 14.5px; outline: none; }
 
-    /* Modal (Add Client + Send Access Email Preview) */
+    /* Modals & Slide-Over Client Details Drawer */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -473,74 +491,95 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65);
     }
+    .modal.sm { max-width: 460px; }
     .modal-head {
-      padding: 20px 24px;
+      padding: 18px 22px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .modal-head h2 {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: 22px;
-      color: #FFFFFF;
-      margin: 0;
-    }
-    .modal-close {
+    .modal-head h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px; color: #FFFFFF; margin: 0; }
+    .modal-close { appearance: none; background: transparent; border: 1px solid rgba(255, 255, 255, 0.15); color: #FFFFFF; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 18px; }
+    .modal-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 22px; padding: 22px; }
+    .modal-body { padding: 22px; }
+
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .day-chip {
       appearance: none;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #FFFFFF;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 18px;
-    }
-    .modal-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: 24px;
-      padding: 24px;
-    }
-    .m-field { margin-bottom: 16px; }
-    .m-field label { display: block; font-size: 13px; font-weight: 600; color: #C4CFD9; margin-bottom: 6px; }
-    .m-field select, .m-field input {
-      width: 100%;
       background: #0A0E14;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 9px;
-      padding: 11px 12px;
-      color: #FFFFFF;
+      color: #E5EDF6;
       font-family: inherit;
-      font-size: 14px;
-      outline: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
     }
-    .email-preview {
-      background: #0A0E14;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
+    .day-chip.active { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.6); color: #FCA5A5; }
+    .math-box { background: #0A0E14; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; color: #9AA7B8; display: flex; flex-direction: column; gap: 6px; }
+    .math-box div { display: flex; justify-content: space-between; }
+    .math-box strong { color: #FFFFFF; }
+
+    .email-preview { background: #0A0E14; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .ep-top { padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .ep-top span { display: block; font-size: 11.5px; color: #8E9CB0; margin-bottom: 3px; }
     .ep-top strong { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; color: #FFFFFF; }
-    .ep-row { background: #121A26; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; padding: 10px 12px; }
-    .ep-row span { display: block; font-size: 11px; color: #8E9CB0; margin-bottom: 3px; }
+    .ep-row { background: #121A26; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; padding: 9px 12px; }
+    .ep-row span { display: block; font-size: 11px; color: #8E9CB0; margin-bottom: 2px; }
     .ep-row strong { font-size: 12.5px; color: #19E6C1; word-break: break-all; }
     .ep-row strong.white { color: #FFFFFF; }
+
+    /* Client Details Slide-Over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(5, 8, 13, 0.72);
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 460px;
+      height: 100%;
+      background: #0E151F;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .drawer-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .dm-box { background: #0A0E14; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 11px 12px; }
+    .dm-box span { display: block; font-size: 11px; color: #8E9CB0; margin-bottom: 3px; }
+    .dm-box strong { font-size: 14px; color: #FFFFFF; }
+    .hist-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .hist-list li {
+      background: #0A0E14;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #C4CFD9;
+    }
+    .hist-list li span { color: #7D8B9F; white-space: nowrap; }
 
     .toast {
       position: fixed;
       right: 24px;
       bottom: 24px;
-      z-index: 90;
+      z-index: 95;
       background: #19E6C1;
       color: #070B10;
       font-weight: 700;
@@ -548,23 +587,27 @@
       padding: 12px 18px;
       border-radius: 10px;
       display: none;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
     }
     .toast.show { display: block; }
 
+    @media (max-width: 1024px) {
+      .filter-row-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .prof-grid { grid-template-columns: minmax(0, 1fr); }
+    }
     @media (max-width: 960px) {
       .app-shell { grid-template-columns: minmax(0, 1fr); }
       .sidebar { display: none; }
       .mob-top { display: block; }
-      .panel-main { padding: 22px 16px 44px; }
-      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      .kpi-card { padding: 14px 12px; }
-      .kpi-card strong { font-size: 22px; }
-      .lines-table th:nth-child(2), .lines-table td:nth-child(2) { display: none; }
-      .lines-table th, .lines-table td { padding: 12px 10px; font-size: 13px; }
-      .row-actions { flex-direction: column; align-items: stretch; gap: 5px; }
+      .panel-main { padding: 20px 14px 44px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .filter-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lines-table th:nth-child(2), .lines-table td:nth-child(2),
+      .lines-table th:nth-child(4), .lines-table td:nth-child(4) { display: none; }
+      .lines-table th, .lines-table td { padding: 11px 10px; font-size: 12.5px; }
+      .row-actions { flex-wrap: wrap; gap: 5px; }
       .crypto-grid { grid-template-columns: minmax(0, 1fr); }
-      .modal-grid { grid-template-columns: minmax(0, 1fr); padding: 18px; max-height: 78vh; overflow-y: auto; }
+      .modal-grid { grid-template-columns: minmax(0, 1fr); max-height: 78vh; overflow-y: auto; }
       .chat-form { flex-direction: column; }
     }
   </style>
@@ -573,11 +616,12 @@
   <div class="mob-top">
     <div class="mob-top-row">
       <a href="index.html" aria-label="Cordless Home"><svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg></a>
-      <a class="signout-link" href="auth.html">Sign out</a>
+      <span class="mob-bank-chip" id="mob-bank">1,420 days</span>
     </div>
     <div class="mob-tabs">
-      <button class="mob-tab active" type="button" data-view="lines">Client lines</button>
+      <button class="mob-tab active" type="button" data-view="lines">Clients</button>
       <button class="mob-tab" type="button" data-view="crypto">Buy days</button>
+      <button class="mob-tab" type="button" data-view="profile">Emails</button>
       <button class="mob-tab" type="button" data-view="support">Support</button>
     </div>
   </div>
@@ -586,95 +630,172 @@
     <aside class="sidebar">
       <div>
         <a class="side-brand" href="index.html" aria-label="Cordless Home"><svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg></a>
+        <div class="side-bank">
+          <span>Reseller days balance</span>
+          <strong id="side-bank">1,420 days</strong>
+        </div>
         <nav class="side-nav" aria-label="Reseller panel navigation">
-          <button class="nav-btn active" type="button" data-view="lines">Client lines <span class="nav-pill" id="nav-count">6</span></button>
+          <button class="nav-btn active" type="button" data-view="lines">Client lines <span class="nav-pill" id="nav-count">7</span></button>
           <button class="nav-btn" type="button" data-view="crypto">Buy days (Crypto)</button>
+          <button class="nav-btn" type="button" data-view="profile">Guides &amp; emails</button>
           <button class="nav-btn" type="button" data-view="support">24/7 Support</button>
         </nav>
       </div>
       <div class="side-foot">
         <div class="partner-badge">
-          <strong>Partner code active</strong>
-          <span>Feeds live</span>
+          <strong id="side-brand-label">Your Brand TV</strong>
+          <span>Partner code active</span>
         </div>
         <a class="signout-link" href="auth.html">Sign out</a>
       </div>
     </aside>
 
     <main class="panel-main">
-      <!-- VIEW 1: CLIENT LINES -->
+      <!-- VIEW 1: CLIENT LINES + FULL FILTERING + REMOVE DAYS + CRM DRAWER -->
       <section class="view-pane active" id="view-lines">
         <div class="ws-head">
           <div>
             <h1>Client lines</h1>
-            <p>Create lines, extend days and email setup credentials.</p>
+            <p>Filter clients, manage auto-refill, add or remove days and send access.</p>
           </div>
           <button class="btn-primary" type="button" id="open-add-modal">Add client</button>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card">
-            <span>Active lines</span>
-            <strong class="ok" id="kpi-active">5</strong>
-          </div>
-          <div class="kpi-card">
-            <span>Expiring soon</span>
-            <strong class="warn" id="kpi-expiring">1</strong>
-          </div>
-          <div class="kpi-card">
-            <span>Partner feeds</span>
-            <strong>Live</strong>
-          </div>
+          <div class="kpi-card"><span>Days balance</span><strong class="ok" id="kpi-bank">1,420</strong></div>
+          <div class="kpi-card"><span>Active lines</span><strong id="kpi-active">5</strong></div>
+          <div class="kpi-card"><span>Expiring soon</span><strong class="warn" id="kpi-expiring">1</strong></div>
+          <div class="kpi-card"><span>Expired</span><strong class="bad" id="kpi-expired">1</strong></div>
         </div>
 
         <div class="panel-card">
-          <div class="table-bar">
-            <input class="search-input" id="line-search" type="search" placeholder="Search line code or device..." />
-            <div class="filter-pills">
-              <button class="f-pill active" type="button" data-filter="all">All</button>
-              <button class="f-pill" type="button" data-filter="active">Active</button>
-              <button class="f-pill" type="button" data-filter="expiring">Expiring</button>
+          <div class="filter-top">
+            <div class="filter-row-1">
+              <input class="search-input" id="f-search" type="search" placeholder="Search line, client name, email or note..." />
+              <div class="pill-group" id="status-pills">
+                <button class="f-pill active" type="button" data-status="all">All</button>
+                <button class="f-pill" type="button" data-status="active">Active</button>
+                <button class="f-pill" type="button" data-status="expiring">Expiring soon</button>
+                <button class="f-pill" type="button" data-status="expired">Expired</button>
+              </div>
+            </div>
+
+            <div class="pill-group">
+              <span style="font-size:11.5px;color:#7D8B9F;font-weight:600;">Quick filters:</span>
+              <button class="saved-chip" type="button" data-saved="renewal">Needs renewal</button>
+              <button class="saved-chip" type="button" data-saved="autorefill">Auto-refill on</button>
+              <button class="saved-chip" type="button" data-saved="firetv">Fire TV clients</button>
+              <button class="btn-outline" type="button" id="btn-clear-filters" style="margin-left:auto;">Clear filters</button>
+            </div>
+
+            <div class="filter-row-2">
+              <div class="f-ctrl">
+                <label for="f-device">Device</label>
+                <select id="f-device">
+                  <option value="all">All devices</option>
+                  <option value="FireStick">FireStick</option>
+                  <option value="Android TV">Android TV</option>
+                  <option value="Apple TV">Apple TV</option>
+                  <option value="Windows">Windows</option>
+                  <option value="Kodi">Kodi</option>
+                </select>
+              </div>
+              <div class="f-ctrl">
+                <label for="f-days">Days left</label>
+                <select id="f-days">
+                  <option value="all">Any range</option>
+                  <option value="0">Expired (0d)</option>
+                  <option value="1-14">1 to 14 days</option>
+                  <option value="15-60">15 to 60 days</option>
+                  <option value="61+">60+ days</option>
+                </select>
+              </div>
+              <div class="f-ctrl">
+                <label for="f-from">Expiry from</label>
+                <input id="f-from" type="date" />
+              </div>
+              <div class="f-ctrl">
+                <label for="f-to">Expiry to</label>
+                <input id="f-to" type="date" />
+              </div>
+              <div class="f-ctrl">
+                <label for="f-ar">Auto-refill</label>
+                <select id="f-ar">
+                  <option value="all">All</option>
+                  <option value="on">On</option>
+                  <option value="off">Off</option>
+                </select>
+              </div>
+              <div class="f-ctrl">
+                <label for="f-sort">Sort by</label>
+                <select id="f-sort">
+                  <option value="days-asc">Days left (low to high)</option>
+                  <option value="days-desc">Days left (high to low)</option>
+                  <option value="exp-asc">Expiry soonest</option>
+                  <option value="created-desc">Newest created</option>
+                </select>
+              </div>
             </div>
           </div>
 
-          <table class="lines-table">
-            <thead>
-              <tr>
-                <th>Line</th>
-                <th>Device</th>
-                <th>Days left</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="lines-tbody"></tbody>
-          </table>
+          <div class="table-wrap">
+            <table class="lines-table">
+              <thead>
+                <tr>
+                  <th>Line &amp; client</th>
+                  <th>Device</th>
+                  <th>Days left</th>
+                  <th>Expiry</th>
+                  <th>Auto-refill</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="lines-tbody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <!-- VIEW 2: CRYPTO TOP-UP -->
+      <!-- VIEW 2: BUY DAYS IN CRYPTO + VOLUME DISCOUNT TIERS (LABELS ONLY) -->
       <section class="view-pane" id="view-crypto">
         <div class="ws-head">
           <div>
             <h1>Buy days in crypto</h1>
-            <p>Fund your reseller package directly in Bitcoin or USDT.</p>
+            <p>Current balance: <strong style="color:#19E6C1;" id="crypto-bank">1,420 days</strong>. Larger packs unlock volume discount tiers.</p>
           </div>
+        </div>
+
+        <div class="tier-grid" id="tier-grid">
+          <button class="tier-card active" type="button" data-tier="Starter package">
+            <span class="tier-badge">Standard tier</span>
+            <strong>Starter pack</strong>
+            <span>Entry reseller day bundle</span>
+          </button>
+          <button class="tier-card" type="button" data-tier="Growth package">
+            <span class="tier-badge">Volume discount</span>
+            <strong>Growth pack</strong>
+            <span>Discounted rate for active sellers</span>
+          </button>
+          <button class="tier-card" type="button" data-tier="Agency package">
+            <span class="tier-badge">Higher discount</span>
+            <strong>Agency pack</strong>
+            <span>Bulk days for scaling resellers</span>
+          </button>
+          <button class="tier-card" type="button" data-tier="Enterprise package">
+            <span class="tier-badge">Best wholesale tier</span>
+            <strong>Enterprise pack</strong>
+            <span>Highest volume partner discount</span>
+          </button>
         </div>
 
         <div class="crypto-grid">
           <button class="coin-card active" type="button" data-coin="btc">
-            <div class="coin-top">
-              <img class="mono-inv" src="assets/logos/bitcoin.svg" alt="Bitcoin" />
-              <span>Selected</span>
-            </div>
+            <div class="coin-top"><img class="mono-inv" src="assets/logos/bitcoin.svg" alt="Bitcoin" /><span>Selected</span></div>
             <strong>Bitcoin (BTC)</strong>
             <p>Direct on-chain wallet settlement.</p>
           </button>
           <button class="coin-card" type="button" data-coin="usdt">
-            <div class="coin-top">
-              <img class="mono-inv" src="assets/logos/tether.svg" alt="USDT" />
-              <span>Available</span>
-            </div>
+            <div class="coin-top"><img class="mono-inv" src="assets/logos/tether.svg" alt="USDT" /><span>Available</span></div>
             <strong>Tether (USDT)</strong>
             <p>Fast TRC20 or ERC20 stablecoin top-up.</p>
           </button>
@@ -683,7 +804,7 @@
         <div class="deposit-box">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
             <div>
-              <strong style="display:block;font-size:17px;margin-bottom:4px;">Generate partner deposit address</strong>
+              <strong style="display:block;font-size:17px;margin-bottom:4px;" id="tier-sel-label">Generate deposit address for Starter package</strong>
               <span style="font-size:14px;color:#8E9CB0;">Days credit directly to your reseller balance after confirmation.</span>
             </div>
             <button class="btn-primary" type="button" id="gen-addr-btn">Generate address</button>
@@ -699,7 +820,77 @@
         </div>
       </section>
 
-      <!-- VIEW 3: 24/7 SUPPORT -->
+      <!-- VIEW 3: RESELLER PROFILE, AUTOMATIC ACCESS EMAIL TEMPLATE & GUIDES LIBRARY -->
+      <section class="view-pane" id="view-profile">
+        <div class="ws-head">
+          <div>
+            <h1>Guides &amp; automatic emails</h1>
+            <p>Customize the access email sent under your brand and choose which device guides attach.</p>
+          </div>
+        </div>
+
+        <div class="prof-grid">
+          <div class="prof-card">
+            <h2>Automatic access email template</h2>
+            <form id="tpl-form">
+              <div class="m-field">
+                <label for="prof-brand">Your brand name (shown to buyers)</label>
+                <input id="prof-brand" type="text" value="Your Brand TV" />
+              </div>
+              <div class="m-field">
+                <label for="tpl-subject">Email subject</label>
+                <input id="tpl-subject" type="text" value="Your streaming access is ready" />
+              </div>
+              <div class="m-field">
+                <label for="tpl-body">Email body</label>
+                <textarea id="tpl-body">Hi {{client_name}},
+
+Your streaming line is active for {{days}} days.
+Entry link: {{m3u_link}}
+FireStick Downloader code: 482190
+Private portal login: {{portal_user}} / {{portal_pass}}
+
+Setup guides are attached below.</textarea>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+                <span style="font-size:13.5px;color:#D9E2EC;font-weight:600;">Auto-send email when adding a client</span>
+                <button class="ar-toggle on" type="button" id="tpl-autosend" aria-pressed="true"></button>
+              </div>
+              <button class="btn-primary" type="submit">Save email settings</button>
+            </form>
+          </div>
+
+          <div class="prof-card">
+            <h2>Setup guides library</h2>
+            <p style="font-size:13.5px;color:#8E9CB0;margin:-8px 0 16px;">Selected guides are automatically attached to client access emails.</p>
+            <div class="guide-check-list" id="guide-lib">
+              <label class="guide-check">
+                <span class="guide-check-left"><img src="assets/logos/firetv.png" alt="Fire TV" /> Fire TV Downloader guide</span>
+                <input type="checkbox" value="Fire TV" checked />
+              </label>
+              <label class="guide-check">
+                <span class="guide-check-left"><img class="mono-inv" src="assets/logos/androidtv.svg" alt="Android TV" /> Android TV M3U guide</span>
+                <input type="checkbox" value="Android TV" checked />
+              </label>
+              <label class="guide-check">
+                <span class="guide-check-left"><img class="mono-inv" src="assets/logos/apple.svg" alt="Apple" /> Apple TV, iPhone &amp; Mac guide</span>
+                <input type="checkbox" value="Apple" checked />
+              </label>
+              <label class="guide-check">
+                <span class="guide-check-left"><img src="assets/logos/windows.svg" alt="Windows" /> Windows desktop guide</span>
+                <input type="checkbox" value="Windows" />
+              </label>
+              <label class="guide-check">
+                <span class="guide-check-left"><img class="mono-inv" src="assets/logos/kodi.svg" alt="Kodi" /> Kodi PVR playlist guide</span>
+                <input type="checkbox" value="Kodi" />
+              </label>
+            </div>
+            <button class="btn-teal-outline" type="button" id="save-guides-btn" style="width:100%;padding:10px;">Save guide attachments</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: 24/7 PARTNER SUPPORT -->
       <section class="view-pane" id="view-support">
         <div class="ws-head">
           <div>
@@ -707,7 +898,6 @@
             <p>Reach the partner desk whenever a feed, line or device setup needs help.</p>
           </div>
         </div>
-
         <div class="chat-box">
           <div class="chat-status">Partner desk online 24/7</div>
           <div class="chat-feed" id="chat-feed">
@@ -715,7 +905,7 @@
             <div class="msg desk">Line #4821 FireStick setup verified and active.</div>
           </div>
           <form class="chat-form" id="chat-form">
-            <input id="chat-input" type="text" placeholder="Message partner desk (e.g. Check EPG on line #4822)..." />
+            <input id="chat-input" type="text" placeholder="Message partner desk..." />
             <button class="btn-primary" type="submit">Send message</button>
           </form>
         </div>
@@ -723,21 +913,29 @@
     </main>
   </div>
 
-  <!-- ADD CLIENT + SEND ACCESS EMAIL PREVIEW MODAL -->
+  <!-- MODAL 1: ADD CLIENT + SEND ACCESS EMAIL PREVIEW -->
   <div class="modal-backdrop" id="add-modal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-head">
         <h2 id="modal-title">Add client line</h2>
-        <button class="modal-close" type="button" id="close-add-modal" aria-label="Close modal">&times;</button>
+        <button class="modal-close" type="button" data-close="add-modal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-grid">
         <form id="add-client-form">
           <div class="m-field">
+            <label for="ac-name">Client name</label>
+            <input id="ac-name" type="text" placeholder="Alex Rivera" value="Alex Rivera" />
+          </div>
+          <div class="m-field">
+            <label for="ac-email">Buyer email</label>
+            <input id="ac-email" type="email" placeholder="buyer@email.com" value="alex@domain.com" />
+          </div>
+          <div class="m-field">
             <label for="ac-device">Client device</label>
             <select id="ac-device">
-              <option value="FireStick">Fire TV / FireStick</option>
+              <option value="FireStick">FireStick</option>
               <option value="Android TV">Android TV</option>
-              <option value="Apple TV">Apple (Apple TV / iOS / Mac)</option>
+              <option value="Apple TV">Apple TV</option>
               <option value="Windows">Windows</option>
               <option value="Kodi">Kodi</option>
             </select>
@@ -751,35 +949,85 @@
               <option value="365">365 days</option>
             </select>
           </div>
-          <div class="m-field">
-            <label for="ac-email">Buyer email</label>
-            <input id="ac-email" type="email" placeholder="buyer@email.com" value="client@domain.com" />
-          </div>
           <button class="btn-primary" type="submit" style="width:100%;">Create line and send access</button>
         </form>
 
         <div class="email-preview">
           <div class="ep-top">
-            <span>Buyer email preview (sent under your brand)</span>
-            <strong>Your streaming access is ready</strong>
+            <span id="ep-sender">From Your Brand TV</span>
+            <strong id="ep-subj">Your streaming access is ready</strong>
           </div>
-          <div class="ep-row">
-            <span>M3U entry link</span>
-            <strong id="ep-m3u">https://stream.../line-4827.m3u</strong>
-          </div>
-          <div class="ep-row">
-            <span>FireStick Downloader code &amp; guide</span>
-            <strong class="white" id="ep-guide">Code 482190 (FireStick install guide attached)</strong>
-          </div>
-          <div class="ep-row">
-            <span>Private client portal login</span>
-            <strong class="white" id="ep-login">User: line4827 &nbsp;|&nbsp; Pass: 84K2-91M4</strong>
-          </div>
-          <div class="ep-row">
-            <span>Assigned duration</span>
-            <strong class="white" id="ep-days">30 days active</strong>
-          </div>
+          <div class="ep-row"><span>M3U entry link</span><strong id="ep-m3u">https://stream.../line-4828.m3u</strong></div>
+          <div class="ep-row"><span>FireStick Downloader code</span><strong class="white">482190</strong></div>
+          <div class="ep-row"><span>Private client portal login</span><strong class="white" id="ep-login">User: line4828 | Pass: 84K2-91M4</strong></div>
+          <div class="ep-row"><span>Attached guides</span><strong class="white" id="ep-guides">Fire TV, Android TV, Apple</strong></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: REMOVE / DEDUCT DAYS -->
+  <div class="modal-backdrop" id="deduct-modal" aria-hidden="true">
+    <div class="modal sm" role="dialog" aria-modal="true" aria-labelledby="deduct-title">
+      <div class="modal-head">
+        <h2 id="deduct-title">Remove days</h2>
+        <button class="modal-close" type="button" data-close="deduct-modal" aria-label="Close">&times;</button>
+      </div>
+      <form class="modal-body" id="deduct-form">
+        <p style="font-size:13.5px;color:#9AA7B8;margin:0 0 14px;">Deduct unused days from <strong style="color:#FFFFFF;" id="ded-line-label">line #4821</strong> and return them to your days balance.</p>
+        <div class="chip-row" id="ded-chips">
+          <button class="day-chip active" type="button" data-d="7">7 days</button>
+          <button class="day-chip" type="button" data-d="14">14 days</button>
+          <button class="day-chip" type="button" data-d="30">30 days</button>
+          <button class="day-chip" type="button" data-d="60">60 days</button>
+        </div>
+        <div class="m-field">
+          <label for="ded-amount">Custom days to remove</label>
+          <input id="ded-amount" type="number" min="1" value="7" />
+        </div>
+        <div class="m-field">
+          <label for="ded-note">Reason note (optional)</label>
+          <input id="ded-note" type="text" placeholder="Plan change or adjustment" />
+        </div>
+        <div class="math-box">
+          <div><span>Client days after deduction</span><strong id="ded-after-client">5 days</strong></div>
+          <div><span>Your days balance after return</span><strong id="ded-after-bank">1,427 days</strong></div>
+        </div>
+        <button class="btn-danger-outline" type="submit" style="width:100%;padding:12px;font-size:14px;">Confirm remove days</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER: CLIENT DETAILS (LIGHT CRM + HISTORY) -->
+  <div class="drawer-backdrop" id="crm-drawer" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="crm-title">
+      <div class="modal-head">
+        <h2 id="crm-title">line #4821</h2>
+        <button class="modal-close" type="button" id="close-crm" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="drawer-meta-grid">
+          <div class="dm-box"><span>Device</span><strong id="crm-device">FireStick</strong></div>
+          <div class="dm-box"><span>Days left</span><strong id="crm-days" style="color:#19E6C1;">12 days</strong></div>
+          <div class="dm-box"><span>Created</span><strong id="crm-created">2026-10-14</strong></div>
+          <div class="dm-box"><span>Expiry date</span><strong id="crm-expiry">2027-01-10</strong></div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;background:#0A0E14;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px 14px;margin-bottom:18px;">
+          <span style="font-size:13.5px;font-weight:600;">Auto-refill when low</span>
+          <button class="ar-toggle" type="button" id="crm-ar-toggle"></button>
+        </div>
+
+        <form id="crm-form">
+          <div class="m-field"><label for="crm-name">Client name</label><input id="crm-name" type="text" /></div>
+          <div class="m-field"><label for="crm-email">Email</label><input id="crm-email" type="email" /></div>
+          <div class="m-field"><label for="crm-phone">Phone</label><input id="crm-phone" type="text" /></div>
+          <div class="m-field"><label for="crm-notes">Notes</label><textarea id="crm-notes" style="min-height:76px;"></textarea></div>
+          <button class="btn-primary" type="submit" style="width:100%;margin-bottom:22px;">Save client details</button>
+        </form>
+
+        <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;margin:0 0 10px;">Line history</h3>
+        <ul class="hist-list" id="crm-history"></ul>
       </div>
     </div>
   </div>
@@ -788,81 +1036,169 @@
 
   <script>
     (function () {
+      var daysBank = 1420;
+      var nextNum = 4828;
+      var todayStr = '2026-12-29';
+
+      function addDaysStr(days) {
+        var d = new Date('2026-12-29T00:00:00Z');
+        d.setUTCDate(d.getUTCDate() + days);
+        return d.toISOString().slice(0, 10);
+      }
+
       var lines = [
-        { code: 'line #4821', device: 'FireStick', days: 12 },
-        { code: 'line #4822', device: 'Android TV', days: 84 },
-        { code: 'line #4823', device: 'Apple TV', days: 165 },
-        { code: 'line #4824', device: 'Kodi', days: 31 },
-        { code: 'line #4825', device: 'Windows', days: 58 },
-        { code: 'line #4826', device: 'FireStick', days: 112 }
+        { code: 'line #4821', name: 'Samir Patel', email: 'samir@example.com', phone: '+1 305-555-0142', notes: 'Living room FireStick, prefers sports', device: 'FireStick', days: 12, created: '2026-10-14', autoRefill: true, history: [{ text: 'Access email sent', at: 'Dec 28' }, { text: 'Added 30 days', at: 'Dec 11' }, { text: 'Line created', at: 'Oct 14' }] },
+        { code: 'line #4822', name: 'Hannah Brooks', email: 'hannah@example.com', phone: '+44 20 7946 0188', notes: 'Annual family renewal', device: 'Android TV', days: 84, created: '2026-09-02', autoRefill: true, history: [{ text: 'Added 90 days', at: 'Dec 20' }, { text: 'Line created', at: 'Sep 02' }] },
+        { code: 'line #4823', name: 'David Kim', email: 'david.k@example.com', phone: '+1 415-555-0194', notes: 'Apple TV 4K', device: 'Apple TV', days: 165, created: '2026-08-19', autoRefill: false, history: [{ text: 'Added 180 days', at: 'Dec 14' }] },
+        { code: 'line #4824', name: 'Nadia Benali', email: 'nadia@example.com', phone: '+33 1 42 68 53 00', notes: 'Kodi setup verified', device: 'Kodi', days: 31, created: '2026-11-28', autoRefill: false, history: [{ text: 'Line created', at: 'Nov 28' }] },
+        { code: 'line #4825', name: 'Tom Carter', email: 'tom.c@example.com', phone: '+1 646-555-0177', notes: 'Desktop VLC user', device: 'Windows', days: 58, created: '2026-11-01', autoRefill: true, history: [{ text: 'Access email sent', at: 'Nov 01' }] },
+        { code: 'line #4826', name: 'Lina Morales', email: 'lina@example.com', phone: '+1 786-555-0123', notes: 'Two TVs at home', device: 'FireStick', days: 112, created: '2026-10-05', autoRefill: true, history: [{ text: 'Added 90 days', at: 'Dec 01' }] },
+        { code: 'line #4827', name: 'Owen Hughes', email: 'owen@example.com', phone: '+44 161 496 0110', notes: 'Waiting on buyer renewal', device: 'FireStick', days: 0, created: '2026-09-18', autoRefill: false, history: [{ text: 'Line expired', at: 'Dec 27' }] }
       ];
-      var nextNum = 4827;
-      var activeFilter = 'all';
+
+      var statusFilter = 'all';
+      var savedFilter = null;
+      var deductTarget = null;
+      var crmTarget = null;
 
       function showToast(msg) {
         var t = document.getElementById('toast');
         t.textContent = msg;
         t.classList.add('show');
-        clearTimeout(t._timer);
-        t._timer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+        clearTimeout(t._t);
+        t._t = setTimeout(function () { t.classList.remove('show'); }, 2500);
+      }
+
+      function syncBank() {
+        var fmt = daysBank.toLocaleString();
+        document.getElementById('side-bank').textContent = fmt + ' days';
+        document.getElementById('mob-bank').textContent = fmt + ' days';
+        document.getElementById('kpi-bank').textContent = fmt;
+        document.getElementById('crypto-bank').textContent = fmt + ' days';
+      }
+
+      function getSelectedGuides() {
+        return Array.from(document.querySelectorAll('#guide-lib input:checked')).map(function (i) { return i.value; }).join(', ') || 'None';
       }
 
       function renderLines() {
-        var q = (document.getElementById('line-search').value || '').toLowerCase();
-        var tbody = document.getElementById('lines-tbody');
-        var activeCount = 0;
-        var expCount = 0;
-        lines.forEach(function (l) { if (l.days <= 14) expCount++; else activeCount++; });
-        document.getElementById('kpi-active').textContent = String(activeCount);
-        document.getElementById('kpi-expiring').textContent = String(expCount);
+        syncBank();
+        var q = (document.getElementById('f-search').value || '').toLowerCase().trim();
+        var dev = document.getElementById('f-device').value;
+        var daysR = document.getElementById('f-days').value;
+        var fromD = document.getElementById('f-from').value;
+        var toD = document.getElementById('f-to').value;
+        var arF = document.getElementById('f-ar').value;
+        var sort = document.getElementById('f-sort').value;
+
+        var activeC = 0, expC = 0, deadC = 0;
+        lines.forEach(function (l) {
+          if (l.days <= 0) deadC++;
+          else if (l.days <= 14) expC++;
+          else activeC++;
+        });
+        document.getElementById('kpi-active').textContent = String(activeC);
+        document.getElementById('kpi-expiring').textContent = String(expC);
+        document.getElementById('kpi-expired').textContent = String(deadC);
         document.getElementById('nav-count').textContent = String(lines.length);
 
-        var filtered = lines.filter(function (l) {
-          var isExp = l.days <= 14;
-          if (activeFilter === 'active' && isExp) return false;
-          if (activeFilter === 'expiring' && !isExp) return false;
-          if (q && l.code.toLowerCase().indexOf(q) === -1 && l.device.toLowerCase().indexOf(q) === -1) return false;
+        var out = lines.filter(function (l) {
+          var expDate = addDaysStr(l.days);
+          if (statusFilter === 'active' && l.days <= 14) return false;
+          if (statusFilter === 'expiring' && !(l.days > 0 && l.days <= 14)) return false;
+          if (statusFilter === 'expired' && l.days > 0) return false;
+          if (savedFilter === 'renewal' && l.days > 14) return false;
+          if (savedFilter === 'autorefill' && !l.autoRefill) return false;
+          if (savedFilter === 'firetv' && l.device !== 'FireStick') return false;
+          if (dev !== 'all' && l.device !== dev) return false;
+          if (daysR === '0' && l.days !== 0) return false;
+          if (daysR === '1-14' && !(l.days >= 1 && l.days <= 14)) return false;
+          if (daysR === '15-60' && !(l.days >= 15 && l.days <= 60)) return false;
+          if (daysR === '61+' && l.days < 61) return false;
+          if (fromD && expDate < fromD) return false;
+          if (toD && expDate > toD) return false;
+          if (arF === 'on' && !l.autoRefill) return false;
+          if (arF === 'off' && l.autoRefill) return false;
+          if (q) {
+            var hay = (l.code + ' ' + l.name + ' ' + l.email + ' ' + l.notes + ' ' + l.device).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
           return true;
         });
 
-        tbody.innerHTML = filtered.map(function (l) {
-          var isExp = l.days <= 14;
+        out.sort(function (a, b) {
+          if (sort === 'days-asc') return a.days - b.days;
+          if (sort === 'days-desc') return b.days - a.days;
+          if (sort === 'exp-asc') return addDaysStr(a.days).localeCompare(addDaysStr(b.days));
+          if (sort === 'created-desc') return b.created.localeCompare(a.created);
+          return 0;
+        });
+
+        var tbody = document.getElementById('lines-tbody');
+        if (!out.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:28px;color:#8E9CB0;">No client lines match the active filters.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = out.map(function (l) {
+          var stCls = l.days <= 0 ? 'bad' : (l.days <= 14 ? 'warn' : 'ok');
+          var stTxt = l.days <= 0 ? 'Expired' : (l.days <= 14 ? 'Expiring' : 'Active');
+          var expDate = addDaysStr(l.days);
           return '<tr>' +
-            '<td class="line-code">' + l.code + '</td>' +
+            '<td><button class="line-btn" type="button" data-crm="' + l.code + '"><strong>' + l.code + '</strong><span>' + l.name + '</span></button></td>' +
             '<td>' + l.device + '</td>' +
-            '<td>' + l.days + ' days</td>' +
-            '<td><span class="st-pill ' + (isExp ? 'warn' : 'ok') + '">' + (isExp ? 'Expiring' : 'Active') + '</span></td>' +
+            '<td><span class="st-pill ' + stCls + '">' + l.days + 'd ' + stTxt + '</span></td>' +
+            '<td>' + expDate + '</td>' +
+            '<td><button class="ar-toggle ' + (l.autoRefill ? 'on' : '') + '" type="button" data-ar="' + l.code + '" aria-label="Toggle auto-refill for ' + l.code + '"></button></td>' +
             '<td><div class="row-actions">' +
-              '<button class="btn-teal-outline" type="button" data-topup="' + l.code + '">+30d</button>' +
-              '<button class="btn-outline" type="button" data-send="' + l.code + '">Send access</button>' +
+              '<button class="btn-teal-outline" type="button" data-add="' + l.code + '">+30d</button>' +
+              '<button class="btn-danger-outline" type="button" data-ded="' + l.code + '">- Days</button>' +
+              '<button class="btn-outline" type="button" data-send="' + l.code + '">Send</button>' +
             '</div></td>' +
           '</tr>';
         }).join('');
 
-        tbody.querySelectorAll('[data-topup]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var code = btn.getAttribute('data-topup');
-            var item = lines.find(function (x) { return x.code === code; });
+        tbody.querySelectorAll('[data-crm]').forEach(function (b) {
+          b.addEventListener('click', function () { openCrm(b.getAttribute('data-crm')); });
+        });
+        tbody.querySelectorAll('[data-ar]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var item = lines.find(function (x) { return x.code === b.getAttribute('data-ar'); });
             if (item) {
-              item.days += 30;
+              item.autoRefill = !item.autoRefill;
+              item.history.unshift({ text: 'Auto-refill turned ' + (item.autoRefill ? 'on' : 'off'), at: 'Today' });
               renderLines();
-              showToast('Added 30 days to ' + code);
+              showToast(item.code + ' auto-refill ' + (item.autoRefill ? 'enabled' : 'disabled'));
             }
           });
         });
-
-        tbody.querySelectorAll('[data-send]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var code = btn.getAttribute('data-send');
-            var item = lines.find(function (x) { return x.code === code; });
+        tbody.querySelectorAll('[data-add]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var item = lines.find(function (x) { return x.code === b.getAttribute('data-add'); });
+            if (item && daysBank >= 30) {
+              item.days += 30;
+              daysBank -= 30;
+              item.history.unshift({ text: 'Added 30 days', at: 'Today' });
+              renderLines();
+              showToast('Added 30 days to ' + item.code);
+            }
+          });
+        });
+        tbody.querySelectorAll('[data-ded]').forEach(function (b) {
+          b.addEventListener('click', function () { openDeduct(b.getAttribute('data-ded')); });
+        });
+        tbody.querySelectorAll('[data-send]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var item = lines.find(function (x) { return x.code === b.getAttribute('data-send'); });
             if (item) {
-              updatePreview(item.code.replace('line #', ''), item.device, item.days);
-              openModal();
+              updateEmailPreview(item.code.replace('line #', ''), item.device);
+              document.getElementById('add-modal').classList.add('open');
             }
           });
         });
       }
 
+      // Navigation
       function switchView(v) {
         document.querySelectorAll('.view-pane').forEach(function (p) { p.classList.toggle('active', p.id === 'view-' + v); });
         document.querySelectorAll('.nav-btn, .mob-tab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-view') === v); });
@@ -871,91 +1207,223 @@
         b.addEventListener('click', function () { switchView(b.getAttribute('data-view')); });
       });
 
-      document.getElementById('line-search').addEventListener('input', renderLines);
-      document.querySelectorAll('.f-pill').forEach(function (p) {
+      // Filter listeners
+      ['f-search', 'f-device', 'f-days', 'f-from', 'f-to', 'f-ar', 'f-sort'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', renderLines);
+        document.getElementById(id).addEventListener('change', renderLines);
+      });
+      document.querySelectorAll('#status-pills .f-pill').forEach(function (p) {
         p.addEventListener('click', function () {
-          activeFilter = p.getAttribute('data-filter');
-          document.querySelectorAll('.f-pill').forEach(function (x) { x.classList.toggle('active', x === p); });
+          statusFilter = p.getAttribute('data-status');
+          document.querySelectorAll('#status-pills .f-pill').forEach(function (x) { x.classList.toggle('active', x === p); });
           renderLines();
         });
       });
+      document.querySelectorAll('.saved-chip').forEach(function (c) {
+        c.addEventListener('click', function () {
+          var key = c.getAttribute('data-saved');
+          savedFilter = savedFilter === key ? null : key;
+          document.querySelectorAll('.saved-chip').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-saved') === savedFilter); });
+          renderLines();
+        });
+      });
+      document.getElementById('btn-clear-filters').addEventListener('click', function () {
+        document.getElementById('f-search').value = '';
+        document.getElementById('f-device').value = 'all';
+        document.getElementById('f-days').value = 'all';
+        document.getElementById('f-from').value = '';
+        document.getElementById('f-to').value = '';
+        document.getElementById('f-ar').value = 'all';
+        document.getElementById('f-sort').value = 'days-asc';
+        statusFilter = 'all';
+        savedFilter = null;
+        document.querySelectorAll('#status-pills .f-pill').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-status') === 'all'); });
+        document.querySelectorAll('.saved-chip').forEach(function (x) { x.classList.remove('active'); });
+        renderLines();
+      });
 
-      // Modal
-      var modal = document.getElementById('add-modal');
-      function updatePreview(num, dev, days) {
+      // Close modals
+      document.querySelectorAll('[data-close]').forEach(function (b) {
+        b.addEventListener('click', function () { document.getElementById(b.getAttribute('data-close')).classList.remove('open'); });
+      });
+
+      // Add client modal + preview
+      function updateEmailPreview(num, dev) {
+        document.getElementById('ep-sender').textContent = 'From ' + (document.getElementById('prof-brand').value || 'Your Brand TV');
+        document.getElementById('ep-subj').textContent = document.getElementById('tpl-subject').value || 'Your streaming access is ready';
         document.getElementById('ep-m3u').textContent = 'https://stream.../line-' + num + '.m3u';
-        document.getElementById('ep-guide').textContent = 'Code 482190 (' + dev + ' install guide attached)';
-        document.getElementById('ep-login').textContent = 'User: line' + num + '  |  Pass: 84K2-91M4';
-        document.getElementById('ep-days').textContent = days + ' days active';
-      }
-      function openModal() {
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-      }
-      function closeModal() {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
+        document.getElementById('ep-login').textContent = 'User: line' + num + ' | Pass: 84K2-91M4';
+        document.getElementById('ep-guides').textContent = getSelectedGuides();
       }
       document.getElementById('open-add-modal').addEventListener('click', function () {
-        updatePreview(nextNum, document.getElementById('ac-device').value, document.getElementById('ac-days').value);
-        openModal();
-      });
-      document.getElementById('close-add-modal').addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-      document.getElementById('ac-device').addEventListener('change', function () {
-        updatePreview(nextNum, this.value, document.getElementById('ac-days').value);
-      });
-      document.getElementById('ac-days').addEventListener('change', function () {
-        updatePreview(nextNum, document.getElementById('ac-device').value, this.value);
+        updateEmailPreview(nextNum, document.getElementById('ac-device').value);
+        document.getElementById('add-modal').classList.add('open');
       });
       document.getElementById('add-client-form').addEventListener('submit', function (e) {
         e.preventDefault();
-        var dev = document.getElementById('ac-device').value;
         var days = parseInt(document.getElementById('ac-days').value, 10) || 30;
         var code = 'line #' + nextNum++;
-        lines.unshift({ code: code, device: dev, days: days });
+        daysBank = Math.max(0, daysBank - days);
+        lines.unshift({
+          code: code,
+          name: document.getElementById('ac-name').value.trim() || 'New Buyer',
+          email: document.getElementById('ac-email').value.trim() || 'buyer@domain.com',
+          phone: '',
+          notes: '',
+          device: document.getElementById('ac-device').value,
+          days: days,
+          created: todayStr,
+          autoRefill: false,
+          history: [{ text: 'Line created (' + days + ' days) and access email sent', at: 'Today' }]
+        });
+        document.getElementById('add-modal').classList.remove('open');
         renderLines();
-        closeModal();
-        showToast(code + ' created and access email queued');
+        showToast(code + ' created and access email sent');
       });
 
-      // Crypto view
+      // Remove / Deduct Days Modal
+      function syncDeductMath() {
+        if (!deductTarget) return;
+        var amt = Math.min(deductTarget.days, Math.max(0, parseInt(document.getElementById('ded-amount').value, 10) || 0));
+        document.getElementById('ded-after-client').textContent = Math.max(0, deductTarget.days - amt) + ' days';
+        document.getElementById('ded-after-bank').textContent = (daysBank + amt).toLocaleString() + ' days';
+      }
+      function openDeduct(code) {
+        deductTarget = lines.find(function (x) { return x.code === code; });
+        if (!deductTarget) return;
+        document.getElementById('ded-line-label').textContent = deductTarget.code + ' (' + deductTarget.days + ' days left)';
+        var defAmt = Math.min(deductTarget.days, 7) || 0;
+        document.getElementById('ded-amount').value = String(defAmt);
+        document.getElementById('ded-amount').max = String(deductTarget.days);
+        document.getElementById('ded-note').value = '';
+        syncDeductMath();
+        document.getElementById('deduct-modal').classList.add('open');
+      }
+      document.querySelectorAll('#ded-chips .day-chip').forEach(function (c) {
+        c.addEventListener('click', function () {
+          document.querySelectorAll('#ded-chips .day-chip').forEach(function (x) { x.classList.toggle('active', x === c); });
+          var want = parseInt(c.getAttribute('data-d'), 10);
+          document.getElementById('ded-amount').value = String(deductTarget ? Math.min(deductTarget.days, want) : want);
+          syncDeductMath();
+        });
+      });
+      document.getElementById('ded-amount').addEventListener('input', syncDeductMath);
+      document.getElementById('deduct-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!deductTarget) return;
+        var amt = Math.min(deductTarget.days, Math.max(0, parseInt(document.getElementById('ded-amount').value, 10) || 0));
+        if (amt <= 0) { showToast('No days available to remove'); return; }
+        var note = document.getElementById('ded-note').value.trim();
+        deductTarget.days -= amt;
+        daysBank += amt;
+        deductTarget.history.unshift({ text: 'Removed ' + amt + ' days' + (note ? ' (' + note + ')' : ''), at: 'Today' });
+        document.getElementById('deduct-modal').classList.remove('open');
+        renderLines();
+        showToast('Removed ' + amt + ' days from ' + deductTarget.code);
+      });
+
+      // Client Details Slide-Over Drawer (Light CRM)
+      function openCrm(code) {
+        crmTarget = lines.find(function (x) { return x.code === code; });
+        if (!crmTarget) return;
+        document.getElementById('crm-title').textContent = crmTarget.code;
+        document.getElementById('crm-device').textContent = crmTarget.device;
+        document.getElementById('crm-days').textContent = crmTarget.days + ' days';
+        document.getElementById('crm-created').textContent = crmTarget.created;
+        document.getElementById('crm-expiry').textContent = addDaysStr(crmTarget.days);
+        document.getElementById('crm-ar-toggle').classList.toggle('on', crmTarget.autoRefill);
+        document.getElementById('crm-name').value = crmTarget.name;
+        document.getElementById('crm-email').value = crmTarget.email;
+        document.getElementById('crm-phone').value = crmTarget.phone;
+        document.getElementById('crm-notes').value = crmTarget.notes;
+        document.getElementById('crm-history').innerHTML = crmTarget.history.map(function (h) {
+          return '<li>' + h.text + '<span>' + h.at + '</span></li>';
+        }).join('');
+        document.getElementById('crm-drawer').classList.add('open');
+      }
+      document.getElementById('close-crm').addEventListener('click', function () {
+        document.getElementById('crm-drawer').classList.remove('open');
+      });
+      document.getElementById('crm-drawer').addEventListener('click', function (e) {
+        if (e.target === this) this.classList.remove('open');
+      });
+      document.getElementById('crm-ar-toggle').addEventListener('click', function () {
+        if (!crmTarget) return;
+        crmTarget.autoRefill = !crmTarget.autoRefill;
+        this.classList.toggle('on', crmTarget.autoRefill);
+        renderLines();
+      });
+      document.getElementById('crm-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!crmTarget) return;
+        crmTarget.name = document.getElementById('crm-name').value.trim();
+        crmTarget.email = document.getElementById('crm-email').value.trim();
+        crmTarget.phone = document.getElementById('crm-phone').value.trim();
+        crmTarget.notes = document.getElementById('crm-notes').value.trim();
+        crmTarget.history.unshift({ text: 'Client details updated', at: 'Today' });
+        document.getElementById('crm-drawer').classList.remove('open');
+        renderLines();
+        showToast('Saved details for ' + crmTarget.code);
+      });
+
+      // Crypto tiers & deposit address
+      var selTier = 'Starter package';
       var selCoin = 'btc';
+      document.querySelectorAll('.tier-card').forEach(function (t) {
+        t.addEventListener('click', function () {
+          selTier = t.getAttribute('data-tier');
+          document.querySelectorAll('.tier-card').forEach(function (x) { x.classList.toggle('active', x === t); });
+          document.getElementById('tier-sel-label').textContent = 'Generate deposit address for ' + selTier;
+          document.getElementById('deposit-addr').classList.remove('show');
+        });
+      });
       document.querySelectorAll('.coin-card').forEach(function (c) {
         c.addEventListener('click', function () {
           selCoin = c.getAttribute('data-coin');
           document.querySelectorAll('.coin-card').forEach(function (x) {
-            var active = x === c;
-            x.classList.toggle('active', active);
-            x.querySelector('.coin-top span').textContent = active ? 'Selected' : 'Available';
+            var act = x === c;
+            x.classList.toggle('active', act);
+            x.querySelector('.coin-top span').textContent = act ? 'Selected' : 'Available';
           });
           document.getElementById('deposit-addr').classList.remove('show');
         });
       });
       document.getElementById('gen-addr-btn').addEventListener('click', function () {
-        var box = document.getElementById('deposit-addr');
-        document.getElementById('addr-label').textContent = selCoin === 'btc' ? 'Bitcoin (BTC) deposit address' : 'Tether (USDT TRC20) deposit address';
+        document.getElementById('addr-label').textContent = (selCoin === 'btc' ? 'Bitcoin (BTC)' : 'Tether (USDT TRC20)') + ' address for ' + selTier;
         document.getElementById('addr-val').textContent = selCoin === 'btc' ? 'bc1q9x7k4m2p8v5n3w6r0t2y4u8c5f9h2j6k8m3p9q' : 'TY8x4m2p9v5n3w6r0t2y4u8c5f9h2j6k8m';
-        box.classList.add('show');
+        document.getElementById('deposit-addr').classList.add('show');
       });
       document.getElementById('copy-addr-btn').addEventListener('click', function () {
         if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById('addr-val').textContent).catch(function(){});
         showToast('Deposit address copied');
       });
 
+      // Profile, Email Template & Guides Library
+      document.getElementById('tpl-autosend').addEventListener('click', function () {
+        this.classList.toggle('on');
+        this.setAttribute('aria-pressed', this.classList.contains('on') ? 'true' : 'false');
+      });
+      document.getElementById('tpl-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('side-brand-label').textContent = document.getElementById('prof-brand').value.trim() || 'Your Brand TV';
+        showToast('Email template and brand saved');
+      });
+      document.getElementById('save-guides-btn').addEventListener('click', function () {
+        showToast('Attached guides updated: ' + getSelectedGuides());
+      });
+
       // Support chat
       document.getElementById('chat-form').addEventListener('submit', function (e) {
         e.preventDefault();
         var inp = document.getElementById('chat-input');
-        var val = inp.value.trim();
-        if (!val) return;
+        var v = inp.value.trim();
+        if (!v) return;
         var feed = document.getElementById('chat-feed');
         var m = document.createElement('div');
         m.className = 'msg you';
-        m.textContent = val;
+        m.textContent = v;
         feed.appendChild(m);
         inp.value = '';
-        feed.scrollTop = feed.scrollHeight;
       });
 
       renderLines();
