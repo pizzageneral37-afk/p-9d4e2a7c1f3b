@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cordless Show | Reseller Streaming Platform</title>
   <link rel="icon" href="assets/icon.png" />
-  <link rel="stylesheet" href="home-v22.css" />
+  <link rel="stylesheet" href="home-v23.css" />
 </head>
 <body>
 
@@ -165,33 +165,78 @@
       <div class="wrap">
         <div class="stage-intro">
           <h2>How the reseller model works.</h2>
-          <p>One flow from crypto funding to a client watching live TV on their own screen.</p>
+          <p>One ordered flow from crypto funding to a client watching live TV on their own screen.</p>
         </div>
 
-        <div class="stage-mobile-tabs" role="tablist" aria-label="Reseller workflow steps">
-          <button class="stage-mob-tab active" type="button" data-step="0">Buy in crypto</button>
-          <button class="stage-mob-tab" type="button" data-step="1">Add client</button>
-          <button class="stage-mob-tab" type="button" data-step="2">Send access</button>
-          <button class="stage-mob-tab" type="button" data-step="3">Watch and renew</button>
+        <!-- Mobile ordered 4-segment progress track + step copy ABOVE device -->
+        <div class="stage-mob-flow" aria-label="Reseller workflow progress">
+          <div class="flow-track" role="tablist" aria-label="Reseller steps">
+            <button class="flow-seg active" type="button" data-step="0" role="tab" aria-selected="true">
+              <span class="flow-bar"><span class="flow-fill"></span></span>
+              <span class="flow-lbl"><em>1</em> Fund</span>
+            </button>
+            <button class="flow-seg" type="button" data-step="1" role="tab" aria-selected="false">
+              <span class="flow-bar"><span class="flow-fill"></span></span>
+              <span class="flow-lbl"><em>2</em> Add client</span>
+            </button>
+            <button class="flow-seg" type="button" data-step="2" role="tab" aria-selected="false">
+              <span class="flow-bar"><span class="flow-fill"></span></span>
+              <span class="flow-lbl"><em>3</em> Send access</span>
+            </button>
+            <button class="flow-seg" type="button" data-step="3" role="tab" aria-selected="false">
+              <span class="flow-bar"><span class="flow-fill"></span></span>
+              <span class="flow-lbl"><em>4</em> Watch</span>
+            </button>
+          </div>
+
+          <div class="stage-mob-head">
+            <div class="stage-mob-copy" id="stage-mobile-caption">
+              <span class="mob-step-meta">Step 1 of 4</span>
+              <h3>Buy a package in crypto</h3>
+              <p>Open your partner account with a reseller code and fund days in Bitcoin or USDT.</p>
+            </div>
+            <div class="stage-mob-nav" aria-label="Step navigation">
+              <button class="mob-nav-btn" type="button" id="stage-prev" aria-label="Previous step">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="mob-nav-btn" type="button" id="stage-next" aria-label="Next step">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="stage-layout">
-          <div class="step-rail" role="tablist" aria-label="Reseller workflow steps">
-            <button class="step-btn active" type="button" data-step="0">
-              <h3>Buy a package in crypto</h3>
-              <p>Open your partner account with a reseller code and fund days in Bitcoin or USDT.</p>
+          <!-- Desktop ordered vertical timeline with live progress rail -->
+          <div class="step-rail" id="step-rail" role="tablist" aria-label="Reseller workflow steps">
+            <div class="step-rail-track" aria-hidden="true"><div class="step-rail-fill" id="step-rail-fill"></div></div>
+            <button class="step-btn active" type="button" data-step="0" role="tab" aria-selected="true">
+              <span class="step-idx">01</span>
+              <span class="step-body">
+                <h3>Buy a package in crypto</h3>
+                <p>Open your partner account with a reseller code and fund days in Bitcoin or USDT.</p>
+              </span>
             </button>
-            <button class="step-btn" type="button" data-step="1">
-              <h3>Add your client</h3>
-              <p>Create a line in your reseller panel, assign days and track renewals from one screen.</p>
+            <button class="step-btn" type="button" data-step="1" role="tab" aria-selected="false">
+              <span class="step-idx">02</span>
+              <span class="step-body">
+                <h3>Add your client</h3>
+                <p>Create a line in your reseller panel, assign days and track renewals from one screen.</p>
+              </span>
             </button>
-            <button class="step-btn" type="button" data-step="2">
-              <h3>Send their access</h3>
-              <p>Email your buyer their M3U link, FireStick setup code, install guide and private portal login.</p>
+            <button class="step-btn" type="button" data-step="2" role="tab" aria-selected="false">
+              <span class="step-idx">03</span>
+              <span class="step-body">
+                <h3>Send their access</h3>
+                <p>Email your buyer their M3U link, FireStick setup code, install guide and private portal login.</p>
+              </span>
             </button>
-            <button class="step-btn" type="button" data-step="3">
-              <h3>They watch and you renew</h3>
-              <p>Clients watch live TV on any screen while you set the price, renew lines and keep the margin.</p>
+            <button class="step-btn" type="button" data-step="3" role="tab" aria-selected="false">
+              <span class="step-idx">04</span>
+              <span class="step-body">
+                <h3>They watch and you renew</h3>
+                <p>Clients watch live TV on any screen while you set the price, renew lines and keep the margin.</p>
+              </span>
             </button>
           </div>
 
@@ -400,11 +445,6 @@
             </div>
           </div>
         </div>
-
-        <div class="stage-mobile-caption" id="stage-mobile-caption">
-          <h3>Buy a package in crypto</h3>
-          <p>Open your partner account with a reseller code and fund days in Bitcoin or USDT.</p>
-        </div>
       </div>
     </section>
 
@@ -412,72 +452,146 @@
       <div class="wrap">
         <div class="split-editorial-head">
           <h2>You own the business. We run the infrastructure.</h2>
-          <p>A clean split built for white-label resellers. End clients never see or contact Cordless.</p>
+          <p>Built for white-label resellers. End buyers see your name, never Cordless.</p>
         </div>
 
-        <div class="responsibility-grid">
-          <div class="resp-col you">
-            <div class="resp-col-head">
+        <div class="split-panels">
+          <!-- Panel 1: Light "You handle" panel with neutral white-label storefront & price control visual -->
+          <div class="split-panel split-panel-you">
+            <div class="sp-head">
               <h3>You handle</h3>
+              <p>Your storefront, your pricing and your buyers.</p>
             </div>
-            <ul class="resp-list">
+
+            <div class="brand-mock" aria-label="Example white-label reseller storefront and pricing control">
+              <div class="bm-top">
+                <div class="bm-logo">
+                  <span class="bm-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="10" height="10" rx="2.5" fill="#0A0E14"/><rect x="10" y="9" width="10" height="10" rx="2.5" fill="#19E6C1"/></svg>
+                  </span>
+                  <strong>Your Brand</strong>
+                </div>
+                <span class="bm-tag">Your storefront</span>
+              </div>
+
+              <div class="bm-price-card">
+                <div class="bm-price-row">
+                  <div>
+                    <span class="bm-lbl">Your retail plan</span>
+                    <strong>Set your own price</strong>
+                  </div>
+                  <span class="bm-margin-pill">Margin stays yours</span>
+                </div>
+                <div class="bm-slider-wrap" aria-hidden="true">
+                  <div class="bm-slider-track">
+                    <div class="bm-slider-fill"></div>
+                    <div class="bm-slider-thumb"></div>
+                  </div>
+                  <div class="bm-slider-scale">
+                    <span>Wholesale days</span>
+                    <span>Your retail price</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bm-client-row">
+                <span>Client renewal</span>
+                <strong>Direct to your checkout</strong>
+              </div>
+            </div>
+
+            <ul class="sp-list-you">
               <li>
                 <strong>Your brand</strong>
-                <span>Sell under your own name and keep full ownership of every buyer relationship.</span>
+                <span>Sell under your own name and logo.</span>
               </li>
               <li>
                 <strong>Your price</strong>
-                <span>Set your own retail packages, collect directly from buyers and keep your margin.</span>
+                <span>Set your own retail plans and keep the margin.</span>
               </li>
               <li>
                 <strong>Your clients</strong>
-                <span>Add lines, email credentials and install guides, and manage every renewal.</span>
+                <span>Add lines, email access and manage renewals.</span>
               </li>
             </ul>
           </div>
 
-          <div class="resp-col cordless">
-            <div class="resp-col-head">
+          <!-- Panel 2: Dark #0A0E14 "Cordless handles" panel with real visual proof per item -->
+          <div class="split-panel split-panel-cordless">
+            <div class="sp-head">
               <h3>Cordless handles</h3>
+              <p>Everything running quietly behind your brand.</p>
             </div>
-            <ul class="resp-list">
-              <li>
-                <strong>Live feeds and servers</strong>
-                <span>Global sports, international TV, movies and series monitored around the clock.</span>
-              </li>
-              <li>
-                <strong>Apps on every device</strong>
-                <span>Ready for Fire TV, Android TV, Apple, Windows and Kodi out of the box.</span>
-              </li>
-              <li>
-                <strong>The private client portal</strong>
-                <span>A clean buyer login showing only entry link, days left and download guides.</span>
-              </li>
-              <li>
-                <strong>24/7 partner support</strong>
-                <span>Direct engineering backup day and night whenever a feed or setup needs help.</span>
-              </li>
-              <li>
-                <strong>Crypto billing</strong>
-                <span>Straightforward reseller package funding in Bitcoin and USDT.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
 
-        <div class="split-anchor-visual">
-          <img class="anchor-bg" src="assets/posters/sports-basketball.jpg" alt="Live arena sports on Cordless feeds" />
-          <div class="split-anchor-scrim"></div>
-          <div class="split-anchor-content">
-            <svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg>
-            <div class="split-anchor-bottom">
-              <h3>Built to stay invisible behind your brand.</h3>
-              <div class="split-anchor-marks">
-                <img src="assets/logos/firetv.png" alt="Fire TV" />
-                <img class="mono-inv" src="assets/logos/androidtv.svg" alt="Android TV" />
-                <img class="mono-inv" src="assets/logos/apple.svg" alt="Apple" />
-                <img src="assets/logos/windows.svg" alt="Windows" />
-                <img class="mono-inv" src="assets/logos/kodi.svg" alt="Kodi" />
+            <div class="ch-rows">
+              <div class="ch-row">
+                <div class="ch-copy">
+                  <strong>Live feeds and servers</strong>
+                  <span>Global sports, live TV, movies and series.</span>
+                </div>
+                <div class="ch-vis ch-posters">
+                  <div class="ch-poster ch-poster-live">
+                    <img src="assets/posters/sports-football.jpg" alt="Live football feed" />
+                    <span class="ch-live-dot" aria-hidden="true"></span>
+                  </div>
+                  <div class="ch-poster"><img src="assets/posters/sports-basketball.jpg" alt="Live basketball feed" /></div>
+                  <div class="ch-poster"><img src="assets/posters/cinema-epic.jpg" alt="Movies library" /></div>
+                  <div class="ch-poster"><img src="assets/posters/series-thriller.jpg" alt="Series library" /></div>
+                </div>
+              </div>
+
+              <div class="ch-row">
+                <div class="ch-copy">
+                  <strong>Apps on every device</strong>
+                  <span>Ready on Fire TV, Android TV, Apple, Windows and Kodi.</span>
+                </div>
+                <div class="ch-vis ch-devices">
+                  <img src="assets/logos/firetv.png" alt="Fire TV" />
+                  <img class="mono-inv" src="assets/logos/androidtv.svg" alt="Android TV" />
+                  <img class="mono-inv" src="assets/logos/apple.svg" alt="Apple" />
+                  <img src="assets/logos/windows.svg" alt="Windows" />
+                  <img class="mono-inv" src="assets/logos/kodi.svg" alt="Kodi" />
+                </div>
+              </div>
+
+              <div class="ch-row">
+                <div class="ch-copy">
+                  <strong>The private client portal</strong>
+                  <span>Buyers see only their entry link, days left and guides.</span>
+                </div>
+                <div class="ch-vis ch-portal-mini">
+                  <div class="cpm-top">
+                    <span>Client portal</span>
+                    <strong>28 days left</strong>
+                  </div>
+                  <div class="cpm-links">
+                    <span>Entry link</span>
+                    <span>Days left</span>
+                    <span>Guides</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ch-row">
+                <div class="ch-copy">
+                  <strong>24/7 partner support</strong>
+                  <span>Partner help whenever a feed or setup needs it.</span>
+                </div>
+                <div class="ch-vis ch-chat-mini">
+                  <div class="ccm-head"><span class="ccm-dot"></span>Partner desk</div>
+                  <p>Line #4821 setup verified and active.</p>
+                </div>
+              </div>
+
+              <div class="ch-row">
+                <div class="ch-copy">
+                  <strong>Crypto billing</strong>
+                  <span>Reseller package funding in Bitcoin and USDT.</span>
+                </div>
+                <div class="ch-vis ch-crypto-mini">
+                  <span class="ccm-coin"><img class="mono-inv" src="assets/logos/bitcoin.svg" alt="Bitcoin" />BTC</span>
+                  <span class="ccm-coin"><img class="mono-inv" src="assets/logos/tether.svg" alt="USDT" />USDT</span>
+                </div>
               </div>
             </div>
           </div>
@@ -845,7 +959,7 @@
       });
     });
 
-    // v22 Interactive Multi-Device Product Stage (auto-advance every 5s, pauses on tap, mobile swipe support)
+    // v23 Ordered Multi-Device Product Flow (auto-advance every 5s, pauses on tap, prev/next + mobile swipe)
     (function () {
       var steps = [
         { title: 'Buy a package in crypto', desc: 'Open your partner account with a reseller code and fund days in Bitcoin or USDT.' },
@@ -860,17 +974,28 @@
       function showStep(idx) {
         current = (idx + steps.length) % steps.length;
         document.querySelectorAll('.step-btn').forEach(function (b) {
-          b.classList.toggle('active', Number(b.getAttribute('data-step')) === current);
+          var s = Number(b.getAttribute('data-step'));
+          b.classList.toggle('active', s === current);
+          b.classList.toggle('done', s < current);
+          b.setAttribute('aria-selected', s === current ? 'true' : 'false');
         });
-        document.querySelectorAll('.stage-mob-tab').forEach(function (b) {
-          b.classList.toggle('active', Number(b.getAttribute('data-step')) === current);
+        document.querySelectorAll('.flow-seg').forEach(function (b) {
+          var s = Number(b.getAttribute('data-step'));
+          b.classList.toggle('active', s === current);
+          b.classList.toggle('done', s < current);
+          b.classList.toggle('paused', paused && s === current);
+          b.setAttribute('aria-selected', s === current ? 'true' : 'false');
         });
         document.querySelectorAll('.stage-scene').forEach(function (s) {
           s.classList.toggle('active', Number(s.getAttribute('data-scene')) === current);
         });
+        var railFill = document.getElementById('step-rail-fill');
+        if (railFill) {
+          railFill.style.height = (((current + 1) / steps.length) * 100) + '%';
+        }
         var cap = document.getElementById('stage-mobile-caption');
         if (cap) {
-          cap.innerHTML = '<h3>' + steps[current].title + '</h3><p>' + steps[current].desc + '</p>';
+          cap.innerHTML = '<span class="mob-step-meta">Step ' + (current + 1) + ' of ' + steps.length + '</span><h3>' + steps[current].title + '</h3><p>' + steps[current].desc + '</p>';
         }
       }
 
@@ -880,11 +1005,16 @@
         showStep(idx);
       }
 
-      document.querySelectorAll('.step-btn, .stage-mob-tab').forEach(function (btn) {
+      document.querySelectorAll('.step-btn, .flow-seg').forEach(function (btn) {
         btn.addEventListener('click', function () {
           pauseAndShow(Number(btn.getAttribute('data-step')));
         });
       });
+
+      var prevBtn = document.getElementById('stage-prev');
+      var nextBtn = document.getElementById('stage-next');
+      if (prevBtn) prevBtn.addEventListener('click', function () { pauseAndShow(current - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { pauseAndShow(current + 1); });
 
       var vp = document.getElementById('stage-viewport');
       var touchStartX = 0;
@@ -896,11 +1026,11 @@
         }, { passive: true });
       }
 
+      showStep(0);
       timer = setInterval(function () {
         if (!paused) showStep(current + 1);
       }, 5000);
     })();
-
   </script>
 </body>
 </html>
