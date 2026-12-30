@@ -27,7 +27,7 @@
     var d = {
       brand: 'Your Brand TV',
       logo: '',
-      welcome: 'Welcome. Follow the steps below to set up your device.',
+      welcome: 'Welcome. Open the guide for your device to get set up.',
       whatsapp: '', telegram: '', email: '',
       showPrices: false,
       prices: [{days:30,price:13.35},{days:90,price:35},{days:180,price:65}]
