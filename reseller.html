@@ -768,6 +768,307 @@
       .ledger { grid-template-columns: minmax(0, 1fr); }
       .led-cell { border-right: 0; border-bottom: 1px solid #1E2736; }
     }
+    /* V31: Send login to client */
+    #view-access .topbar { padding: 22px 28px; }
+    #view-access .topbar h1, #view-crypto .topbar h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; letter-spacing: -0.6px; }
+    #view-access .sl-helper { margin: 8px 0 0; color: #AAB6C5; font-size: 14px; }
+    #view-access .pane-content { padding: 24px 28px 32px; }
+    #view-access .sl-flow { display: grid; grid-template-columns: minmax(250px, .82fr) minmax(240px, .70fr) minmax(0, 1.55fr); background: #101620; border: 1px solid #263245; border-radius: 10px; overflow: hidden; }
+    #view-access .sl-step { padding: 22px 18px; min-width: 0; border-right: 1px solid #263245; }
+    #view-access .sl-step:last-child { border-right: 0; }
+    #view-access .sl-h, #view-crypto .bd-h { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -.35px; line-height: 1.2; color: #EEF2F7; white-space: nowrap; }
+    #view-access .sl-num, #view-crypto .sl-num { display: inline-flex; flex: 0 0 28px; height: 28px; align-items: center; justify-content: center; border-radius: 6px; background: #EEF2F7; color: #0A0E14; font: 700 14px 'Space Grotesk', sans-serif; letter-spacing: 0; }
+    #view-access .sl-search { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #344155; border-radius: 6px; background: #0A0E14; color: #EEF2F7; font: 14px 'Space Grotesk', sans-serif; margin-bottom: 12px; }
+    #view-access .sl-search::placeholder { color: #91A0B3; }
+    #view-access .sl-list { display: flex; flex-direction: column; gap: 6px; max-height: 740px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #344155 transparent; }
+    #view-access .sl-client { appearance: none; width: 100%; flex-shrink: 0; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px; text-align: left; background: transparent; border: 1px solid transparent; border-bottom-color: #263245; border-radius: 7px; color: #EEF2F7; font-family: inherit; cursor: pointer; }
+    #view-access .sl-client:hover { background: #172130; }
+    #view-access .sl-client.active { background: #15302F; border-color: #19E6C1; }
+    #view-access .sl-radio { flex: 0 0 16px; height: 16px; border: 1.5px solid #718096; border-radius: 50%; }
+    #view-access .sl-client.active .sl-radio { border: 5px solid #19E6C1; background: #0A0E14; }
+    #view-access .sl-client-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    #view-access .sl-client-main strong { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+    #view-access .sl-client-main > span { display: block; margin-top: 3px; font-size: 12px; color: #AAB6C5; }
+    #view-access .sl-days { flex: 0 0 auto; font-size: 12px; font-weight: 600; color: #C5CFDC; font-variant-numeric: tabular-nums; text-align: right; max-width: 58px; line-height: 1.3; }
+    #view-access .sl-days.expiring { color: #FFB020; font-weight: 700; }
+    #view-access .sl-days.expired { color: #FF9B9B; }
+    #view-access .sl-empty { color: #AAB6C5; font-size: 13px; padding: 12px 4px; }
+    #view-access .sl-label { display: block; font-size: 13px; font-weight: 600; color: #C5CFDC; margin-bottom: 10px; }
+    #view-access .sl-formats { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    #view-access .sl-format { appearance: none; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 10px 13px; border: 1px solid #344155; border-radius: 7px; background: #0A0E14; color: #EEF2F7; font: 600 14px 'Space Grotesk', sans-serif; cursor: pointer; }
+    #view-access .sl-format:hover { background: #172130; }
+    #view-access .sl-format.active { background: #15302F; border-color: #19E6C1; }
+    #view-access .sl-format.active svg { color: #19E6C1; }
+    #view-access .sl-format::after { content: ""; margin-left: auto; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #718096; }
+    #view-access .sl-format.active::after { border: 4.5px solid #19E6C1; background: #0A0E14; }
+    #view-access .sl-guide-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 28px; }
+    #view-access .sl-textbtn { appearance: none; border: 0; background: none; padding: 0; margin: 0 0 10px; color: #19E6C1; font: 500 12px 'Space Grotesk', sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    #view-access .sl-guides { border: 1px solid #2B3749; border-radius: 7px; overflow: hidden; background: #0A0E14; }
+    #view-access .sl-guide { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 10px; border-bottom: 1px solid #263245; cursor: pointer; font-size: 13px; font-weight: 500; }
+    #view-access .sl-guide:last-child { border-bottom: 0; }
+    #view-access .sl-guide:has(input:checked) { background: #15302F; }
+    #view-access .sl-guide-logo { display: flex; align-items: center; justify-content: flex-start; flex: 0 0 48px; }
+    #view-access .sl-guide-logo img { display: block; width: 46px; height: 23px; object-fit: contain; object-position: left center; }
+    #view-access .sl-guide-name { flex: 1; min-width: 0; }
+    #view-access .sl-guide input { flex: 0 0 17px; width: 17px; height: 17px; margin: 0; accent-color: #19E6C1; cursor: pointer; }
+    #view-access .sl-preview { display: flex; flex-direction: column; gap: 14px; padding: 22px; background: #0D121A; }
+    #view-access .sl-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; min-height: 28px; }
+    #view-access .sl-preview-head .sl-h { margin: 0; }
+    #access-client-title { font-size: 13px; color: #AAB6C5; overflow-wrap: anywhere; }
+    #view-access .sl-portal { padding: 12px 14px; border: 1px solid #2B3749; border-left: 3px solid #19E6C1; border-radius: 7px; background: #101620; }
+    #view-access .sl-portal-label { font-size: 12.5px; font-weight: 600; color: #C5CFDC; margin-bottom: 5px; }
+    #view-access .sl-portal-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    #view-access .sl-portal code { flex: 1 1 220px; min-width: 0; font: 500 13px/1.45 'Space Grotesk', sans-serif; color: #19E6C1; overflow-wrap: anywhere; }
+    #view-access .sl-portal-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    #view-access .sl-copy { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 5px 11px; border: 1px solid #3A485C; border-radius: 5px; background: #151D2B; color: #EEF2F7; font: 600 12.5px 'Space Grotesk', sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    #view-access .sl-copy:hover { border-color: #19E6C1; color: #19E6C1; }
+    #view-access .sl-stage { flex: 1; padding: 18px; border-radius: 8px; background: #172522; min-width: 0; }
+    #view-access .sl-message { margin-left: auto; width: 96%; padding: 16px 18px; background: #D9F5E9; color: #10221D; border-radius: 14px 14px 3px 14px; font-size: 13.5px; line-height: 1.48; overflow-wrap: anywhere; }
+    #view-access .sl-message p { margin: 0 0 12px; white-space: pre-wrap; }
+    #view-access .sl-message p:last-child { margin-bottom: 0; }
+    #view-access .sl-message .sl-first { font-size: 15px; font-weight: 600; }
+    #view-access .sl-link { color: #075E54; text-decoration: underline; text-underline-offset: 2px; }
+    #view-access .sl-stage[data-format="email"] { background: #1A2230; }
+    #view-access .sl-stage[data-format="email"] .sl-message { width: 100%; margin: 0; background: #FFFFFF; color: #1B2430; border-radius: 0 0 7px 7px; padding: 20px 22px; }
+    #view-access #msg-subj-wrap { background: #F0F2F5; color: #1B2430; border-bottom: 1px solid #D8DEE6; border-radius: 7px 7px 0 0; padding: 16px 22px; }
+    #view-access #msg-subj-wrap[hidden] { display: none; }
+    #view-access .sl-mail-subject { font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 800; line-height: 1.25; margin-bottom: 14px; overflow-wrap: anywhere; }
+    #view-access .sl-mail-from { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+    #view-access .sl-mail-from > div { min-width: 0; overflow-wrap: anywhere; }
+    #view-access .sl-mail-from strong, #view-access .sl-mail-from div > span { display: block; }
+    #view-access .sl-mail-from div > span { color: #4D5968; margin-top: 2px; }
+    #view-access .sl-mail-avatar { flex: 0 0 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #0A0E14; color: #FFFFFF; font-weight: 700; }
+    #view-access .sl-details { border: 1px solid #2B3749; border-radius: 7px; background: #101620; }
+    #view-access .sl-details summary { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; list-style: none; }
+    #view-access .sl-details summary::-webkit-details-marker { display: none; }
+    #view-access .sl-details[open] summary svg { transform: rotate(180deg); }
+    #view-access .sl-field { display: grid; grid-template-columns: minmax(100px, .8fr) minmax(0, 1.4fr) auto; align-items: center; gap: 10px; padding: 9px 14px; border-top: 1px solid #263245; font-size: 12.5px; }
+    #view-access .sl-field > span { color: #AAB6C5; }
+    #view-access .sl-field code { font: 500 13px 'Space Grotesk', sans-serif; color: #EEF2F7; overflow-wrap: anywhere; }
+    #view-access .sl-main-copy, #view-crypto .bd-pay { appearance: none; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; padding: 12px 18px; border: 0; border-radius: 7px; background: #19E6C1; color: #070B10; font: 700 16px 'Space Grotesk', sans-serif; cursor: pointer; }
+    #view-access .sl-main-copy:hover, #view-crypto .bd-pay:hover { background: #45EDCE; }
+    #view-access :focus-visible, #view-crypto :focus-visible { outline: 2px solid #19E6C1; outline-offset: 2px; }
+    @media (min-width: 961px) and (max-width: 1280px) {
+      #view-access .sl-flow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      #view-access .sl-clients, #view-access .sl-options { border-bottom: 1px solid #263245; }
+      #view-access .sl-options { border-right: 0; }
+      #view-access .sl-preview { grid-column: 1 / -1; }
+      #view-access .sl-list { max-height: 490px; }
+    }
+    @media (max-width: 960px) {
+      .mob-tabs { grid-template-columns: 58px minmax(0, 1.65fr) 55px 66px 62px; }
+      .mob-tab[data-view="access"] { padding: 5px 3px; line-height: 1.2; }
+      #view-access .topbar, #view-crypto .topbar { padding: 18px 14px; }
+      #view-access .topbar h1, #view-crypto .topbar h1 { font-size: 27px; }
+      #view-access .brand-inline { width: 100%; }
+      #view-access .brand-inline input { flex: 1; width: 100%; min-width: 0; height: 38px; }
+      #view-access .pane-content { padding: 14px 12px 32px; }
+      #view-access .sl-flow { grid-template-columns: minmax(0, 1fr); }
+      #view-access .sl-step, #view-access .sl-preview { padding: 18px 14px; border-right: 0; border-bottom: 1px solid #263245; }
+      #view-access .sl-step:last-child { border-bottom: 0; }
+      #view-access .sl-list { max-height: 282px; overscroll-behavior: contain; }
+      #view-access .sl-days { max-width: none; }
+      #view-access .sl-formats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #view-access .sl-format { padding: 10px; gap: 7px; }
+      #view-access .sl-guide-head { margin-top: 22px; }
+      #view-access .sl-guide { min-height: 46px; padding: 8px 10px; }
+      #view-access .sl-stage { padding: 10px; }
+      #view-access .sl-message, #view-access .sl-stage[data-format="email"] .sl-message { padding: 14px; }
+      #view-access #msg-subj-wrap { padding: 14px; }
+      #view-access .sl-field { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; }
+      #view-access .sl-field > span { grid-column: 1; }
+      #view-access .sl-field code { grid-column: 1; }
+      #view-access .sl-field button { grid-column: 2; grid-row: 1 / 3; }
+      #view-access .sl-search { font-size: 16px; }
+    }
+
+    /* V31: Buy days */
+    #view-crypto .topbar { padding: 22px 28px; }
+    #view-crypto .bd-helper { margin: 8px 0 0; color: #AAB6C5; font-size: 14px; }
+    #view-crypto .bd-balance { font-size: 13px; color: #AAB6C5; background: #101620; border: 1px solid #263245; padding: 10px 14px; border-radius: 7px; }
+    #view-crypto .bd-balance strong { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; color: #19E6C1; font-size: 17px; margin-left: 8px; }
+    #view-crypto .pane-content { padding: 24px 28px 32px; }
+    #view-crypto .bd-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+    #view-crypto .bd-main { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+    #view-crypto .bd-section { background: #101620; border: 1px solid #263245; border-radius: 10px; padding: 24px; min-width: 0; }
+    #view-crypto .bd-packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #view-crypto .bd-pack { appearance: none; display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; padding: 20px; text-align: left; background: #0A0E14; border: 1px solid #344155; border-radius: 8px; color: #EEF2F7; font-family: inherit; cursor: pointer; }
+    #view-crypto .bd-pack:hover { background: #172130; border-color: #62738A; }
+    #view-crypto .bd-pack.active { background: #12302D; border-color: #19E6C1; box-shadow: inset 0 0 0 1px #19E6C1; }
+    #view-crypto .bd-pack-top { display: flex; align-items: center; gap: 8px; min-height: 24px; margin-bottom: 12px; }
+    #view-crypto .bd-pack-name { font-size: 15px; font-weight: 700; }
+    #view-crypto .bd-best { background: #FFB020; color: #1A1203; font-size: 11.5px; font-weight: 700; padding: 3px 7px; border-radius: 4px; white-space: nowrap; }
+    #view-crypto .bd-radio { margin-left: auto; flex: 0 0 18px; height: 18px; border: 1.5px solid #718096; border-radius: 50%; }
+    #view-crypto .bd-pack.active .bd-radio { border: 5px solid #19E6C1; background: #0A0E14; }
+    #view-crypto .bd-pack-days { font: 800 38px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -.8px; font-variant-numeric: tabular-nums; }
+    #view-crypto .bd-pack-days small { font: 500 16px 'Space Grotesk', sans-serif; letter-spacing: 0; color: #C5CFDC; }
+    #view-crypto .bd-pack-rate { font-size: 13.5px; color: #AAB6C5; }
+    #view-crypto .bd-pack-bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid #2B3749; }
+    #view-crypto .bd-pack-bottom strong { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    #view-crypto .bd-pack-bottom span { color: #AAB6C5; font-size: 12.5px; }
+    #view-crypto .bd-custom { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 0; margin-top: 4px; border-bottom: 1px solid #263245; font-size: 13px; color: #AAB6C5; }
+    #view-crypto .bd-custom strong { color: #EEF2F7; }
+    #view-crypto .bd-secondary { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 7px 14px; border: 1px solid #3A485C; border-radius: 6px; background: #151D2B; color: #EEF2F7; font: 600 13px 'Space Grotesk', sans-serif; cursor: pointer; }
+    #view-crypto .bd-secondary:hover { border-color: #19E6C1; }
+    #view-crypto .bd-adjust { display: flex; align-items: center; gap: 16px; padding-top: 16px; }
+    #view-crypto .bd-adjust label { flex: 1; font-size: 13px; color: #C5CFDC; }
+    #view-crypto .bd-adjust-controls { flex: 1.3; display: flex; align-items: center; gap: 12px; min-width: 0; }
+    #view-crypto .bd-adjust input[type=range] { width: 100%; min-width: 60px; accent-color: #19E6C1; }
+    #view-crypto #calc-days { width: 92px; flex-shrink: 0; height: 38px; }
+    #view-crypto input[type=number], #view-crypto .bd-input { background: #0A0E14; border: 1px solid #344155; border-radius: 6px; color: #EEF2F7; padding: 0 10px; font: 600 15px 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+    #view-crypto .bd-note { margin: 14px 0 0; font-size: 12px; color: #AAB6C5; line-height: 1.5; }
+    #view-crypto .bd-inputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-bottom: 22px; }
+    #view-crypto .bd-inputs label { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600; color: #C5CFDC; }
+    #view-crypto .bd-input { display: flex; align-items: center; height: 46px; gap: 6px; }
+    #view-crypto .bd-input:focus-within { border-color: #19E6C1; }
+    #view-crypto .bd-input i { font-style: normal; color: #AAB6C5; }
+    #view-crypto .bd-input input[type=number] { width: 100%; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; font-size: 17px; }
+    #view-crypto .bd-input input:focus-visible { outline: none; }
+    #view-crypto .bd-results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    #view-crypto .bd-result { min-width: 0; padding: 18px; background: #0A0E14; border: 1px solid #263245; border-radius: 7px; }
+    #view-crypto .bd-result > span { display: block; color: #C5CFDC; font-size: 13px; margin-bottom: 8px; }
+    #view-crypto .bd-result strong { display: block; font: 800 36px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -.7px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    #view-crypto .bd-result-profit { background: #12302D; border-color: #23685B; }
+    #view-crypto .bd-result-profit strong { color: #19E6C1; }
+    #view-crypto .bd-runway { display: flex; align-items: center; gap: 10px; margin-top: 18px; color: #EEF2F7; font-size: 15px; }
+    #view-crypto .bd-runway svg { color: #19E6C1; flex-shrink: 0; }
+    #view-crypto .bd-runway + .bd-note { margin-top: 8px; }
+    #view-crypto .bd-summary { position: sticky; top: 20px; min-width: 0; background: #101620; border: 1px solid #344155; border-top: 4px solid #19E6C1; border-radius: 10px; padding: 24px; }
+    #view-crypto .bd-order-head { padding: 16px 0; border-top: 1px solid #263245; }
+    #view-crypto .bd-order-head span { display: block; font-size: 12.5px; color: #AAB6C5; margin-bottom: 5px; }
+    #view-crypto .bd-order-head strong { font: 800 28px/1.15 'Bricolage Grotesque', sans-serif; }
+    #view-crypto .bd-order { margin: 0; }
+    #view-crypto .bd-order > div { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; font-size: 13.5px; }
+    #view-crypto .bd-order > div[hidden] { display: none; }
+    #view-crypto dt { color: #AAB6C5; }
+    #view-crypto dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+    #view-crypto .bd-saving { color: #19E6C1; }
+    #view-crypto .bd-order .bd-total { align-items: baseline; border-top: 1px solid #344155; border-bottom: 1px solid #263245; padding: 16px 0; margin: 6px 0; }
+    #view-crypto .bd-total dt { color: #EEF2F7; font-weight: 600; font-size: 15px; }
+    #view-crypto .bd-total dd { font: 800 34px/1 'Bricolage Grotesque', sans-serif; color: #19E6C1; }
+    #view-crypto .bd-pay-label { font-size: 13px; font-weight: 600; margin: 20px 0 10px; color: #C5CFDC; }
+    #view-crypto .bd-coins { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 16px; }
+    #view-crypto .bd-coins .coin-btn { justify-content: center; min-height: 44px; }
+    #view-crypto .bd-coins .coin-btn.active { background: #12302D; border-color: #19E6C1; }
+    #view-crypto .bd-summary-note { font-size: 12px; color: #AAB6C5; line-height: 1.5; margin: 14px 0 0; }
+    #view-crypto .bd-summary-note + .bd-summary-note { margin-top: 4px; }
+    #view-crypto .bd-deposit { margin-top: 16px; padding: 16px; background: #0A0E14; border-color: #19E6C1; }
+    #view-crypto .bd-deposit-title { display: block; font-size: 15px; margin-bottom: 12px; }
+    #view-crypto .bd-deposit #addr-label { display: block; font-size: 12.5px; color: #AAB6C5; margin-bottom: 8px; }
+    #view-crypto .bd-deposit code { font: 600 13px/1.6 'Space Grotesk', sans-serif; overflow-wrap: anywhere; margin-bottom: 12px; }
+    #view-crypto .bd-deposit button { width: 100%; }
+    #view-crypto .bd-deposit p { font-size: 12px; line-height: 1.5; color: #C5CFDC; margin: 12px 0 0; }
+    #view-crypto .bd-deposit .bd-demo-note { color: #FFB020; margin-top: 4px; }
+    @media (min-width: 961px) and (max-width: 1150px) {
+      #view-crypto .bd-layout { grid-template-columns: minmax(0,1fr) 280px; gap: 16px; }
+      #view-crypto .bd-section, #view-crypto .bd-summary { padding: 18px; }
+      #view-crypto .bd-adjust { flex-direction: column; align-items: stretch; gap: 10px; }
+    }
+    @media (max-width: 960px) {
+      #view-crypto .topbar { padding: 18px 14px; }
+      #view-crypto .pane-content { padding: 14px 12px 32px; }
+      #view-crypto .bd-layout { grid-template-columns: minmax(0,1fr); gap: 16px; }
+      #view-crypto .bd-summary { position: static; }
+      #view-crypto .bd-section { padding: 18px 14px; }
+      #view-crypto .bd-adjust { flex-direction: column; align-items: stretch; gap: 10px; }
+    }
+    @media (max-width: 540px) {
+      #view-crypto .bd-packs { gap: 8px; }
+      #view-crypto .bd-pack { padding: 12px 10px; }
+      #view-crypto .bd-pack-top { flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+      #view-crypto .bd-pack-name { font-size: 13px; }
+      #view-crypto .bd-radio { flex-basis: 14px; height: 14px; }
+      #view-crypto .bd-pack.active .bd-radio { border-width: 4px; }
+      #view-crypto .bd-best { order: 3; }
+      #view-crypto .bd-pack-days { font-size: 29px; }
+      #view-crypto .bd-pack-days small { font-size: 13px; }
+      #view-crypto .bd-pack-bottom { margin-top: 10px; padding-top: 10px; }
+      #view-crypto .bd-pack-bottom strong { font-size: 16px; }
+      #view-crypto .bd-pack-bottom span { font-size: 11.5px; }
+      #view-crypto .bd-inputs { grid-template-columns: minmax(0,1fr); gap: 12px; }
+      #view-crypto .bd-results { gap: 8px; }
+      #view-crypto .bd-result { padding: 12px; }
+      #view-crypto .bd-result strong { font-size: 27px; }
+      #view-crypto .bd-summary { padding: 18px 14px; }
+      #view-crypto input { font-size: 16px !important; }
+    }
+
+    /* V31: Client portal settings */
+    #view-portal .topbar{padding:22px 28px}
+    #view-portal h1{font:800 30px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.6px}
+    #view-portal .ps-help{margin:8px 0 0;color:#AAB6C5;font-size:14px}
+    #view-portal .pane-content{padding:24px 28px 32px}
+    #view-portal .ps-top-actions{display:flex;align-items:center;gap:14px}
+    #view-portal #ps-save{min-height:42px;padding:10px 20px;font-size:14px}
+    #view-portal #ps-status{font-size:12.5px;color:#AAB6C5}
+    #view-portal .ps-layout{display:grid;grid-template-columns:minmax(320px,.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
+    #view-portal .ps-form{display:flex;flex-direction:column;gap:16px;min-width:0}
+    #view-portal fieldset{margin:0;padding:22px;border:1px solid #263245;border-radius:10px;background:#101620;min-width:0}
+    #view-portal legend{padding:0;float:left;width:100%;margin-bottom:18px;font:800 21px/1.2 'Bricolage Grotesque',sans-serif;color:#EEF2F7}
+    #view-portal .ps-field{display:flex;flex-direction:column;gap:7px;clear:both;margin-bottom:16px;font-size:13px;font-weight:600;color:#C5CFDC}
+    #view-portal .ps-field:last-child{margin-bottom:0}
+    #view-portal input:not([type=checkbox]):not([type=file]),#view-portal textarea{width:100%;min-width:0;background:#0A0E14;border:1px solid #344155;border-radius:6px;padding:11px 12px;color:#EEF2F7;font:400 14px 'Space Grotesk',sans-serif}
+    #view-portal textarea{resize:vertical;line-height:1.45}
+    #view-portal .ps-logo-row{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    #view-portal .ps-logo{width:64px;height:64px;flex:0 0 64px;display:flex;align-items:center;justify-content:center;background:#0A0E14;border:1px solid #344155;border-radius:8px;font:800 26px 'Bricolage Grotesque',sans-serif;color:#19E6C1;overflow:hidden}
+    #view-portal .ps-logo img{max-width:100%;max-height:100%;object-fit:contain}
+    #view-portal .ps-label{font-size:13px;font-weight:600;color:#C5CFDC}
+    #view-portal .ps-logo-actions{display:flex;gap:8px;margin:7px 0 6px}
+    #view-portal small{font-size:12px;color:#AAB6C5}
+    #view-portal .ps-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 11px;border:1px solid #3A485C;border-radius:6px;background:#151D2B;color:#EEF2F7;font:600 12.5px 'Space Grotesk',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+    #view-portal .ps-btn:hover{border-color:#19E6C1}
+    #view-portal .ps-btn.active{background:#19E6C1;border-color:#19E6C1;color:#070B10}
+    #view-portal [hidden]{display:none!important}
+    #view-portal .ps-check{display:flex;clear:both;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+    #view-portal .ps-check input{width:17px;height:17px;accent-color:#19E6C1;margin:0}
+    #view-portal #ps-prices-wrap{margin-top:18px}
+    #view-portal .ps-price-head,#view-portal .ps-price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+    #view-portal .ps-price-head{font-size:12px;color:#AAB6C5}
+    #view-portal .ps-price .ps-btn{min-width:72px;height:40px}
+    #view-portal .ps-price-head span:last-child{width:72px}
+    #view-portal .ps-error{color:#FF9B9B;font-size:13px;margin:0}
+    #view-portal .ps-preview-wrap{position:sticky;top:20px;min-width:0;background:#151D2B;border:1px solid #263245;border-radius:10px;overflow:hidden}
+    #view-portal .ps-preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #263245;background:#101620}
+    #view-portal .ps-preview-head h2{margin:0;font:800 18px 'Bricolage Grotesque',sans-serif}
+    #view-portal .ps-preview-actions{display:flex;gap:6px;flex-wrap:wrap}
+    #view-portal .ps-stage{padding:16px 12px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
+    #view-portal .ps-frame-box{position:relative;overflow:hidden;border-radius:8px;flex-shrink:0;box-shadow:0 0 0 1px #344155}
+    #view-portal iframe{display:block;border:0;transform-origin:top left;background:#0A0E14}
+    #view-portal :focus-visible{outline:2px solid #19E6C1;outline-offset:2px}
+
+    .tr-box{margin-bottom:20px;background:#101620;border:1px solid #66502A;border-radius:8px;overflow:hidden}
+    .tr-box[hidden],.cp-request-badge[hidden]{display:none!important}
+    .tr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #263245}
+    .tr-head h2{margin:0;font:800 18px 'Bricolage Grotesque',sans-serif}
+    #tr-count{font-size:12.5px;color:#FFB020;font-weight:600}
+    .tr-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-top:1px solid #263245}
+    .tr-row:first-child{border-top:0}
+    .tr-info{min-width:0;overflow-wrap:anywhere}
+    .tr-info strong,.tr-info>span{display:block}
+    .tr-info strong{font-size:14px}
+    .tr-info>span{font-size:12.5px;color:#AAB6C5;margin-top:3px}
+    .tr-note{font-size:13px;margin:6px 0 0;white-space:pre-wrap}
+    .tr-actions{display:flex;gap:8px;flex-shrink:0}
+    .cp-request-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;margin-left:6px;border-radius:10px;background:#FFB020;color:#0A0E14;font-size:11px;font-weight:700}
+
+    @media(max-width:1100px){
+      #view-portal .ps-layout{grid-template-columns:minmax(0,1fr)}
+      #view-portal .ps-preview-wrap{position:static}
+    }
+    @media(max-width:960px){
+      .mob-tabs{display:flex;overflow-x:auto;scrollbar-width:none}
+      .mob-tab{flex:1 0 auto;padding:10px;white-space:nowrap}
+      .mob-tab[data-view="access"]{padding:10px;white-space:nowrap}
+      .mob-tab.cp-badge-tab{display:flex;align-items:center;justify-content:center}
+      #view-portal .topbar{padding:18px 14px}
+      #view-portal h1{font-size:27px}
+      #view-portal .pane-content{padding:14px 12px 32px}
+      #view-portal fieldset{padding:18px 14px}
+      #view-portal input:not([type=checkbox]):not([type=file]),#view-portal textarea{font-size:16px}
+      #view-portal .ps-stage{padding:12px 6px}
+      .tr-row{align-items:stretch;flex-direction:column;padding:14px}
+      .tr-actions>*{flex:1;justify-content:center}
+    }
   </style>
 </head>
 <body>
@@ -782,8 +1083,9 @@
       <span class="mob-bank-chip" id="mob-bank">1,420 days</span>
     </div>
     <div class="mob-tabs">
-      <button class="mob-tab active" type="button" data-view="lines">Clients</button>
-      <button class="mob-tab" type="button" data-view="access">Access</button>
+      <button class="mob-tab active cp-badge-tab" type="button" data-view="lines">Clients<span class="cp-request-badge" hidden title="Pending top up requests"></span></button>
+      <button class="mob-tab" type="button" data-view="access">Send login to client</button>
+      <button class="mob-tab" type="button" data-view="portal">Client portal</button>
       <button class="mob-tab" type="button" data-view="guides">Guides</button>
       <button class="mob-tab" type="button" data-view="crypto">Buy days</button>
       <button class="mob-tab" type="button" data-view="support">Support</button>
@@ -799,8 +1101,9 @@
           <strong id="side-bank">1,420 days</strong>
         </div>
         <nav class="side-nav" aria-label="Reseller navigation">
-          <button class="nav-btn active" type="button" data-view="lines">Client lines <span class="nav-pill" id="nav-count">7</span></button>
-          <button class="nav-btn" type="button" data-view="access">Client access</button>
+          <button class="nav-btn active" type="button" data-view="lines">Client lines <span><span class="cp-request-badge" hidden title="Pending top up requests"></span><span class="nav-pill" id="nav-count">7</span></span></button>
+          <button class="nav-btn" type="button" data-view="access">Send login to client</button>
+          <button class="nav-btn" type="button" data-view="portal">Client portal</button>
           <button class="nav-btn" type="button" data-view="guides">Guides</button>
           <button class="nav-btn" type="button" data-view="crypto">Buy days</button>
           <button class="nav-btn" type="button" data-view="support">24/7 Support</button>
@@ -828,6 +1131,10 @@
         </div>
 
         <div class="pane-content">
+          <section class="tr-box" id="topup-requests" aria-labelledby="tr-title" hidden>
+            <div class="tr-head"><h2 id="tr-title">Top up requests</h2><span id="tr-count"></span></div>
+            <div id="tr-list"></div>
+          </section>
           <div class="toolbar">
             <div class="tb-row">
               <input class="tb-search" id="f-search" type="search" placeholder="Search line, client name, email or note..." />
@@ -919,7 +1226,10 @@
       <!-- VIEW 2: CLIENT ACCESS (COPY-PASTE ONLY) -->
       <section class="view-pane" id="view-access">
         <div class="topbar">
-          <h1>Client access</h1>
+          <div>
+            <h1>Send login to client</h1>
+            <p class="sl-helper">Pick a client, copy the ready message, paste it in WhatsApp or email.</p>
+          </div>
           <div class="brand-inline">
             <label for="prof-brand">Your brand name</label>
             <input id="prof-brand" type="text" value="Your Brand TV" />
@@ -927,67 +1237,80 @@
         </div>
 
         <div class="pane-content">
-          <div class="access-split">
-            <div class="access-left">
-              <div class="al-sec">
-                <div class="al-title">Client</div>
-                <input class="tb-search" style="width:100%;min-width:0;" id="picker-search" type="search" placeholder="Search name, line # or device..." />
-                <div class="picker-list" id="picker-list"></div>
-              </div>
-              <div class="al-sec">
-                <div class="al-title">Include guides in message</div>
-                <div class="guide-checks" id="access-guide-checks">
-                  <label class="g-chk"><span class="g-chk-l"><img class="mono-inv" src="assets/logos/firetv.png" alt="Fire TV" /> Fire TV guide</span><input type="checkbox" value="firetv" /></label>
-                  <label class="g-chk"><span class="g-chk-l"><img class="mono-inv" src="assets/logos/androidtv.svg" alt="Android TV" /> M3U guide</span><input type="checkbox" value="androidtv" /></label>
-                  <label class="g-chk"><span class="g-chk-l"><img class="mono-inv" src="assets/logos/apple.svg" alt="Apple" /> Apple guide</span><input type="checkbox" value="apple" /></label>
-                  <label class="g-chk"><span class="g-chk-l"><img src="assets/logos/windows.svg" alt="Windows" /> Windows guide</span><input type="checkbox" value="windows" /></label>
-                  <label class="g-chk"><span class="g-chk-l"><img class="mono-inv" src="assets/logos/kodi.svg" alt="Kodi" /> Kodi guide</span><input type="checkbox" value="kodi" /></label>
-                </div>
-              </div>
-            </div>
+          <div class="sl-flow">
+            <section class="sl-step sl-clients" aria-labelledby="sl-h1">
+              <h2 class="sl-h" id="sl-h1"><span class="sl-num">1</span>Pick client</h2>
+              <input class="sl-search" id="picker-search" type="search" placeholder="Search name, line or device" aria-label="Search clients" />
+              <div class="sl-list" id="picker-list"></div>
+            </section>
 
-            <div class="access-right">
-              <div class="ar-head">
-                <h2 id="access-client-title">Access for Client A (#4821)</h2>
-                <div class="seg" role="tablist" aria-label="Copy format">
-                  <button class="fmt-btn active" type="button" data-fmt="email">Email text</button>
-                  <button class="fmt-btn" type="button" data-fmt="whatsapp">WhatsApp text</button>
-                </div>
+            <section class="sl-step sl-options" aria-labelledby="sl-h2">
+              <h2 class="sl-h" id="sl-h2"><span class="sl-num">2</span>Choose message</h2>
+              <div class="sl-label" id="sl-style-label">Message style</div>
+              <div class="sl-formats" role="group" aria-labelledby="sl-style-label">
+                <button class="sl-format fmt-btn active" type="button" data-fmt="whatsapp" aria-pressed="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+                  WhatsApp
+                </button>
+                <button class="sl-format fmt-btn" type="button" data-fmt="email" aria-pressed="false">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>
+                  Email
+                </button>
               </div>
 
-              <div class="qf-grid" id="quick-fields">
-                <div class="qf-item full">
-                  <div class="qf-meta"><span>Entry M3U link</span><code class="teal" id="qf-m3u"></code></div>
-                  <button class="btn-ghost" type="button" data-copy-field="m3u">Copy</button>
-                </div>
-                <div class="qf-item">
-                  <div class="qf-meta"><span>FireStick Downloader code</span><code id="qf-code">482190</code></div>
-                  <button class="btn-ghost" type="button" data-copy-field="code">Copy</button>
-                </div>
-                <div class="qf-item">
-                  <div class="qf-meta"><span>Private portal URL</span><code id="qf-portal"></code></div>
-                  <button class="btn-ghost" type="button" data-copy-field="portal">Copy</button>
-                </div>
-                <div class="qf-item">
-                  <div class="qf-meta"><span>Username</span><code id="qf-user"></code></div>
-                  <button class="btn-ghost" type="button" data-copy-field="user">Copy</button>
-                </div>
-                <div class="qf-item">
-                  <div class="qf-meta"><span>Password</span><code id="qf-pass"></code></div>
-                  <button class="btn-ghost" type="button" data-copy-field="pass">Copy</button>
+              <div class="sl-guide-head">
+                <div class="sl-label">Attach guides</div>
+                <button class="sl-textbtn" type="button" id="open-client-guide-btn">Open device guide</button>
+              </div>
+              <div class="sl-guides" id="access-guide-checks">
+                <label class="sl-guide"><span class="sl-guide-logo"><img class="mono-inv" src="assets/logos/firetv.png" alt="" /></span><span class="sl-guide-name">Fire TV guide</span><input type="checkbox" value="firetv" /></label>
+                <label class="sl-guide"><span class="sl-guide-logo"><img class="mono-inv" src="assets/logos/androidtv.svg" alt="" /></span><span class="sl-guide-name">M3U guide</span><input type="checkbox" value="androidtv" /></label>
+                <label class="sl-guide"><span class="sl-guide-logo"><img class="mono-inv" src="assets/logos/apple.svg" alt="" /></span><span class="sl-guide-name">Apple guide</span><input type="checkbox" value="apple" /></label>
+                <label class="sl-guide"><span class="sl-guide-logo"><img class="sl-win" src="assets/logos/windows.svg" alt="" /></span><span class="sl-guide-name">Windows guide</span><input type="checkbox" value="windows" /></label>
+                <label class="sl-guide"><span class="sl-guide-logo"><img class="mono-inv" src="assets/logos/kodi.svg" alt="" /></span><span class="sl-guide-name">Kodi guide</span><input type="checkbox" value="kodi" /></label>
+              </div>
+            </section>
+
+            <section class="sl-step sl-preview" aria-labelledby="sl-h3">
+              <div class="sl-preview-head">
+                <h2 class="sl-h" id="sl-h3"><span class="sl-num">3</span>Copy message</h2>
+                <span id="access-client-title"></span>
+              </div>
+
+              <div class="sl-portal">
+                <div class="sl-portal-label">Client portal link</div>
+                <div class="sl-portal-row">
+                  <code id="qf-portal"></code>
+                  <div class="sl-portal-actions">
+                    <button class="sl-copy" type="button" data-copy-field="portal" aria-label="Copy client portal link">Copy</button>
+                    <a class="sl-copy sl-open" id="open-as-client" href="#" target="_blank" rel="noopener">Open as client</a>
+                  </div>
                 </div>
               </div>
 
-              <div class="msg-box">
-                <div class="msg-subj" id="msg-subj-wrap">Subject: <strong id="msg-subj"></strong></div>
-                <pre class="msg-pre" id="msg-body"></pre>
+              <div class="sl-stage" id="sl-stage" data-format="whatsapp">
+                <div class="sl-mail-head" id="msg-subj-wrap">
+                  <div class="sl-mail-subject" id="msg-subj"></div>
+                  <div class="sl-mail-from"><span class="sl-mail-avatar" id="sl-mail-avatar" aria-hidden="true">Y</span><div><strong id="sl-mail-brand"></strong><span id="sl-mail-to"></span></div></div>
+                </div>
+                <div class="sl-message" id="msg-body"></div>
               </div>
 
-              <div class="ar-foot">
-                <button class="btn-primary" type="button" id="copy-full-msg-btn">Copy message</button>
-                <button class="btn-ghost" type="button" id="open-client-guide-btn">Open device guide</button>
-              </div>
-            </div>
+              <details class="sl-details">
+                <summary>Login details<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div class="sl-fields" id="quick-fields">
+                  <div class="sl-field"><span>Entry M3U link</span><code id="qf-m3u"></code><button class="sl-copy" type="button" data-copy-field="m3u" aria-label="Copy entry M3U link">Copy</button></div>
+                  <div class="sl-field"><span>FireStick Downloader code</span><code id="qf-code">482190</code><button class="sl-copy" type="button" data-copy-field="code" aria-label="Copy Downloader code">Copy</button></div>
+                  <div class="sl-field"><span>Username</span><code id="qf-user"></code><button class="sl-copy" type="button" data-copy-field="user" aria-label="Copy username">Copy</button></div>
+                  <div class="sl-field"><span>Password</span><code id="qf-pass"></code><button class="sl-copy" type="button" data-copy-field="pass" aria-label="Copy password">Copy</button></div>
+                </div>
+              </details>
+
+              <button class="sl-main-copy" type="button" id="copy-full-msg-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+                Copy message
+              </button>
+            </section>
           </div>
         </div>
       </section>
@@ -1005,89 +1328,157 @@
       <!-- VIEW 4: BUY DAYS (CRYPTO) -->
       <section class="view-pane" id="view-crypto">
         <div class="topbar">
-          <div class="topbar-left">
+          <div>
             <h1>Buy days</h1>
-            <div class="inline-kpis">
-              <span>Balance <strong style="color:#19E6C1;" id="crypto-bank">1,420 days</strong></span>
-            </div>
+            <p class="bd-helper">Choose a pack, check your profit and pay with crypto.</p>
           </div>
+          <div class="bd-balance">Days balance <strong id="crypto-bank">1,420 days</strong></div>
         </div>
 
         <div class="pane-content">
-          <div class="rate-strip" id="tier-grid">
-            <button class="rate-col" type="button" data-tier-key="starter" data-days="100" data-rate="0.45">
-              <div><div class="rc-name">Starter</div><div class="rc-days">100 days</div></div>
-              <div><div class="rc-price">$0.45 <small>/day</small></div><div class="rc-total">$45.00 pack</div><div class="rc-save">Standard rate</div></div>
-            </button>
-            <button class="rate-col" type="button" data-tier-key="growth" data-days="500" data-rate="0.35">
-              <div><div class="rc-name">Growth</div><div class="rc-days">500 days</div></div>
-              <div><div class="rc-price">$0.35 <small>/day</small></div><div class="rc-total">$175.00 pack</div><div class="rc-save">Save 22% vs Starter</div></div>
-            </button>
-            <button class="rate-col active" type="button" data-tier-key="agency" data-days="2000" data-rate="0.28">
-              <div><div class="rc-name">Agency</div><div class="rc-days">2,000 days</div></div>
-              <div><div class="rc-price">$0.28 <small>/day</small></div><div class="rc-total">$560.00 pack</div><div class="rc-save">Save 38% vs Starter</div></div>
-            </button>
-            <button class="rate-col" type="button" data-tier-key="enterprise" data-days="5000" data-rate="0.22">
-              <div><div class="rc-name">Enterprise</div><div class="rc-days">5,000+ days</div></div>
-              <div><div class="rc-price">$0.22 <small>/day</small></div><div class="rc-total">$1,100.00 (5,000d)</div><div class="rc-save">Save 51% vs Starter</div></div>
-            </button>
-            <div class="rate-col custom">
-              <div><div class="rc-name">Custom volume</div><div class="rc-days">Negotiated rate</div></div>
-              <div><button class="btn-ghost" type="button" id="custom-vol-btn" style="width:100%;justify-content:center;">Contact desk</button></div>
-            </div>
-          </div>
-          <p class="rate-note">Rates shown are sample partner rates and can change. Volume deals available.</p>
-
-          <div class="buy-grid">
-            <div class="panel-box">
-              <div class="pb-head">
-                <h2>Profit calculator</h2>
-                <span id="calc-tier-pill">Agency ($0.28/day, save 38%)</span>
-              </div>
-              <div class="calc-inputs">
-                <div class="cf">
-                  <label for="calc-days"><span>Days to buy</span><span id="calc-days-hint">2,000</span></label>
-                  <div class="slider-pair">
+          <div class="bd-layout">
+            <div class="bd-main">
+              <section class="bd-section" aria-labelledby="bd-step1">
+                <h2 class="bd-h" id="bd-step1"><span class="sl-num">1</span>Pick a pack</h2>
+                <div class="bd-packs" id="tier-grid">
+              <button class="bd-pack" type="button" data-tier-key="starter" data-days="100" aria-pressed="false">
+                <span class="bd-pack-top"><span class="bd-pack-name">Starter</span><span class="bd-radio" aria-hidden="true"></span></span>
+                <span class="bd-pack-days">100 <small>days</small></span>
+                <span class="bd-pack-rate">$0.45 per day</span>
+                <span class="bd-pack-bottom"><strong>$45.00</strong><span>Standard rate</span></span>
+              </button>
+              <button class="bd-pack" type="button" data-tier-key="growth" data-days="500" aria-pressed="false">
+                <span class="bd-pack-top"><span class="bd-pack-name">Growth</span><span class="bd-radio" aria-hidden="true"></span></span>
+                <span class="bd-pack-days">500 <small>days</small></span>
+                <span class="bd-pack-rate">$0.35 per day</span>
+                <span class="bd-pack-bottom"><strong>$175.00</strong><span>Save 22% vs Starter</span></span>
+              </button>
+              <button class="bd-pack active" type="button" data-tier-key="agency" data-days="2000" aria-pressed="true">
+                <span class="bd-pack-top"><span class="bd-pack-name">Agency</span><span class="bd-radio" aria-hidden="true"></span></span>
+                <span class="bd-pack-days">2,000 <small>days</small></span>
+                <span class="bd-pack-rate">$0.28 per day</span>
+                <span class="bd-pack-bottom"><strong>$560.00</strong><span>Save 38% vs Starter</span></span>
+              </button>
+              <button class="bd-pack" type="button" data-tier-key="enterprise" data-days="5000" aria-pressed="false">
+                <span class="bd-pack-top"><span class="bd-pack-name">Enterprise</span><span class="bd-best">Best value</span><span class="bd-radio" aria-hidden="true"></span></span>
+                <span class="bd-pack-days">5,000 <small>days</small></span>
+                <span class="bd-pack-rate">$0.22 per day</span>
+                <span class="bd-pack-bottom"><strong>$1,100.00</strong><span>Save 51% vs Starter</span></span>
+              </button>
+                </div>
+                <div class="bd-custom">
+                  <span><strong>Need more? Talk to us.</strong> Get a negotiated rate for custom volume.</span>
+                  <button class="bd-secondary" type="button" id="custom-vol-btn">Contact desk</button>
+                </div>
+                <div class="bd-adjust">
+                  <label for="calc-days">Or choose a different number of days</label>
+                  <div class="bd-adjust-controls">
                     <input id="calc-days-slider" type="range" min="100" max="10000" step="50" value="2000" aria-label="Days to buy slider" />
-                    <input id="calc-days" type="number" min="100" max="50000" step="50" value="2000" />
+                    <input id="calc-days" type="number" min="100" max="50000" step="1" value="2000" />
                   </div>
                 </div>
-                <div class="cf">
-                  <label for="calc-retail"><span>Retail / month ($)</span></label>
-                  <input id="calc-retail" type="number" min="1" max="200" step="0.05" value="13.35" />
+                <p class="bd-note">Rates shown are sample partner rates and can change.</p>
+              </section>
+
+              <section class="bd-section bd-profit" aria-labelledby="bd-step2">
+                <h2 class="bd-h" id="bd-step2"><span class="sl-num">2</span>See your profit</h2>
+                <div class="bd-inputs">
+                  <label for="calc-retail"><span>Price you charge per client, per month</span><span class="bd-input"><i>$</i><input id="calc-retail" type="number" min="0.5" max="200" step="0.01" value="13.35" /></span></label>
+                  <label for="calc-clients"><span>Active lines</span><span class="bd-input"><input id="calc-clients" type="number" min="1" max="5000" step="1" value="25" /></span></label>
                 </div>
-                <div class="cf">
-                  <label for="calc-clients"><span>Active lines</span></label>
-                  <input id="calc-clients" type="number" min="1" max="5000" step="1" value="25" />
+                <div class="bd-results" aria-live="polite">
+                  <div class="bd-result"><span>You pay</span><strong id="out-cost">$560.00</strong></div>
+                  <div class="bd-result"><span>You earn from clients</span><strong id="out-rev">$890.00</strong></div>
+                  <div class="bd-result bd-result-profit"><span>Your profit</span><strong id="out-profit">$330.00</strong></div>
+                  <div class="bd-result"><span>Margin</span><strong id="out-margin">37.1%</strong></div>
                 </div>
-              </div>
-              <div class="ledger">
-                <div class="led-cell"><span>Your cost</span><strong id="out-cost">$560.00</strong><small id="out-cost-sub">$8.40 per 30d client</small></div>
-                <div class="led-cell"><span>Revenue if resold</span><strong id="out-rev">$890.00</strong><small id="out-rev-sub">66.7 client-months</small></div>
-                <div class="led-cell hl"><span>Estimated profit</span><strong id="out-profit">$330.00</strong><small id="out-profit-sub">Estimated net profit</small></div>
-                <div class="led-cell"><span>Profit margin</span><strong id="out-margin">37.1%</strong><small id="out-runway">2.7 months for 25 lines</small></div>
-              </div>
-              <p class="rate-note" style="margin:0;">Lines renew every month, so buying bigger packs lowers your cost per client.</p>
+                <div class="bd-runway">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                  <strong id="out-runway">Lasts about 2.7 months for 25 lines</strong>
+                </div>
+                <p class="bd-note" id="bd-profit-note">Estimates assume you resell every day, at one month per 30 days.</p>
+              </section>
             </div>
 
-            <div class="panel-box">
-              <div class="pb-head"><h2>Crypto settlement</h2></div>
-              <div class="coin-row">
-                <button class="coin-btn active" type="button" data-coin="usdt"><img class="mono-inv" src="assets/logos/tether.svg" alt="USDT" /> Tether (USDT)</button>
-                <button class="coin-btn" type="button" data-coin="btc"><img class="mono-inv" src="assets/logos/bitcoin.svg" alt="BTC" /> Bitcoin (BTC)</button>
+            <aside class="bd-summary" aria-labelledby="bd-step3">
+              <h2 class="bd-h" id="bd-step3"><span class="sl-num">3</span>Pay</h2>
+              <div class="bd-order-head">
+                <span>Order summary</span>
+                <strong id="bd-pack-name">Agency pack</strong>
               </div>
-              <div class="pay-sum">
-                <span>Total to pay</span>
-                <strong id="pay-total-usdt">$560.00 USDT</strong>
-                <small id="tier-sel-label">Agency pack (2,000 days at $0.28/day)</small>
+              <dl class="bd-order">
+                <div><dt>Days</dt><dd id="bd-days">2,000</dd></div>
+                <div><dt>Price per day</dt><dd id="bd-rate">$0.28</dd></div>
+                <div id="bd-save-row"><dt>You save vs Starter</dt><dd class="bd-saving" id="bd-save">$340.00</dd></div>
+                <div class="bd-total"><dt>Total</dt><dd id="pay-total-usdt">$560.00</dd></div>
+                <div><dt>Balance after purchase</dt><dd id="bd-after">3,420 days</dd></div>
+              </dl>
+              <div class="bd-pay-label" id="bd-pay-label">Payment method</div>
+              <div class="bd-coins" role="group" aria-labelledby="bd-pay-label">
+                <button class="coin-btn active" type="button" data-coin="usdt" aria-pressed="true"><img class="mono-inv" src="assets/logos/tether.svg" alt="" />USDT</button>
+                <button class="coin-btn" type="button" data-coin="btc" aria-pressed="false"><img class="mono-inv" src="assets/logos/bitcoin.svg" alt="" />BTC</button>
               </div>
-              <button class="btn-primary" type="button" id="gen-addr-btn" style="width:100%;">Generate deposit address</button>
-              <div class="deposit-addr" id="deposit-addr">
-                <span style="font-size:11.5px;color:#64748B;" id="addr-label">Tether (USDT TRC20)</span>
+              <button class="bd-pay" type="button" id="gen-addr-btn" aria-expanded="false" aria-controls="deposit-addr">Pay $560.00 in USDT</button>
+              <div class="deposit-addr bd-deposit" id="deposit-addr" tabindex="-1">
+                <strong class="bd-deposit-title">Send your payment</strong>
+                <span id="addr-label">Tether (USDT TRC20)</span>
                 <code id="addr-val">TY8x4m2p9v5n3w6r0t2y4u8c5f9h2j6k8m</code>
-                <button class="btn-ghost" type="button" id="copy-addr-btn">Copy address</button>
+                <button class="bd-secondary" type="button" id="copy-addr-btn">Copy address</button>
+                <p id="bd-network">Send only USDT on the TRC20 network to this address.</p>
+                <p class="bd-demo-note" id="bd-demo-note">Demo address. Do not send funds.</p>
               </div>
-            </div>
+              <p class="bd-summary-note">Days are added to your balance after the payment is confirmed.</p>
+              <p class="bd-summary-note">Sample rates. Prices can change.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-pane" id="view-portal">
+        <div class="topbar">
+          <div><h1>Client portal</h1><p class="ps-help">Choose what your clients see when they open their portal.</p></div>
+          <div class="ps-top-actions"><span id="ps-status" role="status"></span><button class="btn-primary" type="submit" form="ps-form" id="ps-save">Save changes</button></div>
+        </div>
+        <div class="pane-content">
+          <div class="ps-layout">
+            <form id="ps-form" class="ps-form">
+              <fieldset>
+                <legend>Your brand</legend>
+                <label class="ps-field" for="ps-brand"><span>Brand name</span><input id="ps-brand" type="text" maxlength="60" required></label>
+                <div class="ps-logo-row">
+                  <div class="ps-logo" id="ps-logo-preview"></div>
+                  <div><span class="ps-label">Logo</span><div class="ps-logo-actions"><label class="ps-btn ps-upload" for="ps-logo">Upload logo</label><input id="ps-logo" type="file" accept="image/png,image/jpeg,image/webp" hidden><button class="ps-btn" type="button" id="ps-logo-remove" hidden>Remove</button></div><small>PNG, JPG or WebP, up to 1 MB.</small></div>
+                </div>
+                <label class="ps-field" for="ps-welcome"><span>Welcome message or announcement</span><textarea id="ps-welcome" rows="3" maxlength="600"></textarea></label>
+              </fieldset>
+              <fieldset>
+                <legend>Contact details</legend>
+                <label class="ps-field" for="ps-whatsapp"><span>WhatsApp number</span><input id="ps-whatsapp" type="tel" maxlength="30" placeholder="+44 7700 900123"></label>
+                <label class="ps-field" for="ps-telegram"><span>Telegram username</span><input id="ps-telegram" type="text" maxlength="100" placeholder="@username"></label>
+                <label class="ps-field" for="ps-email"><span>Email</span><input id="ps-email" type="email" maxlength="120" placeholder="hello@yourbrand.tv"></label>
+              </fieldset>
+              <fieldset>
+                <legend>Renewal options</legend>
+                <label class="ps-check"><input id="ps-show-prices" type="checkbox"><span>Show my price list in the client portal</span></label>
+                <div id="ps-prices-wrap">
+                  <div class="ps-price-head"><span>Days</span><span>Price ($)</span><span></span></div>
+                  <div id="ps-prices"></div>
+                  <button class="ps-btn" type="button" id="ps-add-price">Add option</button>
+                </div>
+              </fieldset>
+              <p id="ps-error" class="ps-error" role="alert"></p>
+            </form>
+            <aside class="ps-preview-wrap">
+              <div class="ps-preview-head">
+                <h2>Live preview</h2>
+                <div class="ps-preview-actions">
+                  <button type="button" class="ps-btn active" data-preview-size="mobile" aria-pressed="true">Mobile</button>
+                  <button type="button" class="ps-btn" data-preview-size="desktop" aria-pressed="false">Desktop</button>
+                  <a class="ps-btn" id="ps-open" href="myportal/?c=4808" target="_blank" rel="noopener">Open saved portal</a>
+                </div>
+              </div>
+              <div class="ps-stage" id="ps-stage"><div class="ps-frame-box" id="ps-frame-box"><iframe id="ps-frame" title="Client portal live preview" tabindex="0"></iframe></div></div>
+            </aside>
           </div>
         </div>
       </section>
@@ -1243,6 +1634,7 @@
 
   <div class="toast" id="toast" role="status"></div>
 
+  <script src="portal-data.js?v=31"></script>
   <script>
     (function () {
       var BASE_URL = 'https://pizzageneral37-afk.github.io/p-9d4e2a7c1f3b/';
@@ -1253,7 +1645,7 @@
       var deductTargetId = null;
       var drawerTargetId = null;
       var selectedAccessId = '#4821';
-      var accessFormat = 'email';
+      var accessFormat = 'whatsapp';
       var selectedCoin = 'usdt';
       var currentGuideKey = 'firetv';
 
@@ -1368,6 +1760,7 @@
         document.getElementById('mob-bank').textContent = txt;
         document.getElementById('crypto-bank').textContent = txt;
       }
+      var cpOpenPortal = null;
       function switchView(view) {
         document.querySelectorAll('.view-pane').forEach(function (v) { v.classList.remove('active'); });
         var el = document.getElementById('view-' + view);
@@ -1376,6 +1769,8 @@
           b.classList.toggle('active', b.getAttribute('data-view') === view);
         });
         if (view === 'access') { renderPicker(); renderAccessMessage(); }
+        if (view === 'portal' && cpOpenPortal) cpOpenPortal();
+        if (view === 'crypto' && cpChanged) updateCalc();
       }
       document.querySelectorAll('.nav-btn, .mob-tab').forEach(function (b) {
         b.addEventListener('click', function () { switchView(b.getAttribute('data-view')); });
@@ -1389,7 +1784,9 @@
       });
 
       // CLIENT LINES
+      var cpChanged = null;
       function renderLines() {
+        queueMicrotask(function () { if (cpChanged) cpChanged(); });
         var q = document.getElementById('f-search').value.trim().toLowerCase();
         var fDev = document.getElementById('f-device').value;
         var fDays = document.getElementById('f-days').value;
@@ -1520,7 +1917,36 @@
         }
       });
 
-      // CLIENT ACCESS
+      var V31_STORE = 'cordless_v31_reseller_clients';
+      function saveV31Clients() {
+        try {
+          localStorage.setItem(V31_STORE, JSON.stringify(lines.map(function (l) {
+            return { id: l.id, name: l.name, device: l.device, days: l.days };
+          })));
+        } catch (e) {}
+      }
+      function copyV31(text) {
+        function fallback() {
+          var previous = document.activeElement;
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          if (previous && previous.focus) previous.focus({ preventScroll: true });
+          showToast(ok ? 'Copied' : 'Could not copy. Try again.');
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast('Copied'); }, fallback);
+        } else fallback();
+      }
+
+      // SEND LOGIN TO CLIENT
       function selectAccessClient(id, autoCheck) {
         var l = lines.find(function (x) { return x.id === id; }) || lines[0];
         if (!l) return;
@@ -1536,44 +1962,111 @@
         var q = document.getElementById('picker-search').value.trim().toLowerCase();
         var list = document.getElementById('picker-list');
         list.innerHTML = '';
-        lines.filter(function (l) { return !q || (l.name + ' ' + l.id + ' ' + l.device).toLowerCase().indexOf(q) !== -1; }).forEach(function (l) {
+        var found = lines.filter(function (l) { return !q || (l.name + ' ' + l.id + ' ' + l.device).toLowerCase().indexOf(q) !== -1; });
+        found.forEach(function (l) {
+          var selected = l.id === selectedAccessId;
           var btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'picker-item' + (l.id === selectedAccessId ? ' active' : '');
+          btn.className = 'sl-client' + (selected ? ' active' : '');
           btn.setAttribute('data-pick', l.id);
-          btn.innerHTML = '<div class="pi-main"><strong>' + l.name + ' (' + l.id + ')</strong><span>' + l.device + '</span></div><span class="pi-days">' + l.days + 'd</span>';
+          btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+          var radio = document.createElement('span');
+          radio.className = 'sl-radio';
+          radio.setAttribute('aria-hidden', 'true');
+          var main = document.createElement('span');
+          main.className = 'sl-client-main';
+          var name = document.createElement('strong');
+          name.textContent = l.name;
+          var meta = document.createElement('span');
+          meta.textContent = l.device + ', ' + l.id;
+          main.appendChild(name); main.appendChild(meta);
+          var days = document.createElement('span');
+          var st = statusOf(l.days);
+          days.className = 'sl-days' + (st === 'active' ? '' : ' ' + st);
+          days.textContent = st === 'expired' ? 'Expired' : l.days + (l.days === 1 ? ' day left' : ' days left');
+          btn.appendChild(radio); btn.appendChild(main); btn.appendChild(days);
           list.appendChild(btn);
         });
+        if (!found.length) {
+          var empty = document.createElement('p');
+          empty.className = 'sl-empty';
+          empty.textContent = 'No clients found.';
+          list.appendChild(empty);
+        }
       }
       function buildAccessMessage(l) {
         var num = l.id.replace('#', '');
-        var c = { m3u: 'https://live.cordless.show/m3u/' + num, code: '482190', portal: 'https://portal.yourbrand.tv', user: 'line_' + num, pass: 'TV' + num + 'x9' };
+        var c = { m3u: 'https://live.cordless.show/m3u/' + num, code: '482190', portal: BASE_URL + 'myportal/?c=' + encodeURIComponent(num), user: 'line_' + num, pass: 'TV' + num + 'x9' };
         var exp = addDaysIso(l.days);
         var gMain = GUIDES[deviceToGuideKey(l.device)];
         var checked = Array.from(document.querySelectorAll('#access-guide-checks input:checked')).map(function (cb) { return GUIDES[cb.value]; }).filter(Boolean);
-        var gTxt = checked.length ? '\n\nSetup guides:\n' + checked.map(function (g) { return '- ' + g.name + ': ' + BASE_URL + g.pdf; }).join('\n') : '';
+        var gTxt = checked.length ? '\n\nSetup guides:\n' + checked.map(function (g) { return g.name + ': ' + BASE_URL + g.pdf; }).join('\n') : '';
         var subj = brandName + ': Your streaming access (' + l.id + ')';
         if (accessFormat === 'whatsapp') {
-          return { subject: subj, creds: c, body: '*' + brandName + ' Access*\nHi ' + l.name + ',\n\nLine ' + l.id + ' is active for *' + l.days + ' days* (expires ' + exp + ').\n\n*M3U link:* ' + c.m3u + '\n*FireStick code:* ' + c.code + '\n*Portal:* ' + c.portal + '\n*Username:* ' + c.user + '\n*Password:* ' + c.pass + '\n\n*Setup (' + l.device + '):*\n' + gMain.shortSteps + gTxt };
+          var waStatus = l.days > 0 ? 'Line ' + l.id + ' is active for *' + l.days + ' days* (expires ' + exp + ').' : 'Line ' + l.id + ' has expired.';
+          return { subject: subj, creds: c, body: '*Your watch page:* ' + c.portal + '\n\n*' + brandName + '*\nHi ' + l.name + ',\n\n' + waStatus + '\n\n*M3U link:* ' + c.m3u + '\n*FireStick code:* ' + c.code + '\n*Username:* ' + c.user + '\n*Password:* ' + c.pass + '\n\n*Setup (' + l.device + '):*\n' + gMain.shortSteps + gTxt };
         }
-        return { subject: subj, creds: c, body: 'Hi ' + l.name + ',\n\nYour ' + brandName + ' line (' + l.id + ') is active for ' + l.days + ' days (expires ' + exp + ').\n\nEntry M3U link: ' + c.m3u + '\nFireStick Downloader code: ' + c.code + '\nPrivate portal URL: ' + c.portal + '\nUsername: ' + c.user + '\nPassword: ' + c.pass + '\n\nSetup (' + l.device + '):\n' + gMain.shortSteps + gTxt + '\n\n' + brandName };
+        var emStatus = l.days > 0 ? 'Your ' + brandName + ' line (' + l.id + ') is active for ' + l.days + ' days (expires ' + exp + ').' : 'Your ' + brandName + ' line (' + l.id + ') has expired.';
+        return { subject: subj, creds: c, body: 'Your watch page: ' + c.portal + '\n\nHi ' + l.name + ',\n\n' + emStatus + '\n\nEntry M3U link: ' + c.m3u + '\nFireStick Downloader code: ' + c.code + '\nUsername: ' + c.user + '\nPassword: ' + c.pass + '\n\nSetup (' + l.device + '):\n' + gMain.shortSteps + gTxt + '\n\n' + brandName };
+      }
+      function appendV31Text(el, text, parent) {
+        // Display WhatsApp emphasis and links without changing the text that gets copied.
+        if (accessFormat !== 'whatsapp') { appendV31Links(el, text); return; }
+        var re = /\*([^*\n]+)\*/g, last = 0, m;
+        while ((m = re.exec(text))) {
+          appendV31Links(el, text.slice(last, m.index));
+          var b = document.createElement('strong');
+          appendV31Links(b, m[1]);
+          el.appendChild(b);
+          last = re.lastIndex;
+        }
+        appendV31Links(el, text.slice(last));
+      }
+      function appendV31Links(el, text) {
+        text.split(/(https?:\/\/[^\s<]+)/g).forEach(function (part) {
+          if (/^https?:\/\//.test(part)) {
+            var s = document.createElement('span');
+            s.className = 'sl-link';
+            s.textContent = part;
+            el.appendChild(s);
+          } else el.appendChild(document.createTextNode(part));
+        });
       }
       function renderAccessMessage() {
         var l = lines.find(function (x) { return x.id === selectedAccessId; }) || lines[0];
         if (!l) return;
         var b = buildAccessMessage(l);
-        document.getElementById('access-client-title').textContent = 'Access for ' + l.name + ' (' + l.id + ')';
+        document.getElementById('access-client-title').textContent = 'For ' + l.name + ' (' + l.id + ')';
         document.getElementById('qf-m3u').textContent = b.creds.m3u;
         document.getElementById('qf-code').textContent = b.creds.code;
         document.getElementById('qf-portal').textContent = b.creds.portal;
+        document.getElementById('open-as-client').setAttribute('href', 'myportal/?c=' + encodeURIComponent(l.id.replace('#', '')));
         document.getElementById('qf-user').textContent = b.creds.user;
         document.getElementById('qf-pass').textContent = b.creds.pass;
         document.getElementById('msg-subj').textContent = b.subject;
-        document.getElementById('msg-subj-wrap').style.display = accessFormat === 'email' ? 'block' : 'none';
-        document.getElementById('msg-body').textContent = b.body;
+        document.getElementById('sl-mail-brand').textContent = brandName;
+        document.getElementById('sl-mail-avatar').textContent = brandName.charAt(0).toUpperCase();
+        document.getElementById('sl-mail-to').textContent = 'To ' + l.name + (l.email ? ' (' + l.email + ')' : '');
+        document.getElementById('msg-subj-wrap').hidden = accessFormat !== 'email';
+        document.getElementById('sl-stage').setAttribute('data-format', accessFormat);
+        document.querySelectorAll('#view-access .fmt-btn').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-fmt') === accessFormat ? 'true' : 'false'); });
+        var box = document.getElementById('msg-body');
+        box.textContent = '';
+        b.body.split('\n\n').forEach(function (part, i) {
+          var p = document.createElement('p');
+          if (i === 0) p.className = 'sl-first';
+          appendV31Text(p, part, box);
+          box.appendChild(p);
+        });
       }
       document.getElementById('picker-search').addEventListener('input', renderPicker);
-      document.getElementById('picker-list').addEventListener('click', function (e) { var b = e.target.closest('[data-pick]'); if (b) selectAccessClient(b.getAttribute('data-pick'), true); });
+      document.getElementById('picker-list').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-pick]');
+        if (!b) return;
+        var id = b.getAttribute('data-pick');
+        selectAccessClient(id, true);
+        document.querySelectorAll('#picker-list [data-pick]').forEach(function (x) { if (x.getAttribute('data-pick') === id) x.focus({ preventScroll: true }); });
+      });
       document.querySelectorAll('.fmt-btn').forEach(function (b) {
         b.addEventListener('click', function () {
           accessFormat = b.getAttribute('data-fmt');
@@ -1582,14 +2075,14 @@
         });
       });
       document.querySelectorAll('#access-guide-checks input').forEach(function (cb) { cb.addEventListener('change', renderAccessMessage); });
-      document.getElementById('quick-fields').addEventListener('click', function (e) {
+      document.querySelector('#view-access .sl-preview').addEventListener('click', function (e) {
         var b = e.target.closest('[data-copy-field]');
-        if (b) copyText(document.getElementById('qf-' + b.getAttribute('data-copy-field')).textContent, 'Copied');
+        if (b) copyV31(document.getElementById('qf-' + b.getAttribute('data-copy-field')).textContent);
       });
       document.getElementById('copy-full-msg-btn').addEventListener('click', function () {
         var l = lines.find(function (x) { return x.id === selectedAccessId; }) || lines[0];
         var b = buildAccessMessage(l);
-        copyText(accessFormat === 'email' ? ('Subject: ' + b.subject + '\n\n' + b.body) : b.body, 'Copied message for ' + l.name);
+        copyV31(accessFormat === 'email' ? ('Your watch page: ' + b.creds.portal + '\n\nSubject: ' + b.subject + '\n\n' + b.body.split('\n\n').slice(1).join('\n\n')) : b.body);
       });
       document.getElementById('open-client-guide-btn').addEventListener('click', function () {
         var l = lines.find(function (x) { return x.id === selectedAccessId; }) || lines[0];
@@ -1642,31 +2135,52 @@
         return { key: 'starter', name: 'Starter', rate: 0.45, savePct: 0 };
       }
       function fmtMoney(n) { return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      var lastBuyOrder = '';
+      function closeDeposit() {
+        document.getElementById('deposit-addr').classList.remove('show');
+        document.getElementById('gen-addr-btn').setAttribute('aria-expanded', 'false');
+      }
       function updateCalc() {
-        var days = Math.max(100, parseInt(document.getElementById('calc-days').value, 10) || 100);
+        var days = Math.min(50000, Math.max(100, parseInt(document.getElementById('calc-days').value, 10) || 100));
         var retail = Math.max(0.5, parseFloat(document.getElementById('calc-retail').value) || 13.35);
         var clients = Math.max(1, parseInt(document.getElementById('calc-clients').value, 10) || 1);
         var t = tierForDays(days);
         var cost = days * t.rate;
-        var cm = days / 30;
-        var rev = cm * retail;
+        var rev = days / 30 * retail;
         var prof = rev - cost;
         var marg = rev > 0 ? (prof / rev) * 100 : 0;
-        document.getElementById('calc-days-hint').textContent = days.toLocaleString();
-        document.getElementById('calc-tier-pill').textContent = t.name + ' ($' + t.rate.toFixed(2) + '/day' + (t.savePct ? ', save ' + t.savePct + '%' : '') + ')';
-        document.getElementById('out-cost').textContent = fmtMoney(cost);
-        document.getElementById('out-cost-sub').textContent = fmtMoney(t.rate * 30) + ' per 30d client';
-        document.getElementById('out-rev').textContent = fmtMoney(rev);
-        document.getElementById('out-rev-sub').textContent = cm.toFixed(1) + ' client-months at ' + fmtMoney(retail);
-        document.getElementById('out-profit').textContent = fmtMoney(prof);
-        document.getElementById('out-profit-sub').textContent = prof >= 0 ? 'Estimated net profit' : 'Below cost at this retail';
-        document.getElementById('out-margin').textContent = marg.toFixed(1) + '%';
-        document.getElementById('out-runway').textContent = (days / (clients * 30)).toFixed(1) + ' months for ' + clients + ' lines';
-        document.getElementById('pay-total-usdt').textContent = fmtMoney(cost) + ' USDT';
-        document.getElementById('tier-sel-label').textContent = t.name + ' pack (' + days.toLocaleString() + ' days at $' + t.rate.toFixed(2) + '/day)';
-        document.querySelectorAll('#tier-grid .rate-col[data-tier-key]').forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-tier-key') === t.key); });
+        var set = function (id, v) { document.getElementById(id).textContent = v; };
+        set('out-cost', fmtMoney(cost));
+        set('out-rev', fmtMoney(rev));
+        set('out-profit', fmtMoney(prof));
+        set('out-margin', marg.toFixed(1) + '%');
+        var months = days / (clients * 30);
+        if (months < 1) {
+          var dur = Math.max(1, Math.round(days / clients));
+          set('out-runway', 'Lasts about ' + dur + (dur === 1 ? ' day for ' : ' days for ') + clients + (clients === 1 ? ' line' : ' lines'));
+        } else {
+          set('out-runway', 'Lasts about ' + Number(months.toFixed(1)).toLocaleString('en-US') + (months.toFixed(1) === '1.0' ? ' month for ' : ' months for ') + clients + (clients === 1 ? ' line' : ' lines'));
+        }
+        set('bd-profit-note', prof < 0 ? 'Your current client price is lower than your cost. Estimates assume you resell every day.' : 'Estimates assume you resell every day, at one month per 30 days.');
+        set('pay-total-usdt', fmtMoney(cost));
+        set('bd-pack-name', t.name + ' pack');
+        set('bd-days', days.toLocaleString('en-US'));
+        set('bd-rate', fmtMoney(t.rate));
+        set('bd-save', fmtMoney(days * .45 - cost));
+        document.getElementById('bd-save-row').hidden = t.savePct === 0;
+        set('bd-after', (resellerDaysBalance + days).toLocaleString('en-US') + ' days');
+        set('gen-addr-btn', 'Pay ' + fmtMoney(cost) + ' in ' + (selectedCoin === 'btc' ? 'BTC' : 'USDT'));
+        document.querySelectorAll('#tier-grid [data-tier-key]').forEach(function (c) {
+          var on = Number(c.getAttribute('data-days')) === days || (c.getAttribute('data-tier-key') === t.key && days !== 100 && ![100,500,2000,5000].includes(days));
+          c.classList.toggle('active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.coin-btn').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-coin') === selectedCoin ? 'true' : 'false'); });
+        var order = days + ':' + selectedCoin;
+        if (lastBuyOrder && lastBuyOrder !== order) closeDeposit();
+        lastBuyOrder = order;
       }
-      document.querySelectorAll('#tier-grid .rate-col[data-tier-key]').forEach(function (c) {
+      document.querySelectorAll('#tier-grid [data-tier-key]').forEach(function (c) {
         c.addEventListener('click', function () {
           var d = parseInt(c.getAttribute('data-days'), 10);
           document.getElementById('calc-days').value = d;
@@ -1676,6 +2190,10 @@
       });
       document.getElementById('calc-days-slider').addEventListener('input', function () { document.getElementById('calc-days').value = this.value; updateCalc(); });
       document.getElementById('calc-days').addEventListener('input', function () { document.getElementById('calc-days-slider').value = Math.max(100, Math.min(10000, parseInt(this.value, 10) || 100)); updateCalc(); });
+      document.getElementById('calc-days').addEventListener('change', function () {
+        document.getElementById('calc-days').value = String(Math.min(50000, Math.max(100, parseInt(this.value, 10) || 100)));
+        updateCalc();
+      });
       document.getElementById('calc-retail').addEventListener('input', updateCalc);
       document.getElementById('calc-clients').addEventListener('input', updateCalc);
       document.getElementById('custom-vol-btn').addEventListener('click', function () {
@@ -1688,15 +2206,21 @@
         b.addEventListener('click', function () {
           selectedCoin = b.getAttribute('data-coin');
           document.querySelectorAll('.coin-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
-          document.getElementById('deposit-addr').classList.remove('show');
+          closeDeposit();
+          updateCalc();
         });
       });
       document.getElementById('gen-addr-btn').addEventListener('click', function () {
-        document.getElementById('addr-label').textContent = (selectedCoin === 'btc' ? 'Bitcoin (BTC)' : 'Tether (USDT TRC20)') + ' for ' + document.getElementById('pay-total-usdt').textContent;
+        document.getElementById('addr-label').textContent = (selectedCoin === 'btc' ? 'Bitcoin (BTC)' : 'Tether (USDT TRC20)') + ', total ' + document.getElementById('pay-total-usdt').textContent;
         document.getElementById('addr-val').textContent = selectedCoin === 'btc' ? 'bc1q9x7k4m2p8v5n3w6r0t2y4u8c5f9h2j6k8m3p9q' : 'TY8x4m2p9v5n3w6r0t2y4u8c5f9h2j6k8m';
-        document.getElementById('deposit-addr').classList.add('show');
+        document.getElementById('bd-network').textContent = selectedCoin === 'btc' ? 'The amount in BTC depends on the exchange rate at the time of payment.' : 'Send only USDT on the TRC20 network to this address.';
+        var dep = document.getElementById('deposit-addr');
+        dep.classList.add('show');
+        this.setAttribute('aria-expanded', 'true');
+        dep.focus({ preventScroll: true });
+        dep.scrollIntoView({ block: 'nearest' });
       });
-      document.getElementById('copy-addr-btn').addEventListener('click', function () { copyText(document.getElementById('addr-val').textContent, 'Deposit address copied'); });
+      document.getElementById('copy-addr-btn').addEventListener('click', function () { copyV31(document.getElementById('addr-val').textContent); });
 
       // REMOVE DAYS MODAL
       function updateDedMath() {
@@ -1822,6 +2346,196 @@
         inp.value = '';
       });
 
+
+      // CLIENT PORTAL SETTINGS AND TOP UP REQUESTS
+      var CP = window.CordlessPortal;
+      var psDraft = CP.settings();
+      var psSaved = CP.read(CP.KEYS.settings, null);
+      var psLogo = psDraft.logo || '';
+      var psSize = 'mobile';
+      function cpEl(tag, cls, text) {
+        var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;
+      }
+      function cpRequests() {
+        var r=CP.read(CP.KEYS.requests,[]);
+        return Array.isArray(r)?r:[];
+      }
+      var cpInitialized=false;
+      function saveCpState() {
+        if(!cpInitialized)return;
+        saveV31Clients();
+        CP.write(CP.KEYS.state,{lines:lines,balance:resellerDaysBalance});
+      }
+      function $cp(id){return document.getElementById(id);}
+      function drawCpRequests() {
+        if(!cpInitialized)return;
+        var pending=cpRequests().filter(function(r){return r && r.status==='pending';});
+        $cp('topup-requests').hidden=!pending.length;
+        $cp('tr-count').textContent=pending.length+' pending';
+        document.querySelectorAll('.cp-request-badge').forEach(function(b){b.textContent=String(pending.length);b.hidden=!pending.length;});
+        var list=$cp('tr-list');list.textContent='';
+        pending.slice().reverse().forEach(function(r){
+          var l=lines.find(function(x){return x.id===r.line;});
+          var row=cpEl('div','tr-row'),info=cpEl('div','tr-info');
+          info.appendChild(cpEl('strong','', (l?l.name:r.name)+' ('+r.line+')'));
+          var d=new Date(r.created);
+          var when=isNaN(d.getTime())?'':d.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Singapore'})+' SGT';
+          info.appendChild(cpEl('span','',r.days+' days'+(r.price!==null&&r.price!==undefined?' for '+CP.money(r.price):'')+(when?', '+when:'')));
+          if(r.note)info.appendChild(cpEl('p','tr-note',r.note));
+          var acts=cpEl('div','tr-actions');
+          var approve=cpEl('button','btn-primary','Approve +'+r.days+' days');approve.type='button';approve.dataset.approve=r.id;
+          var dismiss=cpEl('button','btn-ghost','Dismiss');dismiss.type='button';dismiss.dataset.dismiss=r.id;
+          acts.appendChild(approve);acts.appendChild(dismiss);row.appendChild(info);row.appendChild(acts);list.appendChild(row);
+        });
+      }
+      $cp('tr-list').addEventListener('click',function(e){
+        var a=e.target.closest('[data-approve]'),d=e.target.closest('[data-dismiss]');
+        if(!a&&!d)return;
+        var id=a?a.dataset.approve:d.dataset.dismiss;
+        var all=cpRequests(),r=all.find(function(x){return x.id===id&&x.status==='pending';});
+        if(!r){drawCpRequests();return;}
+        if(a){
+          var l=lines.find(function(x){return x.id===r.line;});
+          var days=Number(r.days);
+          if(!l||!Number.isInteger(days)||days<=0){showToast('This request cannot be approved.');return;}
+          if(resellerDaysBalance<days){showToast('Not enough days in your balance. Buy more days first.');return;}
+          var next=JSON.parse(JSON.stringify(all));
+          next.find(function(x){return x.id===id;}).status='approved';
+          if(!CP.write(CP.KEYS.requests,next)){showToast('Could not save. Try again.');return;}
+          l.days+=days;resellerDaysBalance-=days;
+          if(!Array.isArray(l.history))l.history=[];
+          l.history.unshift('Top up request approved: +'+days+' days');
+          renderLines();renderPicker();renderAccessMessage();updateCalc();
+          showToast('Added '+days+' days to '+l.id);
+        }else{
+          r.status='dismissed';
+          if(!CP.write(CP.KEYS.requests,all)){showToast('Could not save. Try again.');return;}
+          showToast('Request dismissed');
+        }
+        drawCpRequests();
+      });
+
+      function psAddPrice(p){
+        var row=cpEl('div','ps-price');
+        var days=cpEl('input');days.type='number';days.min='1';days.max='3650';days.step='1';days.required=true;days.value=p?String(p.days):'';days.className='ps-days';days.setAttribute('aria-label','Days');
+        var price=cpEl('input');price.type='number';price.min='0';price.max='100000';price.step='.01';price.required=true;price.value=p?String(p.price):'';price.className='ps-price-value';price.setAttribute('aria-label','Price in dollars');
+        var rm=cpEl('button','ps-btn','Remove');rm.type='button';
+        rm.addEventListener('click',function(){row.remove();psUpdate();});
+        row.appendChild(days);row.appendChild(price);row.appendChild(rm);$cp('ps-prices').appendChild(row);
+      }
+      function psCollect(){
+        var prices=Array.from(document.querySelectorAll('#ps-prices .ps-price')).map(function(row){
+          var d=row.querySelector('.ps-days').value,p=row.querySelector('.ps-price-value').value;
+          return {days:d===''?'':Number(d),price:p===''?'':Number(p)};
+        });
+        return {brand:$cp('ps-brand').value.trim(),logo:psLogo,welcome:$cp('ps-welcome').value.trim(),whatsapp:$cp('ps-whatsapp').value.trim(),telegram:$cp('ps-telegram').value.trim(),email:$cp('ps-email').value.trim(),showPrices:$cp('ps-show-prices').checked,prices:prices};
+      }
+      function psSend(){
+        var f=$cp('ps-frame');
+        if(f.contentWindow&&f.getAttribute('src'))f.contentWindow.postMessage({type:'cordless-portal-preview',settings:psCollect()},location.origin);
+      }
+      function psUpdate(initial){
+        var s=psCollect(),show=s.showPrices;
+        $cp('ps-prices-wrap').hidden=!show;
+        document.querySelectorAll('#ps-prices input').forEach(function(i){i.disabled=!show;});
+        var box=$cp('ps-logo-preview');box.textContent='';
+        if(psLogo){var img=cpEl('img');img.src=psLogo;img.alt='Your logo';box.appendChild(img);}
+        else box.textContent=(s.brand||'Y').charAt(0).toUpperCase();
+        $cp('ps-logo-remove').hidden=!psLogo;
+        if(!initial){$cp('ps-status').textContent='Unsaved changes';$cp('ps-error').textContent='';}
+        psSend();
+      }
+      function psLoad(s){
+        $cp('ps-brand').value=s.brand||'';
+        $cp('ps-welcome').value=s.welcome||'';
+        $cp('ps-whatsapp').value=s.whatsapp||'';
+        $cp('ps-telegram').value=s.telegram||'';
+        $cp('ps-email').value=s.email||'';
+        $cp('ps-show-prices').checked=!!s.showPrices;
+        psLogo=s.logo||'';
+        $cp('ps-prices').textContent='';
+        (Array.isArray(s.prices)?s.prices:[]).forEach(psAddPrice);
+        psUpdate(true);
+      }
+      function psFit(){
+        var stage=$cp('ps-stage'),box=$cp('ps-frame-box'),f=$cp('ps-frame');
+        var available=stage.clientWidth-24;
+        if(available<=0)return;
+        var w=psSize==='mobile'?390:1120;
+        var h=psSize==='mobile'?780:850;
+        var scale=Math.min(1,available/w);
+        f.style.width=w+'px';f.style.height=h+'px';f.style.transform='scale('+scale+')';
+        box.style.width=(w*scale)+'px';box.style.height=(h*scale)+'px';
+      }
+      function psOpen(){
+        var f=$cp('ps-frame');
+        if(!f.getAttribute('src'))f.src='myportal/?c=4808&preview=1';
+        else psSend();
+        requestAnimationFrame(psFit);
+      }
+      $cp('ps-frame').addEventListener('load',psSend);
+      window.addEventListener('message',function(e){
+        if(e.origin===location.origin&&e.source===$cp('ps-frame').contentWindow&&e.data&&e.data.type==='cordless-portal-ready')psSend();
+      });
+      window.addEventListener('resize',psFit);
+      document.querySelectorAll('[data-preview-size]').forEach(function(b){
+        b.addEventListener('click',function(){
+          psSize=b.dataset.previewSize;
+          document.querySelectorAll('[data-preview-size]').forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});
+          psFit();
+        });
+      });
+      $cp('ps-form').addEventListener('input',function(){psUpdate();});
+      $cp('ps-form').addEventListener('change',function(e){if(e.target.id!=='ps-logo')psUpdate();});
+      $cp('ps-add-price').addEventListener('click',function(){psAddPrice(null);psUpdate();});
+      $cp('ps-logo').addEventListener('change',function(){
+        var file=this.files[0];this.value='';
+        if(!file)return;
+        if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>1024*1024){
+          $cp('ps-error').textContent='Choose a PNG, JPG or WebP logo up to 1 MB.';
+          $cp('ps-error').scrollIntoView({block:'nearest'});return;
+        }
+        var reader=new FileReader();
+        reader.onload=function(){psLogo=String(reader.result);psUpdate();};
+        reader.onerror=function(){$cp('ps-error').textContent='Could not read that logo. Try another file.';};
+        reader.readAsDataURL(file);
+      });
+      $cp('ps-logo-remove').addEventListener('click',function(){psLogo='';psUpdate();});
+      $cp('ps-form').addEventListener('submit',function(e){
+        e.preventDefault();
+        var s=psCollect(),error='';
+        if(!s.brand)error='Enter your brand name.';
+        else if(s.whatsapp&&(!/^[+()\d\s]+$/.test(s.whatsapp)||s.whatsapp.replace(/\D/g,'').length<6))error='Enter a WhatsApp number with its country code.';
+        else if(s.telegram&&!/^[A-Za-z0-9_]{3,64}$/.test(s.telegram.replace(/^https?:\/\/(www\.)?t\.me\//i,'').replace(/^@/,'')))error='Enter a valid Telegram username.';
+        else if(s.showPrices&&!s.prices.length)error='Add at least one renewal option or turn off the price list.';
+        if(error){$cp('ps-error').textContent=error;$cp('ps-error').scrollIntoView({block:'nearest'});return;}
+        if(!CP.write(CP.KEYS.settings,s)){$cp('ps-error').textContent='Could not save. Try a smaller logo or allow browser storage.';return;}
+        brandName=s.brand;
+        $cp('prof-brand').value=s.brand;
+        $cp('side-brand-label').textContent=s.brand;
+        renderAccessMessage();updateAddPreview();
+        $cp('ps-status').textContent='Saved';$cp('ps-error').textContent='';
+        showToast('Client portal saved');
+      });
+
+      var cpStored=CP.read(CP.KEYS.state,null);
+      if(cpStored&&Array.isArray(cpStored.lines)&&cpStored.lines.length){
+        lines=cpStored.lines;
+        if(typeof cpStored.balance==='number')resellerDaysBalance=cpStored.balance;
+      }
+      if(psSaved&&psSaved.brand){
+        brandName=psSaved.brand;
+        $cp('prof-brand').value=brandName;
+        $cp('side-brand-label').textContent=brandName;
+      }
+      cpInitialized=true;
+      psLoad(psDraft);
+      window.addEventListener('storage',function(e){
+        if(e.key===CP.KEYS.requests||e.key===null)drawCpRequests();
+      });
+
+      cpChanged = function () { saveCpState(); drawCpRequests(); };
+      cpOpenPortal = psOpen;
       renderLines();
       renderGuides();
       selectAccessClient('#4821', true);

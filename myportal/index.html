@@ -3,209 +3,491 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Client Portal | Cordless</title>
+  <title>Client Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: #0A0E14; color: #EEF2F7; font-family: 'Space Grotesk', sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; }
-    .mono-inv { filter: brightness(0) invert(1); }
-
-    /* Login */
-    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
-    .login-box { width: 100%; max-width: 390px; background: #101620; border: 1px solid #1E2736; border-radius: 10px; padding: 28px 26px; }
-    .login-logo .brand-svg { height: 28px; width: auto; display: block; margin-bottom: 22px; }
-    .login-box h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; margin: 0 0 18px; letter-spacing: -0.02em; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12.5px; font-weight: 600; color: #9BA8BA; margin-bottom: 6px; }
-    .field input { width: 100%; background: #0A0E14; border: 1px solid #263245; border-radius: 7px; padding: 11px 12px; color: #EEF2F7; font-family: inherit; font-size: 14.5px; outline: none; }
-    .field input:focus { border-color: #19E6C1; }
-    .btn-primary { width: 100%; appearance: none; background: #19E6C1; color: #070B10; border: 0; border-radius: 7px; padding: 12px 16px; font-family: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; }
-    .err-msg { display: none; color: #FCA5A5; font-size: 13px; margin-bottom: 12px; }
-
-    /* Dashboard */
-    .dash-wrap { display: none; min-height: 100vh; }
-    .dash-top { border-bottom: 1px solid #1E2736; background: #101620; }
-    .dash-top-in { max-width: 760px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .dash-top-in .brand-svg { height: 24px; width: auto; display: block; }
-    .signout-btn { appearance: none; background: transparent; border: 1px solid #263245; color: #9BA8BA; font-family: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 6px; cursor: pointer; }
-    .signout-btn:hover { color: #EEF2F7; border-color: #3B4C66; }
-
-    .dash-main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; display: flex; flex-direction: column; gap: 24px; }
-
-    .block { background: #101620; border: 1px solid #1E2736; border-radius: 10px; overflow: hidden; }
-    .block-head { padding: 14px 20px; border-bottom: 1px solid #1E2736; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .block-head h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; margin: 0; color: #EEF2F7; }
-    .block-body { padding: 20px; }
-
-    /* 1. Days left */
-    .days-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .days-big { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 48px; line-height: 1; letter-spacing: -0.03em; color: #19E6C1; font-variant-numeric: tabular-nums; }
-    .days-big span { font-size: 18px; font-weight: 700; color: #9BA8BA; margin-left: 6px; }
-    .days-meta { font-size: 13.5px; color: #9BA8BA; font-variant-numeric: tabular-nums; }
-    .status-dot { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #EEF2F7; }
-    .status-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #19E6C1; }
-
-    /* 2. Entry link */
-    .copy-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #0A0E14; border: 1px solid #263245; border-radius: 7px; padding: 11px 12px; }
-    .copy-row + .copy-row { margin-top: 10px; }
-    .copy-meta { min-width: 0; }
-    .copy-meta span { display: block; font-size: 11.5px; color: #64748B; margin-bottom: 2px; }
-    .copy-meta code { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #EEF2F7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .btn-copy { appearance: none; background: #19E6C1; color: #070B10; border: 0; border-radius: 6px; padding: 8px 14px; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .btn-copy.sub { background: #151D2B; color: #EEF2F7; border: 1px solid #263245; }
-
-    /* 3. Guides list */
-    .guide-list { display: flex; flex-direction: column; }
-    .guide-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; border-top: 1px solid #1E2736; }
-    .guide-row:first-child { border-top: 0; }
-    .guide-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .guide-left img { height: 18px; width: auto; flex-shrink: 0; }
-    .guide-left strong { font-size: 14px; font-weight: 600; color: #EEF2F7; }
-    .guide-dl { display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 6px; border: 1px solid #263245; background: #0A0E14; color: #EEF2F7; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-    .guide-dl:hover { border-color: #19E6C1; color: #19E6C1; }
-
-    .toast { position: fixed; right: 20px; bottom: 20px; background: #19E6C1; color: #070B10; font-weight: 700; font-size: 13.5px; padding: 10px 16px; border-radius: 7px; display: none; z-index: 50; }
-    .toast.show { display: block; }
-
-    @media (max-width: 540px) {
-      .dash-main { padding: 20px 14px 44px; gap: 18px; }
-      .block-head, .block-body { padding: 14px; }
-      .guide-row { padding: 12px 14px; }
-      .days-big { font-size: 40px; }
-      .copy-row { flex-direction: column; align-items: stretch; }
-      .btn-copy { width: 100%; }
-    }
-  </style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#0A0E14;color:#EEF2F7;font-family:'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,textarea,select{font-family:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #19E6C1;outline-offset:3px}
+[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;font:800 24px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.5px;color:#EEF2F7;overflow-wrap:anywhere}
+.brand img{display:block;max-width:170px;max-height:42px;width:auto;height:auto;object-fit:contain}
+.brand-mark{display:flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;border-radius:8px;background:#19E6C1;color:#0A0E14;font:800 23px 'Bricolage Grotesque',sans-serif}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 16px;border:1px solid #3A485C;border-radius:7px;background:#151D2B;color:#EEF2F7;font-size:13.5px;font-weight:600;line-height:1.25;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#19E6C1;color:#19E6C1}
+.btn.primary{background:#19E6C1;border-color:#19E6C1;color:#070B10;font-weight:700}
+.btn.primary:hover{background:#4DEED0;color:#070B10}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+.login-box{width:100%;max-width:880px;display:grid;grid-template-columns:1fr 1fr;background:#101620;border:1px solid #2B3749;border-radius:14px;overflow:hidden}
+.login-brand{background:#183B35;padding:40px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:64px}
+.login-brand h2{font:800 42px/1.03 'Bricolage Grotesque',sans-serif;letter-spacing:-1px;margin:0;overflow-wrap:anywhere}
+.login-brand .platforms{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.login-brand .platforms img{height:24px;width:42px;object-fit:contain;object-position:left center}
+.login-form-wrap{padding:48px 38px;display:flex;flex-direction:column;justify-content:center}
+.login-form-wrap h1{font:800 30px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.6px;margin:0 0 24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;color:#C5CFDC;margin-bottom:7px}
+.field input,.field textarea{width:100%;background:#0A0E14;border:1px solid #3A485C;border-radius:7px;padding:12px;color:#EEF2F7;font-size:15px}
+.field textarea{resize:vertical;min-height:80px}
+.login-form-wrap .btn{width:100%;min-height:48px;margin-top:6px;font-size:15px}
+.err-msg{display:none;color:#FF9B9B;font-size:13px;margin-bottom:12px}
+.dash-wrap{display:none;min-height:100vh}
+.dash-top{border-bottom:1px solid #263245;background:#101620}
+.dash-top-in{max-width:1280px;margin:auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.signout{appearance:none;background:transparent;border:1px solid #3A485C;color:#C5CFDC;font-size:13px;font-weight:600;padding:8px 13px;border-radius:7px;cursor:pointer;flex-shrink:0}
+.signout:hover{color:#EEF2F7;border-color:#19E6C1}
+.dash-main{max-width:1280px;margin:auto;padding:28px 32px 40px;display:grid;grid-template-columns:minmax(320px,.82fr) minmax(0,1.4fr);grid-template-areas:"hero steps" "notice steps" "login steps" "offers steps" "help help";gap:20px;align-items:stretch}
+.card{background:#101620;border:1px solid #263245;border-radius:12px;padding:24px;min-width:0}
+h1,h2,h3,p{margin-top:0}
+h2{font:800 25px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.5px;margin-bottom:0}
+.hero{grid-area:hero;background:#183B35;border-color:#28584E;padding:28px}
+.hero-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:24px}
+.hero h1{font:800 40px/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-1.1px;overflow-wrap:anywhere;margin-bottom:8px}
+.hero-line{font-size:13.5px;color:#D0E2DD;margin:0}
+.status{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;background:#0A0E14;border:1px solid #35675D;border-radius:30px;padding:6px 11px;font-size:12.5px;font-weight:600}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:#19E6C1}
+.hero.low{background:#302719;border-color:#66502A}
+.hero.low .status{border-color:#86662F;color:#FFB020}
+.hero.low .status::before{background:#FFB020}
+.time{display:flex;align-items:center;gap:24px;margin-bottom:24px}
+.ring{position:relative;width:142px;height:142px;flex:0 0 142px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ring-track{fill:none;stroke:#0A0E14;stroke-width:10}
+.ring-value{fill:none;stroke:#19E6C1;stroke-width:10;stroke-linecap:round}
+.hero.low .ring-value{stroke:#FFB020}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-center strong{font:800 48px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.ring-center span{font-size:12.5px;color:#D0E2DD;margin-top:4px}
+.expiry-label{font-size:13px;color:#D0E2DD;margin-bottom:6px}
+.expiry{font:800 25px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.4px;margin-bottom:12px}
+.low-text{font-size:13.5px;line-height:1.45;color:#FFD58A;margin:0}
+.hero .primary{width:100%;min-height:48px;font-size:15px}
+.pending{margin:12px 0 0;font-size:13px;line-height:1.45;color:#EEF2F7}
+.notice{grid-area:notice}
+.notice-from{font-size:12.5px;color:#AAB6C5;margin-bottom:7px;font-weight:600}
+.notice p:last-child{margin-bottom:0;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.steps-card{grid-area:steps;padding:28px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.devices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:28px}
+.device{appearance:none;min-width:0;min-height:104px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0A0E14;border:1px solid #2B3749;border-radius:9px;color:#C5CFDC;font-size:13px;font-weight:600;cursor:pointer}
+.device img{width:100%;max-width:74px;height:30px;object-fit:contain}
+.device:hover{border-color:#62738A}
+.device.active{background:#15302F;border-color:#19E6C1;box-shadow:inset 0 0 0 1px #19E6C1;color:#EEF2F7}
+.mono-inv{filter:brightness(0) invert(1)}
+.steps{list-style:none;margin:0;padding:0}
+.step{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;padding-bottom:28px}
+.step:last-child{padding-bottom:0}
+.step:not(:last-child)::before{content:"";position:absolute;left:17px;top:40px;bottom:6px;width:2px;background:#2B3749}
+.step-num{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#EEF2F7;color:#0A0E14;font:800 17px 'Bricolage Grotesque',sans-serif}
+.step h3{font:800 20px/1.2 'Bricolage Grotesque',sans-serif;margin:0 0 7px;padding-top:5px;letter-spacing:-.2px}
+.step p{font-size:14px;line-height:1.55;color:#B6C2D1;margin:0}
+.value{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 10px 10px 14px;background:#0A0E14;border:1px solid #2B3749;border-radius:8px;min-width:0}
+.value>div{min-width:0;flex:1}
+.value span{display:block;font-size:12px;color:#AAB6C5;margin-bottom:3px}
+code{font:500 14px/1.45 'Space Grotesk',sans-serif;color:#EEF2F7;overflow-wrap:anywhere}
+.value code.teal{color:#19E6C1;font-weight:600}
+.mini{min-height:34px;padding:6px 12px;font-size:12.5px;flex-shrink:0}
+.steps-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #263245;margin-top:28px;padding-top:20px;color:#AAB6C5;font-size:13px}
+.login-card{grid-area:login}
+.login-card h2{font-size:21px;margin-bottom:14px}
+.cred{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #263245}
+.cred:last-child{padding-bottom:0}
+.cred-label{display:block;font-size:12px;color:#AAB6C5;margin-bottom:3px}
+.cred-actions{display:flex;gap:6px}
+.offers{grid-area:offers}
+.offers h2{font-size:21px;margin-bottom:14px}
+.offer{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 0;border:0;border-top:1px solid #263245;background:none;color:#EEF2F7;text-align:left;font-size:14px;cursor:pointer}
+.offer:last-child{padding-bottom:0}
+.offer strong{color:#19E6C1}
+.offer:hover>span{text-decoration:underline}
+.help{grid-area:help;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px 24px}
+.help h2{font-size:20px}
+.fixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.fixes li{font-size:13px;line-height:1.4;color:#C5CFDC;padding-left:14px;border-left:1px solid #344155}
+.fixes strong{display:block;color:#EEF2F7;margin-bottom:2px;font-size:13.5px}
+dialog{width:min(460px,calc(100% - 24px));max-height:calc(100vh - 24px);padding:24px;background:#101620;color:#EEF2F7;border:1px solid #3A485C;border-radius:12px}
+dialog::backdrop{background:rgba(3,6,10,.78)}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.dialog-head h2{font-size:24px}
+.choices{display:grid;gap:8px;margin:0 0 18px;padding:0;border:0;max-height:280px;overflow-y:auto}
+.choice{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:1px solid #344155;border-radius:7px;cursor:pointer;font-size:14px;font-weight:600}
+.choice:has(input:checked){background:#15302F;border-color:#19E6C1}
+.choice>span{display:flex;align-items:center;gap:10px}
+.choice input{accent-color:#19E6C1;width:17px;height:17px;margin:0}
+.dialog .full,.dialog-actions .primary{width:100%;min-height:48px}
+.dialog-note{font-size:13px;line-height:1.5;color:#AAB6C5;margin:12px 0 0}
+.contacts{display:flex;flex-direction:column;gap:8px}
+.contacts .btn{width:100%;justify-content:flex-start;min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.confirm{font-size:16px;line-height:1.5;margin:0 0 10px}
+.toast{position:fixed;z-index:100;right:20px;bottom:20px;background:#19E6C1;color:#070B10;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:7px;display:none}
+.toast.show{display:block}
+@media(max-width:1050px){
+.help{grid-template-columns:1fr auto}.fixes{grid-column:1/-1;grid-row:2}.fixes li:first-child{border-left:0;padding-left:0}
+}
+@media(max-width:800px){
+.dash-top-in{padding:13px 16px}.brand{font-size:20px}.brand-mark{width:32px;height:32px;flex-basis:32px;font-size:19px}.brand img{max-height:34px;max-width:140px}
+.dash-main{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "notice" "steps" "login" "offers" "help";padding:14px 12px 28px;gap:14px}
+.card,.steps-card{padding:18px 16px;border-radius:10px}
+.hero{padding:20px 16px}.hero-head{margin-bottom:18px}.hero h1{font-size:34px}
+.time{gap:20px;margin-bottom:18px}.ring{width:116px;height:116px;flex-basis:116px}.ring-center strong{font-size:40px}.expiry{font-size:22px}
+.section-head{margin-bottom:16px}h2{font-size:23px}
+.devices{gap:6px;margin-bottom:24px}.device{min-height:78px;padding:10px 3px;gap:8px;font-size:11.5px}.device img{height:23px;max-width:100%}
+.step{grid-template-columns:28px minmax(0,1fr);gap:12px;padding-bottom:24px}.step-num{width:28px;height:28px;font-size:14px}.step:not(:last-child)::before{left:13px;top:32px;bottom:4px}.step h3{font-size:18px;padding-top:3px}
+.value{align-items:center;padding:9px 8px 9px 10px;gap:8px}.value code{font-size:12.5px}
+.steps-foot{margin-top:22px}.help{grid-template-columns:1fr;gap:16px}.fixes{grid-template-columns:1fr;gap:12px}.help .btn{width:100%}
+.login-wrap{padding:16px 12px;align-items:center}.login-box{grid-template-columns:1fr;max-width:440px}.login-brand{padding:24px;gap:24px}.login-brand h2{font-size:30px}.login-brand .platforms{margin-top:18px}.login-form-wrap{padding:26px 24px}.login-form-wrap h1{font-size:25px;margin-bottom:20px}
+.field input,.field textarea{font-size:16px}
+}
+@media(max-width:350px){.devices{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-head{flex-direction:column}}
+</style>
+  <script src="../portal-data.js?v=31"></script>
 </head>
 <body>
   <div class="login-wrap" id="login-view">
     <div class="login-box">
-      <div class="login-logo"><svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg></div>
-      <h1>Sign in to your account</h1>
-      <div class="err-msg" id="err-msg">Enter your username and password.</div>
-      <form id="login-form">
-        <div class="field">
-          <label for="u-in">Username</label>
-          <input id="u-in" type="text" value="line_4821" autocomplete="username" />
+      <div class="login-brand">
+        <div class="brand" data-brand></div>
+        <div>
+          <h2 id="login-welcome">Welcome back</h2>
+          <div class="platforms" aria-hidden="true">
+            <img class="mono-inv" src="../assets/logos/firetv.png" alt="">
+            <img class="mono-inv" src="../assets/logos/androidtv.svg" alt="">
+            <img class="mono-inv" src="../assets/logos/apple.svg" alt="">
+            <img class="mono-inv" src="../assets/logos/windows.svg" alt="">
+            <img class="mono-inv" src="../assets/logos/kodi.svg" alt="">
+          </div>
         </div>
-        <div class="field">
-          <label for="p-in">Password</label>
-          <input id="p-in" type="password" value="TV4821x9" autocomplete="current-password" />
-        </div>
-        <button class="btn-primary" type="submit">Sign in</button>
-      </form>
+      </div>
+      <div class="login-form-wrap">
+        <h1>Sign in to your account</h1>
+        <div class="err-msg" id="err-msg" role="alert">Enter your username and password.</div>
+        <form id="login-form">
+          <div class="field"><label for="u-in">Username</label><input id="u-in" type="text" value="line_4821" autocomplete="username"></div>
+          <div class="field"><label for="p-in">Password</label><input id="p-in" type="password" value="TV4821x9" autocomplete="current-password"></div>
+          <button class="btn primary" type="submit">Sign in</button>
+        </form>
+      </div>
     </div>
   </div>
 
   <div class="dash-wrap" id="dash-view">
     <header class="dash-top">
       <div class="dash-top-in">
-        <svg class="brand-svg" width="188" height="40" viewBox="0 0 188 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cordless"><path d="M2 21C9 21 9 10 16 10H19" stroke="#EEF2F7" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="5.5" width="9" height="9" rx="2.5" fill="#EEF2F7"/><rect x="31" y="25.5" width="9" height="9" rx="2.5" fill="#19E6C1"/><path d="M38 30H41C48 30 48 19 55 19" stroke="#19E6C1" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.5" cy="20" r="2.25" fill="#FFB020"/><text x="64" y="29" font-family="'Bricolage Grotesque', sans-serif" font-size="26" font-weight="800" letter-spacing="-0.8" fill="#EEF2F7">cord<tspan fill="#19E6C1">less</tspan></text></svg>
-        <button class="signout-btn" type="button" id="signout-btn">Sign out</button>
+        <div class="brand" data-brand></div>
+        <button class="signout" type="button" id="signout-btn">Sign out</button>
       </div>
     </header>
     <main class="dash-main">
-      <section class="block">
-        <div class="block-head">
-          <h2>Subscription time</h2>
-          <span class="status-dot">Active</span>
+      <section class="card hero" id="hero">
+        <div class="hero-head">
+          <div><h1 id="client-name"></h1><p class="hero-line" id="client-line"></p></div>
+          <span class="status" id="client-status"></span>
         </div>
-        <div class="block-body">
-          <div class="days-row">
-            <div class="days-big">12<span>days left</span></div>
-            <div class="days-meta">Account line_4821, expires 2027-01-10</div>
+        <div class="time">
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-value" id="ring-value" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
+            <div class="ring-center"><strong id="client-days"></strong><span id="days-label">days left</span></div>
           </div>
+          <div><div class="expiry-label" id="expiry-label">Expires</div><div class="expiry" id="client-expiry"></div><p class="low-text" id="low-text">Running low? Message your provider to add days.</p></div>
         </div>
+        <button class="btn primary" type="button" id="request-topup">Request top up</button>
+        <p class="pending" id="pending" hidden></p>
       </section>
 
-      <section class="block">
-        <div class="block-head">
-          <h2>Entry link</h2>
-        </div>
-        <div class="block-body">
-          <div class="copy-row">
-            <div class="copy-meta">
-              <span>M3U playlist URL</span>
-              <code id="entry-url">https://live.cordless.show/m3u/4821</code>
-            </div>
-            <button class="btn-copy" type="button" data-copy="entry-url">Copy link</button>
-          </div>
-          <div class="copy-row">
-            <div class="copy-meta">
-              <span>FireStick Downloader code</span>
-              <code id="dl-code">482190</code>
-            </div>
-            <button class="btn-copy sub" type="button" data-copy="dl-code">Copy code</button>
-          </div>
-        </div>
+      <section class="card notice" id="notice"><p class="notice-from" id="notice-from"></p><p id="notice-text"></p></section>
+
+      <section class="card steps-card" aria-labelledby="steps-title">
+        <div class="section-head"><h2 id="steps-title">Start watching in 3 steps</h2></div>
+        <div class="devices" id="devices" role="group" aria-label="Choose your device"></div>
+        <ol class="steps" id="steps" aria-live="polite"></ol>
+        <div class="steps-foot"><span id="guide-name"></span><a class="btn" id="guide-download" href="#" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Download PDF guide</a></div>
       </section>
 
-      <section class="block">
-        <div class="block-head">
-          <h2>Download guides</h2>
-        </div>
-        <div class="guide-list">
-          <div class="guide-row">
-            <div class="guide-left"><img class="mono-inv" src="../assets/logos/firetv.png" alt="Fire TV" /><strong>Fire TV &amp; FireStick</strong></div>
-            <a class="guide-dl" href="../guides/cordless-firetv-guide.pdf" download="cordless-firetv-guide.pdf">Download PDF</a>
-          </div>
-          <div class="guide-row">
-            <div class="guide-left"><img class="mono-inv" src="../assets/logos/androidtv.svg" alt="Android TV" /><strong>Setup guide</strong></div>
-            <a class="guide-dl" href="../guides/cordless-androidtv-guide.pdf" download="cordless-androidtv-guide.pdf">Download PDF</a>
-          </div>
-          <div class="guide-row">
-            <div class="guide-left"><img class="mono-inv" src="../assets/logos/apple.svg" alt="Apple" /><strong>Apple TV, iPhone &amp; Mac</strong></div>
-            <a class="guide-dl" href="../guides/cordless-apple-guide.pdf" download="cordless-apple-guide.pdf">Download PDF</a>
-          </div>
-          <div class="guide-row">
-            <div class="guide-left"><img src="../assets/logos/windows.svg" alt="Windows" /><strong>Windows desktop</strong></div>
-            <a class="guide-dl" href="../guides/cordless-windows-guide.pdf" download="cordless-windows-guide.pdf">Download PDF</a>
-          </div>
-          <div class="guide-row">
-            <div class="guide-left"><img class="mono-inv" src="../assets/logos/kodi.svg" alt="Kodi" /><strong>Kodi PVR</strong></div>
-            <a class="guide-dl" href="../guides/cordless-kodi-guide.pdf" download="cordless-kodi-guide.pdf">Download PDF</a>
-          </div>
-        </div>
+      <section class="card login-card" id="login-details">
+        <h2>Login details</h2>
+        <div class="cred"><div><span class="cred-label">M3U link</span><code id="entry-url"></code></div><button class="btn mini" type="button" data-copy="m3u" aria-label="Copy M3U link">Copy</button></div>
+        <div class="cred"><div><span class="cred-label">Downloader code</span><code id="dl-code"></code></div><button class="btn mini" type="button" data-copy="code" aria-label="Copy Downloader code">Copy</button></div>
+        <div class="cred"><div><span class="cred-label">Username</span><code id="cp-user"></code></div><button class="btn mini" type="button" data-copy="user" aria-label="Copy username">Copy</button></div>
+        <div class="cred"><div><span class="cred-label">Password</span><code id="cp-pass"></code></div><div class="cred-actions"><button class="btn mini" type="button" id="toggle-pass" aria-pressed="false">Show</button><button class="btn mini" type="button" data-copy="pass" aria-label="Copy password">Copy</button></div></div>
+      </section>
+
+      <section class="card offers" id="offers" hidden><h2>Renewal options</h2><div id="offer-list"></div></section>
+
+      <section class="card help">
+        <h2>Something not working?</h2>
+        <ul class="fixes">
+          <li><strong>Restart the app</strong>Close it fully and open it again.</li>
+          <li><strong>Check your internet</strong>Reconnect your device to Wi-Fi.</li>
+          <li><strong>Re-enter your link</strong>Copy the M3U link into your app again.</li>
+        </ul>
+        <button class="btn" type="button" id="contact-provider">Contact your provider</button>
       </section>
     </main>
   </div>
 
+  <dialog id="topup-dialog" aria-labelledby="topup-title">
+    <div class="dialog-head"><h2 id="topup-title">Request top up</h2><button class="btn mini" type="button" data-close>Close</button></div>
+    <form id="topup-form">
+      <fieldset class="choices" id="choices"><legend class="cred-label" style="margin-bottom:8px">Choose how many days you need</legend></fieldset>
+      <div class="field"><label for="topup-note">Note (optional)</label><textarea id="topup-note" maxlength="500"></textarea></div>
+      <button class="btn primary" style="width:100%;min-height:48px" type="submit">Request top up</button>
+      <p class="dialog-note">You don't pay anything here. Your provider will contact you about adding days.</p>
+      <p class="err-msg" id="topup-error" role="alert" style="margin-top:10px"></p>
+    </form>
+    <div id="topup-done" hidden>
+      <p class="confirm" id="topup-confirm"></p>
+      <p class="dialog-note" id="topup-summary" style="margin-bottom:18px"></p>
+      <button class="btn primary" style="width:100%" type="button" data-close>Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="contact-dialog" aria-labelledby="contact-title">
+    <div class="dialog-head"><h2 id="contact-title">Contact your provider</h2><button class="btn mini" type="button" data-close>Close</button></div>
+    <div class="contacts" id="contact-list"></div>
+  </dialog>
+
   <div class="toast" id="toast" role="status"></div>
   <script>
-    (function () {
-      var loginView = document.getElementById('login-view');
-      var dashView = document.getElementById('dash-view');
-      var err = document.getElementById('err-msg');
-      function showToast(m) {
-        var t = document.getElementById('toast');
-        t.textContent = m;
-        t.classList.add('show');
-        clearTimeout(t._tm);
-        t._tm = setTimeout(function () { t.classList.remove('show'); }, 2200);
+(function () {
+  var P = window.CordlessPortal;
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var preview = params.get('preview') === '1' && window.parent !== window;
+  var guides = {
+    firetv:{name:'Fire TV',full:'Fire TV & FireStick',logo:'firetv.png',steps:[
+      ['Install Downloader','On your Fire TV, open Find, search for Downloader and install it.'],
+      ['Enter your Downloader code','Open Downloader and enter this code to install the player.','code'],
+      ['Sign in and start watching','Open the player and paste your M3U link, or sign in with your username and password.','m3u']]},
+    androidtv:{name:'Android TV',full:'Android TV & Google TV',logo:'androidtv.svg',steps:[
+      ['Install a player','Open Google Play on your TV and install TiviMate or IPTV Smarters.'],
+      ['Add your M3U link','Open the player, choose Add playlist, and paste this link.','m3u'],
+      ['Start watching','Save the playlist and allow a moment for your TV guide to load.']]},
+    apple:{name:'Apple',full:'Apple TV, iPhone & Mac',logo:'apple.svg',steps:[
+      ['Install a player','Open the App Store and install UHF or iPlayTV.'],
+      ['Add your M3U link','Choose Add remote playlist and paste this link.','m3u'],
+      ['Start watching','Save the playlist, then choose a channel.']]},
+    windows:{name:'Windows',full:'Windows',logo:'windows.svg',steps:[
+      ['Install VLC','Download VLC Media Player from videolan.org and install it.'],
+      ['Open a network stream','Open VLC, choose Media, then Open Network Stream (Ctrl + N).'],
+      ['Paste your M3U link','Paste this link into VLC and select Play.','m3u']]},
+    kodi:{name:'Kodi',full:'Kodi PVR',logo:'kodi.svg',steps:[
+      ['Install PVR IPTV Simple Client','In Kodi, open Add-ons, then Install from repository, PVR clients, and install PVR IPTV Simple Client.'],
+      ['Add your M3U link','Open the add-on settings, choose an M3U playlist from a remote path, and paste this link.','m3u'],
+      ['Start watching','Select OK and restart Kodi. Your channels will appear under TV.']]}
+  };
+  function deviceKey(d) {
+    d=String(d||'').toLowerCase();
+    if(d.indexOf('android')!==-1)return 'androidtv';
+    if(d.indexOf('apple')!==-1||d.indexOf('ios')!==-1)return 'apple';
+    if(d.indexOf('windows')!==-1)return 'windows';
+    if(d.indexOf('kodi')!==-1)return 'kodi';
+    return 'firetv';
+  }
+  function getClient() {
+    var stored=P.read(P.KEYS.lines,null);
+    var list=Array.isArray(stored)&&stored.length?stored.filter(function(c){return c && c.id;}):P.defaults;
+    if(!list.length)list=P.defaults;
+    var raw=params.get('c');
+    var wanted=P.normalize(raw);
+    var found=raw!==null?list.find(function(c){return P.normalize(c.id)===wanted;}):null;
+    return found||list.find(function(c){return c.id==='#4821';})||list[0];
+  }
+  var client=getClient(), initialDevice=client.device, device=deviceKey(client.device);
+  var settings=P.settings(), showPass=false, creds={};
+  var previewOverride=null;
+
+  function displayName(name) {
+    name=String(name||'').replace(/\s*\([^)]*\)\s*$/,'').trim();
+    if(/^client\s+\S+$/i.test(name))return name;
+    return name.split(/\s+/)[0]||'there';
+  }
+  function el(tag,cls,text) {
+    var e=document.createElement(tag);
+    if(cls)e.className=cls;
+    if(text!==undefined)e.textContent=text;
+    return e;
+  }
+  function toast(msg) {
+    var t=$('toast');t.textContent=msg;t.classList.add('show');
+    clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('show');},2200);
+  }
+  function copy(text) {
+    function fallback(){
+      var ta=el('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);toast(ok?'Copied':'Could not copy. Try again.');
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){toast('Copied');},fallback);
+    else fallback();
+  }
+  function mine() {
+    var all=P.read(P.KEYS.requests,[]);
+    return Array.isArray(all)?all.filter(function(r){return r&&r.line===client.id&&r.status==='pending';}):[];
+  }
+  function renderBrand() {
+    var name=settings.brand||'Your Brand TV';
+    document.title=name+' | Client Portal';
+    document.querySelectorAll('[data-brand]').forEach(function(box){
+      box.textContent='';
+      if(settings.logo&&/^data:image\/(png|jpeg|webp);base64,/.test(settings.logo)){
+        var img=el('img');img.src=settings.logo;img.alt='';box.appendChild(img);
       }
-      document.getElementById('login-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var u = document.getElementById('u-in').value.trim();
-        var p = document.getElementById('p-in').value.trim();
-        if (!u || !p) { err.style.display = 'block'; return; }
-        err.style.display = 'none';
-        loginView.style.display = 'none';
-        dashView.style.display = 'block';
-      });
-      document.getElementById('signout-btn').addEventListener('click', function () {
-        dashView.style.display = 'none';
-        loginView.style.display = 'flex';
-      });
-      document.querySelectorAll('[data-copy]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var val = document.getElementById(btn.getAttribute('data-copy')).textContent;
-          if (navigator.clipboard) navigator.clipboard.writeText(val).catch(function () {});
-          showToast('Copied to clipboard');
-        });
-      });
-    })();
+      box.appendChild(el('span','',name));
+    });
+    $('login-welcome').textContent='Hi '+displayName(client.name);
+  }
+  function renderSteps() {
+    var box=$('devices');box.textContent='';
+    Object.keys(guides).forEach(function(k){
+      var g=guides[k],b=el('button','device'+(k===device?' active':''));
+      b.type='button';b.dataset.device=k;b.setAttribute('aria-pressed',String(k===device));
+      var img=el('img','mono-inv');img.src='../assets/logos/'+g.logo;img.alt='';
+      b.appendChild(img);b.appendChild(el('span','',g.name));
+      b.addEventListener('click',function(){device=k;renderSteps();var again=box.querySelector('[data-device="'+k+'"]');if(again)again.focus({preventScroll:true});});
+      box.appendChild(b);
+    });
+    var g=guides[device],ol=$('steps');ol.textContent='';
+    g.steps.forEach(function(st,i){
+      var li=el('li','step'),content=el('div');
+      li.appendChild(el('span','step-num',String(i+1)));
+      content.appendChild(el('h3','',st[0]));content.appendChild(el('p','',st[1]));
+      if(st[2]){
+        var val=el('div','value'),inner=el('div');
+        inner.appendChild(el('span','',st[2]==='code'?'Downloader code':'M3U link'));
+        inner.appendChild(el('code','teal',creds[st[2]]));
+        var b=el('button','btn mini','Copy');b.type='button';b.dataset.copy=st[2];
+        b.setAttribute('aria-label','Copy '+(st[2]==='code'?'Downloader code':'M3U link'));
+        val.appendChild(inner);val.appendChild(b);content.appendChild(val);
+      }
+      li.appendChild(content);ol.appendChild(li);
+    });
+    $('guide-name').textContent=g.full+' setup guide';
+    $('guide-download').href='../guides/cordless-'+device+'-guide.pdf';
+    $('guide-download').setAttribute('download','cordless-'+device+'-guide.pdf');
+  }
+  function render() {
+    client=getClient();
+    if(client.device!==initialDevice){device=deviceKey(client.device);initialDevice=client.device;}
+    settings=previewOverride||P.settings();
+    var num=P.normalize(client.id),days=Math.max(0,Number(client.days)||0);
+    creds={m3u:'https://live.cordless.show/m3u/'+num,code:'482190',user:'line_'+num,pass:'TV'+num+'x9'};
+    renderBrand();
+    $('client-name').textContent='Hi '+displayName(client.name);
+    $('client-line').textContent='Line '+client.id+', '+client.device;
+    $('hero').classList.toggle('low',days<=7);
+    $('client-status').textContent=days<=0?'Expired':days<=7?'Expiring soon':'Active';
+    $('client-days').textContent=String(days);
+    $('days-label').textContent=days===1?'day left':'days left';
+    var cycle=Number(client.cycle)||30;
+    if(days>cycle)cycle=[60,90,120,180,365].find(function(n){return n>=days;})||days;
+    $('ring-value').setAttribute('stroke-dashoffset',String(100-Math.min(100,days/cycle*100)));
+    $('ring-value').style.opacity=days===0?'0':'1';
+    var date=new Date('2026-12-29T00:00:00Z');date.setUTCDate(date.getUTCDate()+days);
+    $('expiry-label').textContent=days>0?'Expires':'Subscription ended';
+    $('client-expiry').textContent=days>0?date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'No active days';
+    $('low-text').hidden=days>7;
+    $('entry-url').textContent=creds.m3u;$('dl-code').textContent=creds.code;$('cp-user').textContent=creds.user;
+    $('cp-pass').textContent=showPass?creds.pass:'••••••••';
+    $('notice').hidden=!String(settings.welcome||'').trim();
+    $('notice-from').textContent='Message from '+(settings.brand||'your provider');
+    $('notice-text').textContent=settings.welcome||'';
+    var opts=P.options(settings);
+    $('offers').hidden=!(settings.showPrices&&opts[0].price!==null);
+    var offers=$('offer-list');offers.textContent='';
+    if(!$('offers').hidden)opts.forEach(function(o,i){
+      var b=el('button','offer');b.type='button';
+      b.appendChild(el('span','',o.days+' days'));b.appendChild(el('strong','',P.money(o.price)));
+      b.addEventListener('click',function(){openTopup(i);});offers.appendChild(b);
+    });
+    var pending=mine();
+    $('pending').hidden=!pending.length;
+    if(pending.length)$('pending').textContent='Top up requested: '+pending[pending.length-1].days+' days. Waiting for your provider.';
+    renderSteps();
+  }
+  $('u-in').value='line_'+P.normalize(client.id);
+  $('p-in').value='TV'+P.normalize(client.id)+'x9';
+  $('login-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var u=$('u-in').value.trim(),p=$('p-in').value.trim();
+    if(!u||!p){$('err-msg').style.display='block';return;}
+    $('err-msg').style.display='none';
+    $('login-view').style.display='none';$('dash-view').style.display='block';
+  });
+  $('signout-btn').addEventListener('click',function(){$('dash-view').style.display='none';$('login-view').style.display='flex';showPass=false;updatePass();});
+  function updatePass(){
+    $('cp-pass').textContent=showPass?creds.pass:'••••••••';
+    $('toggle-pass').textContent=showPass?'Hide':'Show';
+    $('toggle-pass').setAttribute('aria-pressed',String(showPass));
+  }
+  $('toggle-pass').addEventListener('click',function(){showPass=!showPass;updatePass();});
+  document.addEventListener('click',function(e){
+    var c=e.target.closest('[data-copy]');
+    if(c)copy(creds[c.dataset.copy]);
+    var close=e.target.closest('[data-close]');
+    if(close)close.closest('dialog').close();
+  });
+  function openTopup(index) {
+    var list=$('choices');
+    list.querySelectorAll('.choice').forEach(function(x){x.remove();});
+    P.options(settings).forEach(function(o,i){
+      var lab=el('label','choice'),left=el('span'),input=el('input');
+      input.type='radio';input.name='topup-option';input.value=String(i);input.checked=i===(index||0);
+      left.appendChild(input);left.appendChild(document.createTextNode(o.days+' days'));
+      lab.appendChild(left);
+      if(o.price!==null)lab.appendChild(el('strong','',P.money(o.price)));
+      list.appendChild(lab);
+    });
+    $('topup-note').value='';$('topup-error').style.display='none';
+    $('topup-form').hidden=false;$('topup-done').hidden=true;
+    $('topup-title').textContent='Request top up';
+    $('topup-dialog').showModal();
+  }
+  $('request-topup').addEventListener('click',function(){openTopup(0);});
+  $('topup-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var checked=document.querySelector('input[name="topup-option"]:checked');
+    var o=checked&&P.options(settings)[Number(checked.value)];
+    if(!o)return;
+    if(!preview){
+      var all=P.read(P.KEYS.requests,[]);
+      if(!Array.isArray(all))all=[];
+      all.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),line:client.id,name:client.name,days:o.days,price:o.price,note:$('topup-note').value.trim(),created:new Date().toISOString(),status:'pending'});
+      if(!P.write(P.KEYS.requests,all)){$('topup-error').textContent='Could not send your request. Allow browser storage and try again.';$('topup-error').style.display='block';return;}
+    }
+    $('topup-form').hidden=true;$('topup-done').hidden=false;
+    $('topup-confirm').textContent=preview?'Preview only. No request was sent.':'Your provider has been notified.';
+    $('topup-summary').textContent='You requested '+o.days+' days'+(o.price!==null?' ('+P.money(o.price)+')':'')+'.';
+    render();
+  });
+  $('contact-provider').addEventListener('click',function(){
+    var box=$('contact-list');box.textContent='';
+    var list=P.contacts(settings);
+    list.forEach(function(c){
+      var a=el('a','btn',c.name+': '+c.detail);a.href=c.url;
+      if(c.name!=='Email'){a.target='_blank';a.rel='noopener noreferrer';}
+      box.appendChild(a);
+    });
+    if(!list.length)box.appendChild(el('p','confirm','Contact the person who gave you this account through the app or email they normally use.'));
+    $('contact-dialog').showModal();
+  });
+  window.addEventListener('storage',function(e){
+    if(!e.key||Object.keys(P.KEYS).some(function(k){return P.KEYS[k]===e.key;}))render();
+  });
+  if(preview){
+    $('login-view').style.display='none';$('dash-view').style.display='block';
+    window.addEventListener('message',function(e){
+      if(e.origin!==location.origin||e.source!==window.parent||!e.data||e.data.type!=='cordless-portal-preview')return;
+      previewOverride=e.data.settings;render();
+    });
+    window.parent.postMessage({type:'cordless-portal-ready'},location.origin);
+  }
+  render();
+})();
   </script>
 </body>
 </html>
