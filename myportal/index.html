@@ -143,6 +143,32 @@ dialog::backdrop{background:rgba(3,6,10,.78)}
 .field input,.field textarea{font-size:16px}
 }
 @media(max-width:350px){.devices{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-head{flex-direction:column}}
+
+.steps-card{display:flex;flex-direction:column}
+.setup-grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(160px,1fr);gap:14px}
+.setup-tile{min-width:0;display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:18px;background:#0A0E14;border:1px solid #2B3749;border-radius:9px}
+.setup-logo{display:flex;align-items:center;justify-content:flex-start;height:52px;min-width:0}
+.setup-logo img{display:block;width:120px;max-width:100%;height:44px;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)}
+.setup-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.setup-info h3{margin:0;font:800 21px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.3px;color:#EEF2F7}
+.setup-tile.own{background:#15302F;border-color:#19E6C1;box-shadow:inset 0 0 0 1px #19E6C1}
+.setup-own{display:inline-flex;align-items:center;background:#19E6C1;color:#070B10;border-radius:30px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.setup-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.setup-actions .btn{padding-left:8px;padding-right:8px}
+@media(min-width:801px){
+ .setup-tile.wide{grid-column:1/-1;grid-template-columns:150px minmax(0,1fr) 300px;grid-template-rows:1fr;align-items:center;gap:20px;padding:20px 22px}
+ .setup-tile.wide .setup-info h3{font-size:28px}
+ .setup-tile.wide .setup-logo img{width:140px;height:58px}
+}
+@media(max-width:800px){
+ .setup-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:10px}
+ .setup-tile{grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto auto;gap:12px;padding:14px;align-items:center}
+ .setup-logo{height:40px}
+ .setup-logo img{width:78px;height:36px}
+ .setup-info{gap:5px 8px}
+ .setup-info h3{font-size:18px}
+ .setup-actions{grid-column:1/-1}
+}
 </style>
   <script src="../portal-data.js?v=31"></script>
 </head>
@@ -201,10 +227,8 @@ dialog::backdrop{background:rgba(3,6,10,.78)}
       <section class="card notice" id="notice"><p class="notice-from" id="notice-from"></p><p id="notice-text"></p></section>
 
       <section class="card steps-card" aria-labelledby="steps-title">
-        <div class="section-head"><h2 id="steps-title">Start watching in 3 steps</h2></div>
-        <div class="devices" id="devices" role="group" aria-label="Choose your device"></div>
-        <ol class="steps" id="steps" aria-live="polite"></ol>
-        <div class="steps-foot"><span id="guide-name"></span><a class="btn" id="guide-download" href="#" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Download PDF guide</a></div>
+        <div class="section-head"><h2 id="steps-title">Setup guides</h2></div>
+        <div class="setup-grid" id="devices"></div>
       </section>
 
       <section class="card login-card" id="login-details">
@@ -258,26 +282,11 @@ dialog::backdrop{background:rgba(3,6,10,.78)}
   var params = new URLSearchParams(location.search);
   var preview = params.get('preview') === '1' && window.parent !== window;
   var guides = {
-    firetv:{name:'Fire TV',full:'Fire TV & FireStick',logo:'firetv.png',steps:[
-      ['Install Downloader','On your Fire TV, open Find, search for Downloader and install it.'],
-      ['Enter your Downloader code','Open Downloader and enter this code to install the player.','code'],
-      ['Sign in and start watching','Open the player and paste your M3U link, or sign in with your username and password.','m3u']]},
-    androidtv:{name:'Android TV',full:'Android TV & Google TV',logo:'androidtv.svg',steps:[
-      ['Install a player','Open Google Play on your TV and install TiviMate or IPTV Smarters.'],
-      ['Add your M3U link','Open the player, choose Add playlist, and paste this link.','m3u'],
-      ['Start watching','Save the playlist and allow a moment for your TV guide to load.']]},
-    apple:{name:'Apple',full:'Apple TV, iPhone & Mac',logo:'apple.svg',steps:[
-      ['Install a player','Open the App Store and install UHF or iPlayTV.'],
-      ['Add your M3U link','Choose Add remote playlist and paste this link.','m3u'],
-      ['Start watching','Save the playlist, then choose a channel.']]},
-    windows:{name:'Windows',full:'Windows',logo:'windows.svg',steps:[
-      ['Install VLC','Download VLC Media Player from videolan.org and install it.'],
-      ['Open a network stream','Open VLC, choose Media, then Open Network Stream (Ctrl + N).'],
-      ['Paste your M3U link','Paste this link into VLC and select Play.','m3u']]},
-    kodi:{name:'Kodi',full:'Kodi PVR',logo:'kodi.svg',steps:[
-      ['Install PVR IPTV Simple Client','In Kodi, open Add-ons, then Install from repository, PVR clients, and install PVR IPTV Simple Client.'],
-      ['Add your M3U link','Open the add-on settings, choose an M3U playlist from a remote path, and paste this link.','m3u'],
-      ['Start watching','Select OK and restart Kodi. Your channels will appear under TV.']]}
+    firetv:{full:'Fire TV & FireStick',logo:'firetv.png'},
+    androidtv:{full:'Android TV',logo:'androidtv.svg'},
+    apple:{full:'Apple TV, iPhone & Mac',logo:'apple.svg'},
+    windows:{full:'Windows',logo:'windows.svg'},
+    kodi:{full:'Kodi',logo:'kodi.svg'}
   };
   function deviceKey(d) {
     d=String(d||'').toLowerCase();
@@ -343,32 +352,32 @@ dialog::backdrop{background:rgba(3,6,10,.78)}
   }
   function renderSteps() {
     var box=$('devices');box.textContent='';
-    Object.keys(guides).forEach(function(k){
-      var g=guides[k],b=el('button','device'+(k===device?' active':''));
-      b.type='button';b.dataset.device=k;b.setAttribute('aria-pressed',String(k===device));
-      var img=el('img','mono-inv');img.src='../assets/logos/'+g.logo;img.alt='';
-      b.appendChild(img);b.appendChild(el('span','',g.name));
-      b.addEventListener('click',function(){device=k;renderSteps();var again=box.querySelector('[data-device="'+k+'"]');if(again)again.focus({preventScroll:true});});
-      box.appendChild(b);
+    var own=deviceKey(client.device);
+    var keys=[own].concat(Object.keys(guides).filter(function(k){return k!==own;}));
+    if(Array.isArray(settings.visibleGuides))keys=keys.filter(function(k){return settings.visibleGuides.indexOf(k)!==-1;});
+    keys.forEach(function(k){
+      var g=guides[k],mine=k===own;
+      var tile=el('article','setup-tile'+(mine?' own':''));
+      tile.dataset.device=k;
+      var logo=el('div','setup-logo'),img=el('img','mono-inv');
+      img.src='../assets/logos/'+g.logo;img.alt=g.full;logo.appendChild(img);
+      var info=el('div','setup-info');
+      info.appendChild(el('h3','',g.full));
+      if(mine)info.appendChild(el('span','setup-own','Your device'));
+      var actions=el('div','setup-actions');
+      var url='../guides/cordless-'+k+'-guide.pdf';
+      var open=el('a','btn'+(mine?' primary':''),'Open guide');
+      open.href=url;open.target='_blank';open.rel='noopener';
+      open.setAttribute('aria-label','Open guide for '+g.full);
+      var dl=el('a','btn','Download PDF');
+      dl.href=url;dl.setAttribute('download','cordless-'+k+'-guide.pdf');
+      dl.setAttribute('aria-label','Download PDF for '+g.full);
+      actions.appendChild(open);actions.appendChild(dl);
+      tile.appendChild(logo);tile.appendChild(info);tile.appendChild(actions);
+      box.appendChild(tile);
     });
-    var g=guides[device],ol=$('steps');ol.textContent='';
-    g.steps.forEach(function(st,i){
-      var li=el('li','step'),content=el('div');
-      li.appendChild(el('span','step-num',String(i+1)));
-      content.appendChild(el('h3','',st[0]));content.appendChild(el('p','',st[1]));
-      if(st[2]){
-        var val=el('div','value'),inner=el('div');
-        inner.appendChild(el('span','',st[2]==='code'?'Downloader code':'M3U link'));
-        inner.appendChild(el('code','teal',creds[st[2]]));
-        var b=el('button','btn mini','Copy');b.type='button';b.dataset.copy=st[2];
-        b.setAttribute('aria-label','Copy '+(st[2]==='code'?'Downloader code':'M3U link'));
-        val.appendChild(inner);val.appendChild(b);content.appendChild(val);
-      }
-      li.appendChild(content);ol.appendChild(li);
-    });
-    $('guide-name').textContent=g.full+' setup guide';
-    $('guide-download').href='../guides/cordless-'+device+'-guide.pdf';
-    $('guide-download').setAttribute('download','cordless-'+device+'-guide.pdf');
+    var tiles=Array.from(box.children);
+    if(tiles.length && tiles.length%2===1)tiles[0].classList.add('wide');
   }
   function render() {
     client=getClient();
